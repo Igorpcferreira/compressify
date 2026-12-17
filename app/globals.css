@@ -87,18 +87,19 @@
   --text-eyebrow--letter-spacing: 0.14em;
   --text-eyebrow--font-weight: 600;
 
-  /* -- raios, medidos no board -- */
-  --radius-card: 14px;
-  --radius-block: 12px;
-  --radius-file: 10px;
-  --radius-button: 9px;
-  --radius-thumb: 8px;
-  --radius-badge: 6px;
+  /* -- raios: a renovação de 12/2026 abriu os do board (DESVIOS.md §4) -- */
+  --radius-stage: 28px;
+  --radius-card: 24px;
+  --radius-block: 16px;
+  --radius-file: 18px;
+  --radius-button: 12px;
+  --radius-thumb: 12px;
+  --radius-badge: 8px;
   --radius-pill: 999px;
 
   /* -- alturas de controle, medidas no board -- */
-  --spacing-control: 42px;
-  --spacing-control-sm: 34px;
+  --spacing-control: 44px;
+  --spacing-control-sm: 36px;
   --spacing-control-nav: 32px;
   --spacing-seal: 30px;
   --spacing-badge: 26px;
@@ -132,9 +133,10 @@
 
 [data-theme='dark'] {
   --surface: var(--color-ink);
-  --surface-raised: var(--color-graphite);
-  /* O board não tem token de borda para o escuro: a borda é o próprio Graphite. */
-  --border: var(--color-graphite);
+  --surface-raised: #141715;
+  /* No board a borda escura é o próprio Graphite, igual à superfície elevada, e
+     por isso todo controle perdia o contorno dentro de um card (DESVIOS.md §4). */
+  --border: #2b302d;
   --text: var(--color-white);
   --text-muted: var(--color-slate-dark); /* emenda de contraste */
   color-scheme: dark;
@@ -182,6 +184,70 @@
   ::selection {
     background-color: var(--color-signal);
     color: var(--color-on-signal);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Os dois movimentos da marca, e só eles: o título que se comprime ao abrir e a
+   barra do arquivo que encolhe até o tamanho final. Os dois mostram o que o
+   produto faz; nenhum é enfeite.
+   --------------------------------------------------------------------------- */
+@utility titulo {
+  font-family: var(--font-display);
+  font-size: clamp(2.875rem, 7.4vw, 6rem);
+  font-weight: 750;
+  font-stretch: 75%;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+@utility condensado {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: -0.015em;
+}
+
+/* A seta é nossa: a nativa muda de desenho a cada navegador e encosta na borda. */
+@utility seletor {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237d837f' stroke-width='1.75'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 8px center;
+  background-size: 16px;
+  background-repeat: no-repeat;
+}
+
+@keyframes comprimir-titulo {
+  from {
+    font-stretch: 100%;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes encolher {
+  from {
+    width: 100%;
+  }
+}
+
+/* Só onde a linha cabe inteira nas duas larguras: no celular a quebra mudaria
+   no meio da animação e a página pularia. */
+@media (min-width: 80rem) {
+  .titulo-anima {
+    position: relative;
+    white-space: nowrap;
+    animation: comprimir-titulo 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards;
+  }
+
+  /* Na largura cheia o título passa por cima da coluna ao lado. O texto de apoio
+     entra quando ele já recuou: sai da frente em vez de ser atropelado. */
+  .apoio-anima {
+    animation: surgir 400ms ease-out 450ms backwards;
   }
 }
 

@@ -10,7 +10,8 @@
 
 import { useEffect } from 'react'
 import type { ImageFormat } from '@/engine/core/types'
-import { useQueueStore } from '@/store/queue'
+import { cn } from '@/lib/cn'
+import { selectOrder, useQueueStore } from '@/store/queue'
 import { ActionBar } from './ActionBar'
 import { ConversionBar } from './ConversionBar'
 import { Dropzone } from './Dropzone'
@@ -31,6 +32,7 @@ export interface QueueWorkspaceProps {
 
 export function QueueWorkspace({ conversion }: QueueWorkspaceProps = {}) {
   const addFiles = useQueueStore((state) => state.addFiles)
+  const filled = useQueueStore((state) => selectOrder(state).length > 0)
   const hydratePreferences = useQueueStore((state) => state.hydratePreferences)
   const applyConversion = useQueueStore((state) => state.applyConversion)
 
@@ -61,7 +63,13 @@ export function QueueWorkspace({ conversion }: QueueWorkspaceProps = {}) {
   useTitleProgress()
 
   return (
-    <div className="flex flex-col gap-6">
+    <div
+      className={
+        filled
+          ? 'grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] lg:items-start'
+          : 'grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]'
+      }
+    >
       {/*
         O dropzone vem primeiro, e o seletor de par logo depois — não antes.
         A captura do README mostrou por quê: com o seletor no topo, a primeira
@@ -70,12 +78,34 @@ export function QueueWorkspace({ conversion }: QueueWorkspaceProps = {}) {
         Nas landings de conversão o par já está dito no título e na faixa de
         destaque, então nada se perde estando aqui.
       */}
-      <Dropzone onFiles={addFiles} />
-      <RejectedNotice />
-      <ConversionBar />
-      <OptionsPanel />
-      <ActionBar />
-      <QueueList />
+      <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex flex-1 flex-col">
+          <Dropzone onFiles={addFiles} compact={filled} />
+        </div>
+        <RejectedNotice />
+      </div>
+
+      {/*
+        Os ajustes ficam ao lado, e não embaixo: quem muda a qualidade vê a fila
+        que aquilo vai afetar. No celular a ordem do documento é a de sempre,
+        soltar, ajustar, rodar.
+      */}
+      <div
+        className={cn(
+          'border-border bg-surface-raised rounded-card divide-border flex flex-col divide-y border lg:col-start-2 lg:row-start-1',
+          filled && 'lg:sticky lg:top-5 lg:row-span-2',
+        )}
+      >
+        <ConversionBar />
+        <OptionsPanel />
+      </div>
+
+      {filled ? (
+        <div className="flex min-w-0 flex-col gap-3">
+          <ActionBar />
+          <QueueList />
+        </div>
+      ) : null}
     </div>
   )
 }

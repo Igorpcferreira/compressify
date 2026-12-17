@@ -1,6 +1,5 @@
 /**
- * Os chips de formato do board: pílula em JetBrains Mono, o selecionado em
- * Ink sólido.
+ * Os chips de formato: uma grade de três colunas, o selecionado em Ink sólido.
  *
  * Também é um radiogroup — escolher o formato de saída é escolher um valor,
  * não navegar. O `ChipGroup` cuida do teclado; o `Chip` só desenha.
@@ -57,7 +56,7 @@ export function ChipGroup<T extends string>({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className="flex flex-wrap gap-2.5"
+      className="grid grid-cols-3 gap-2"
     >
       {options.map((option) => {
         const selected = option.value === value
@@ -73,11 +72,11 @@ export function ChipGroup<T extends string>({
             disabled={disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              'h-control-sm text-small rounded-pill px-4 font-mono transition-colors',
+              'h-control text-small rounded-button px-2 transition-colors',
               'disabled:pointer-events-none disabled:opacity-50',
               selected
                 ? 'bg-ink dark:bg-white dark:text-ink font-medium text-white'
-                : 'border-border text-text-muted hover:text-text border',
+                : 'bg-surface text-text-muted hover:text-text',
             )}
           >
             {option.label}

@@ -22,7 +22,6 @@
 
 import { FolderOpen, ImagePlus } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react'
-import { LogoMark } from '@/components/brand/Logo'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
 import { collectDroppedFiles, collectInputFiles } from '@/lib/files'
@@ -30,9 +29,49 @@ import { collectDroppedFiles, collectInputFiles } from '@/lib/files'
 export interface DropzoneProps {
   onFiles(files: readonly File[]): void
   disabled?: boolean
+  /** Com a fila cheia o palco encolhe: quem manda na tela passa a ser o resultado. */
+  compact?: boolean
 }
 
-export function Dropzone({ onFiles, disabled = false }: DropzoneProps) {
+/**
+ * O símbolo da marca em escala de cenário: o colchete é o arquivo e a seta entra
+ * nele. Ao passar o mouse ou arrastar algo por cima, ela avança, que é o gesto
+ * que a página está pedindo. Decorativo, então fora da árvore de acessibilidade.
+ */
+function StageMark({ dragging, compact }: { dragging: boolean; compact: boolean }) {
+  return (
+    <svg
+      viewBox="7 4 22 24"
+      fill="none"
+      aria-hidden="true"
+      className={cn(
+        'pointer-events-none absolute',
+        compact
+          ? 'top-1/2 right-8 hidden h-[62%] -translate-y-1/2 sm:block'
+          : 'right-5 bottom-5 h-24 sm:right-10 sm:bottom-auto sm:top-1/2 sm:h-[62%] sm:-translate-y-1/2',
+      )}
+    >
+      <path
+        d="M26 6H9V26H26"
+        stroke={dragging ? 'var(--color-white)' : 'var(--color-on-signal)'}
+        strokeWidth="3.4"
+        strokeLinecap="square"
+      />
+      <path
+        d="M26 11L19.5 16L26 21"
+        stroke={dragging ? 'var(--color-signal)' : 'var(--color-white)'}
+        strokeWidth="3.4"
+        strokeLinecap="square"
+        className={cn(
+          'transition-transform duration-500 ease-out group-hover/palco:-translate-x-[3px]',
+          dragging && '-translate-x-[3px]',
+        )}
+      />
+    </svg>
+  )
+}
+
+export function Dropzone({ onFiles, disabled = false, compact = false }: DropzoneProps) {
   const [dragging, setDragging] = useState(false)
   const depth = useRef(0)
   const fileInput = useRef<HTMLInputElement>(null)
@@ -106,37 +145,62 @@ export function Dropzone({ onFiles, disabled = false }: DropzoneProps) {
       onDragOver={onDragOver}
       onDrop={onDrop}
       className={cn(
-        'rounded-block border-[1.5px] border-dashed transition-colors',
-        dragging
-          ? 'border-signal bg-signal-tint'
-          : 'border-border bg-surface-raised hover:border-text-muted',
+        'group/palco rounded-stage relative flex flex-1 flex-col overflow-hidden transition-colors',
+        dragging ? 'bg-ink text-white' : 'bg-signal text-on-signal',
         disabled && 'pointer-events-none opacity-60',
       )}
     >
+      <StageMark dragging={dragging} compact={compact} />
+
       <button
         type="button"
         disabled={disabled}
         onClick={() => fileInput.current?.click()}
-        className="flex w-full flex-col items-center gap-3 px-6 py-9 text-center"
+        className={cn(
+          'focus-visible:outline-ink relative z-1 flex w-full flex-1 flex-col items-start gap-3 text-left focus-visible:-outline-offset-8',
+          compact ? 'px-6 pt-6 pb-4 sm:px-8' : 'px-6 pt-8 pb-8 sm:px-10 sm:pt-10',
+        )}
       >
-        <LogoMark size={34} />
-        <span className="text-[0.9375rem] font-medium">
+        <span
+          className={cn(
+            'condensado text-balance',
+            compact
+              ? 'max-w-[24ch] text-[1.625rem] leading-none'
+              : 'max-w-[11ch] text-[2.5rem] leading-[0.95] sm:text-[3.5rem]',
+          )}
+        >
           {dragging
             ? 'Solte para adicionar à fila'
             : 'Arraste seus arquivos ou clique para selecionar'}
         </span>
-        <span className="text-caption text-text-muted font-mono">
+        <span className="text-small font-medium">
           JPG · PNG · WEBP · AVIF — sem limite, sem upload
         </span>
       </button>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 px-6 pb-7">
-        <Button size="sm" disabled={disabled} onClick={() => fileInput.current?.click()}>
-          <ImagePlus size={15} aria-hidden />
+      <div
+        className={cn(
+          'relative z-1 flex flex-wrap items-center gap-2.5 px-6',
+          compact ? 'pb-6 sm:px-8' : 'pb-8 max-sm:pr-32 sm:px-10 sm:pb-10',
+        )}
+      >
+        <Button
+          variant="ink"
+          size={compact ? 'sm' : 'md'}
+          disabled={disabled}
+          onClick={() => fileInput.current?.click()}
+        >
+          <ImagePlus size={17} aria-hidden />
           Escolher arquivos
         </Button>
-        <Button size="sm" disabled={disabled} onClick={() => folderInput.current?.click()}>
-          <FolderOpen size={15} aria-hidden />
+        <Button
+          variant="ink-outline"
+          size={compact ? 'sm' : 'md'}
+          className={cn(dragging && 'text-white')}
+          disabled={disabled}
+          onClick={() => folderInput.current?.click()}
+        >
+          <FolderOpen size={17} aria-hidden />
           Escolher pasta
         </Button>
       </div>

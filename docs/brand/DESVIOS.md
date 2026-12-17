@@ -115,6 +115,33 @@ Para deixar explícito o que **não** é desvio:
 - As três famílias tipográficas e seus pesos.
 - O símbolo do logo, incluindo a regra de escala (traço sobe para 4/32 abaixo de 24px,
   nunca renderizar abaixo de 16px).
-- Raios, alturas de controle e espessuras, todos medidos diretamente no board.
+- Espessuras de traço e de borda, medidas diretamente no board. Raios e alturas de controle
+  eram daqui até a renovação de 12/2026 e hoje estão na seção 4.
 - Ember segue limitado a **um uso por tela**.
 - Signal segue **proibido** em texto pequeno sobre branco (1,96:1).
+
+---
+
+## 4. Renovação visual de dezembro de 2026
+
+O board continua sendo a marca: mesmo Signal, mesmas três famílias, mesmo símbolo, mesmas
+regras de contraste. O que mudou foi a composição da tela. Nenhuma funcionalidade mudou.
+
+| | Board | Código | Por quê |
+|---|---|---|---|
+| Raio de card | 14px | 24px (palco: 28px) | superfícies maiores pedem curva maior para ler como a mesma família |
+| Raio de bloco / arquivo | 12px / 10px | 16px / 18px | acompanham o card que os contém |
+| Raio de botão e miniatura | 9px / 8px | 12px | idem |
+| Altura de controle | 42px / 34px | 44px / 36px | 44px é o alvo de toque confortável no celular |
+| Superfície elevada (escuro) | `#1A1D1B` | `#141715` | o card recua e o conteúdo avança |
+| Borda (escuro) | `#1A1D1B`, igual ao card | `#2B302D` | com as duas iguais, todo controle perdia o contorno dentro de um card |
+| Título da página | Bricolage normal, 56px | Bricolage condensada (`wdth` 75), até 96px | o título se comprime ao abrir: a marca mostra o que o produto faz |
+
+Também são daqui:
+
+- **O palco verde.** A área de soltar arquivo virou uma superfície cheia de Signal. Texto sobre
+  ela usa `--color-on-signal`, a emenda 1.1.
+- **O placar.** A barra de ação é escura nos dois temas e traz a redução do lote em número grande.
+- **A barra de peso do arquivo.** A parte escura é o que sobrou, a verde é o que foi recuperado.
+- **Dois movimentos, e só dois:** o título que se comprime e a barra que encolhe. Ambos param com
+  `prefers-reduced-motion`.

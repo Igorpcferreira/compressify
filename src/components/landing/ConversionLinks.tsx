@@ -11,7 +11,7 @@
  * resto do cabeçalho — a exportação é estática e não há prefetch para ganhar.
  */
 
-import { CONVERSION_PAIRS } from '@/lib/conversions'
+import { CONVERSION_PAIRS, FORMATS } from '@/lib/conversions'
 
 export interface ConversionLinksProps {
   /** O par da página atual, que não se linka a si mesma. */
@@ -21,34 +21,56 @@ export interface ConversionLinksProps {
 export function ConversionLinks({ current }: ConversionLinksProps) {
   const pairs = CONVERSION_PAIRS.filter((pair) => pair.slug !== current)
 
+  // Uma coluna por formato de origem: a pergunta de quem chega é "o que eu tenho
+  // na mão?", e doze pares em lista corrida obrigavam a ler todos para achar o seu.
+  const groups = FORMATS.map((format) => ({
+    format,
+    pairs: pairs.filter((pair) => pair.from.id === format.id),
+  }))
+
   return (
     <section
       aria-labelledby="conversoes"
-      className="border-border flex flex-col gap-5 border-t pt-10"
+      className="border-border mt-10 flex flex-col gap-8 border-t pt-12"
     >
-      <div className="flex flex-col gap-2">
-        <h2 id="conversoes" className="text-h2 font-display">
+      <div className="flex flex-col gap-3">
+        <h2 id="conversoes" className="condensado text-[2.5rem] leading-none">
           Todas as conversões
         </h2>
-        <p className="text-text-muted text-small max-w-prose text-pretty">
+        <p className="text-text-muted max-w-prose text-pretty">
           Cada par tem sua página, e todas usam a mesma ferramenta desta aqui — o formato de destino
           já vem escolhido.
         </p>
       </div>
 
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-4">
-        {pairs.map((pair) => (
-          <li key={pair.slug}>
-            <a
-              href={`/${pair.slug}/`}
-              className="text-small text-text-muted hover:text-text font-mono transition-colors"
-            >
-              {pair.from.label} <span aria-hidden>→</span> <span className="sr-only">para</span>
-              {pair.to.label}
-            </a>
-          </li>
+      <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+        {groups.map(({ format, pairs: links }) => (
+          <div key={format.id}>
+            <p aria-hidden className="condensado pb-3 text-[2rem] leading-none">
+              {format.label}
+            </p>
+            <ul className="border-text border-t-2">
+              {links.map((pair) => (
+                <li key={pair.slug} className="border-border border-b">
+                  <a
+                    href={`/${pair.slug}/`}
+                    className="text-small text-text-muted hover:text-text group flex items-center gap-1.5 py-3 font-medium transition-colors"
+                  >
+                    {pair.from.label}{' '}
+                    <span
+                      aria-hidden
+                      className="group-hover:text-signal-deep dark:group-hover:text-signal transition-transform group-hover:translate-x-1"
+                    >
+                      →
+                    </span>{' '}
+                    <span className="sr-only">para</span> <span>{pair.to.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   )
 }

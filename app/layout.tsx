@@ -8,7 +8,9 @@ import './globals.css'
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['600', '700', '800'],
+  // Variável, com o eixo de largura: o título é composto condensado, e é esse
+  // eixo que deixa ele se comprimir na abertura (`.titulo`, em globals.css).
+  axes: ['wdth', 'opsz'],
   variable: '--font-bricolage',
 })
 

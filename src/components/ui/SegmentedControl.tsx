@@ -71,10 +71,7 @@ export function SegmentedControl<T extends string | number>({
       aria-label={label}
       id={groupId}
       onKeyDown={onKeyDown}
-      className={cn(
-        'border-border bg-surface inline-flex overflow-hidden rounded-button border',
-        disabled && 'opacity-50',
-      )}
+      className={cn('bg-surface rounded-button flex w-full gap-1 p-1', disabled && 'opacity-50')}
     >
       {options.map((option) => {
         const selected = option.value === value
@@ -90,10 +87,10 @@ export function SegmentedControl<T extends string | number>({
             disabled={disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              'border-border h-control px-4 text-small transition-colors not-last:border-r',
+              'h-control-sm text-small flex-1 rounded-[9px] px-2 whitespace-nowrap transition-colors',
               mono && 'font-mono',
               selected
-                ? 'bg-surface-raised text-signal-deep dark:text-signal font-bold shadow-[inset_0_-2px_0_var(--color-signal)]'
+                ? 'bg-surface-raised dark:bg-border text-text font-semibold shadow-[0_1px_3px_rgb(11_13_12/0.14)]'
                 : 'text-text-muted hover:text-text',
             )}
           >

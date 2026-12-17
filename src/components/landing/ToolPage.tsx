@@ -54,7 +54,7 @@ export function ToolPage({
   children,
 }: ToolPageProps) {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-6">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[84rem] flex-col px-5 sm:px-8">
       {/*
         O primeiro elemento focável da página pula direto para a ferramenta.
         Sem ele, quem navega por teclado percorre a barra inteira a cada visita
@@ -67,14 +67,14 @@ export function ToolPage({
         Pular para a ferramenta
       </a>
 
-      <header className="border-border flex h-17 items-center justify-between border-b">
+      <header className="flex h-18 items-center justify-between">
         <Logo />
-        <nav aria-label="Ferramentas" className="flex items-center gap-5">
+        <nav aria-label="Ferramentas" className="flex items-center gap-7">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-small text-text-muted hover:text-text hidden transition-colors sm:inline"
+              className="text-small text-text-muted hover:text-text hidden font-medium transition-colors sm:inline"
             >
               {item.label}
             </a>
@@ -83,18 +83,17 @@ export function ToolPage({
         </nav>
       </header>
 
-      <main className="flex flex-1 flex-col gap-8 py-12">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <PrivacyBadge />
+      <main className="flex flex-1 flex-col gap-8 pt-6 pb-20 sm:pt-8">
+        <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <h1 className="titulo titulo-anima">{title}</h1>
 
-          <h1 className="font-display text-h1 text-balance sm:text-[2.75rem] sm:leading-[1.05]">
-            {title}
-          </h1>
-
-          <p className="text-text-muted max-w-prose text-pretty">{description}</p>
+          <div className="apoio-anima flex flex-col gap-3 lg:pb-1.5">
+            <p className="text-text-muted max-w-prose text-pretty">{description}</p>
+            <PrivacyBadge />
+          </div>
 
           {highlight ? (
-            <p className="border-border bg-surface-raised rounded-block text-small text-text max-w-prose text-pretty border px-5 py-3">
+            <p className="text-text max-w-prose text-pretty font-medium lg:col-span-2">
               {highlight}
             </p>
           ) : null}
@@ -112,17 +111,20 @@ export function ToolPage({
         {faq && faq.length > 0 ? (
           <section
             aria-labelledby="perguntas"
-            className="border-border flex flex-col gap-6 border-t pt-10"
+            className="border-border mt-10 grid gap-x-10 gap-y-8 border-t pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
           >
-            <h2 id="perguntas" className="text-h2 font-display">
+            <h2 id="perguntas" className="condensado text-[2.5rem] leading-none">
               Perguntas frequentes
             </h2>
 
-            <dl className="grid gap-6 sm:grid-cols-2">
+            <dl className="divide-border flex flex-col divide-y">
               {faq.map((item) => (
-                <div key={item.question} className="flex flex-col gap-2">
-                  <dt className="text-h3">{item.question}</dt>
-                  <dd className="text-text-muted text-small text-pretty">{item.answer}</dd>
+                <div
+                  key={item.question}
+                  className="grid gap-x-8 gap-y-2 py-6 first:pt-0 last:pb-0 sm:grid-cols-2"
+                >
+                  <dt className="text-h3 text-balance">{item.question}</dt>
+                  <dd className="text-text-muted text-pretty">{item.answer}</dd>
                 </div>
               ))}
             </dl>
@@ -130,7 +132,7 @@ export function ToolPage({
         ) : null}
       </main>
 
-      <footer className="border-border text-caption text-text-muted flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t py-7">
+      <footer className="border-border text-small text-text-muted flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t py-7">
         <span>Compressify · processamento 100% local</span>
 
         {/*

@@ -60,13 +60,12 @@ export function ThemeToggle() {
 
   return (
     <Button
-      size="sm"
+      size="icon"
       onClick={toggle}
       aria-label={theme === null ? 'Alternar tema' : label}
       title={label}
     >
-      {theme === 'dark' ? <Sun size={15} aria-hidden /> : <Moon size={15} aria-hidden />}
-      <span className="hidden sm:inline">{theme === null ? 'Tema' : label}</span>
+      {theme === 'dark' ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
     </Button>
   )
 }

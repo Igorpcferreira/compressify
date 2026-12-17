@@ -14,6 +14,7 @@
 
 import { Download, FolderDown, Square, Sparkles, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
+import { cn } from '@/lib/cn'
 import { formatBytes, formatPercent, formatSavedPercent, savedPercentOf } from '@/lib/format'
 import {
   selectCanSaveToFolder,
@@ -90,9 +91,26 @@ export function ActionBar() {
   const savedBytes = stats.originalBytes - stats.compressedBytes
 
   return (
-    <div className="flex flex-col gap-3 py-1">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-caption text-text-muted font-mono uppercase">
+    // Sempre escuro, nos dois temas: é o placar do lote, e precisa ganhar dos cards.
+    <div
+      data-theme="dark"
+      className="rounded-card bg-ink dark:bg-surface-raised text-text flex flex-col gap-5 p-5 sm:p-6"
+    >
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        {stats.done > 0 ? (
+          // O mesmo número da frase ao lado, só que em tamanho de placar.
+          <span
+            aria-hidden
+            className={cn(
+              'condensado text-[4rem] leading-[0.85]',
+              savedBytes < 0 ? 'text-warning' : 'text-signal',
+            )}
+          >
+            {formatSavedPercent(savedPercentOf(stats.originalBytes, stats.compressedBytes))}
+          </span>
+        ) : null}
+
+        <p className="text-small text-text-muted max-w-[52ch]">
           {stats.total} {stats.total === 1 ? 'arquivo' : 'arquivos'}
           {stats.done > 0 ? ` · ${stats.done} concluído${stats.done === 1 ? '' : 's'}` : ''}
           {stats.failed > 0 ? ` · ${stats.failed} com falha` : ''}
@@ -105,41 +123,45 @@ export function ActionBar() {
               } (${formatSavedPercent(savedPercentOf(stats.originalBytes, stats.compressedBytes))})`
             : ''}
         </p>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Button variant="ghost" onClick={clearQueue} disabled={running || busy}>
-            <Trash2 size={15} aria-hidden />
-            Limpar fila
-          </Button>
+      <div className="flex flex-wrap items-center gap-2 max-sm:*:flex-1">
+        <Button variant="ghost" onClick={clearQueue} disabled={running || busy}>
+          <Trash2 size={15} aria-hidden />
+          Limpar fila
+        </Button>
 
-          {stats.done > 0 && !running ? (
-            <>
-              {canSaveToFolder ? (
-                <Button onClick={() => void saveToFolder()} disabled={busy}>
-                  <FolderDown size={15} aria-hidden />
-                  Salvar em pasta
-                </Button>
-              ) : null}
-
-              <Button onClick={() => void downloadAll()} disabled={busy}>
-                <Download size={15} aria-hidden />
-                {stats.done === 1 ? 'Baixar' : 'Baixar tudo (.zip)'}
+        {stats.done > 0 && !running ? (
+          <>
+            {canSaveToFolder ? (
+              <Button onClick={() => void saveToFolder()} disabled={busy}>
+                <FolderDown size={15} aria-hidden />
+                Salvar em pasta
               </Button>
-            </>
-          ) : null}
+            ) : null}
 
-          {running ? (
-            <Button variant="destructive" onClick={cancelAll}>
-              <Square size={14} aria-hidden />
-              Cancelar tudo
+            <Button
+              variant={stats.queued === 0 ? 'primary' : 'secondary'}
+              onClick={() => void downloadAll()}
+              disabled={busy}
+            >
+              <Download size={15} aria-hidden />
+              {stats.done === 1 ? 'Baixar' : 'Baixar tudo (.zip)'}
             </Button>
-          ) : (
-            <Button variant="primary" onClick={() => void start()} disabled={stats.queued === 0}>
-              <Sparkles size={15} aria-hidden />
-              {mode === 'convert' ? 'Converter tudo' : 'Comprimir tudo'}
-            </Button>
-          )}
-        </div>
+          </>
+        ) : null}
+
+        {running ? (
+          <Button variant="destructive" onClick={cancelAll}>
+            <Square size={14} aria-hidden />
+            Cancelar tudo
+          </Button>
+        ) : (
+          <Button variant="primary" onClick={() => void start()} disabled={stats.queued === 0}>
+            <Sparkles size={15} aria-hidden />
+            {mode === 'convert' ? 'Converter tudo' : 'Comprimir tudo'}
+          </Button>
+        )}
       </div>
 
       <OutputStatus />

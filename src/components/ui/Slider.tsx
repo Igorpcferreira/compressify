@@ -43,11 +43,11 @@ export function Slider({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-eyebrow text-text-muted uppercase">
+      <div className="flex items-end justify-between">
+        <label htmlFor={id} className="text-small font-medium">
           {label}
         </label>
-        <output htmlFor={id} className="text-data font-mono font-bold">
+        <output htmlFor={id} className="condensado text-[1.75rem] leading-none">
           {value}%
         </output>
       </div>
@@ -64,7 +64,7 @@ export function Slider({
         style={{
           background: `linear-gradient(to right, var(--color-signal) ${filled}%, var(--color-border) ${filled}%)`,
         }}
-        className="h-1 w-full cursor-pointer appearance-none rounded-full disabled:cursor-not-allowed disabled:opacity-50 [&::-moz-range-thumb]:h-[18px] [&::-moz-range-thumb]:w-[18px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[1.5px] [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[var(--color-text)] [&::-moz-range-thumb]:bg-[var(--color-surface-raised)] [&::-webkit-slider-thumb]:h-[18px] [&::-webkit-slider-thumb]:w-[18px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[1.5px] [&::-webkit-slider-thumb]:border-[var(--color-text)] [&::-webkit-slider-thumb]:bg-[var(--color-surface-raised)]"
+        className="h-2 w-full cursor-pointer appearance-none rounded-full disabled:cursor-not-allowed disabled:opacity-50 [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[6px] [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[var(--color-text)] [&::-moz-range-thumb]:bg-[var(--color-surface-raised)] [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[6px] [&::-webkit-slider-thumb]:border-[var(--color-text)] [&::-webkit-slider-thumb]:bg-[var(--color-surface-raised)]"
       />
 
       {(minLabel ?? maxLabel) ? (

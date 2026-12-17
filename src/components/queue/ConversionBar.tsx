@@ -37,8 +37,8 @@ import {
 } from '@/store/queue'
 
 const SELECT_CLASS =
-  'border-border bg-surface-raised h-control rounded-button text-small text-text px-3 ' +
-  'transition-colors disabled:opacity-50 border'
+  'seletor bg-surface h-control rounded-button text-small text-text w-full min-w-0 pr-7 pl-2.5 ' +
+  'transition-colors disabled:opacity-50'
 
 /** Só os quatro concretos: `smart` e `original` não são um destino, são uma regra. */
 function isConcreteFormat(value: string): value is ImageFormat {
@@ -59,12 +59,9 @@ export function ConversionBar() {
   const target = isConcreteFormat(options.outputFormat) ? options.outputFormat : ''
 
   return (
-    <section
-      aria-label="Conversão de formato"
-      className="border-border bg-surface-raised rounded-card flex flex-col gap-2.5 border p-5"
-    >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
-        <span className="text-small text-text-muted">Converter de</span>
+    <section aria-label="Conversão de formato" className="flex flex-col gap-3 p-5">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5">
+        <span className="text-small col-span-3 font-medium">Converter de</span>
 
         <select
           aria-label="Formato de origem"

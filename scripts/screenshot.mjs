@@ -173,7 +173,7 @@ try {
   // Alto o bastante para caber a página inteira em uso — cabeçalho, dropzone,
   // preferências e os cards com resultado — sem virar uma tira comprida.
   const larga = await browser.newPage({
-    viewport: { width: 1280, height: 1420 },
+    viewport: { width: 1280, height: 1050 },
     deviceScaleFactor: 1.5,
   })
 
@@ -211,13 +211,17 @@ try {
     // No celular a página não cabe numa tela só, então a foto é da parte que
     // interessa: o resumo do lote, as saídas e os arquivos prontos.
     const resumo = celular.getByText(/arquivos · .* concluídos/).first()
-    const topo = await resumo.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
-    // Os 18 px de folga acima do resumo são calculados para o card de
-    // preferências, logo acima dele, sair inteiro do enquadramento: uma borda
-    // solta encostada na barra de status lê como defeito da moldura.
+    // O placar do lote é escuro nos dois temas e carrega o próprio `data-theme`.
+    const topo = await resumo.evaluate(
+      (el) =>
+        (el.closest('[data-theme="dark"]') ?? el).getBoundingClientRect().top + window.scrollY,
+    )
+    // A folga acima do placar é menor que o vão até o bloco de cima, para ele
+    // sair inteiro do enquadramento: uma borda solta encostada na barra de
+    // status lê como defeito da moldura.
     await celular.evaluate((y) => {
       window.scrollTo(0, y)
-    }, topo - 18)
+    }, topo - 10)
     await delay(400)
 
     const tela = await celular.screenshot()

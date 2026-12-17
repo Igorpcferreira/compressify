@@ -31,11 +31,9 @@ function LockIcon() {
 
 export function PrivacyBadge() {
   return (
-    <span className="bg-signal/10 border-signal-deep/22 text-signal-deep dark:border-signal/30 dark:text-signal inline-flex h-seal items-center gap-2.5 rounded-pill border px-3.5">
+    <span className="text-signal-deep dark:text-signal inline-flex items-center gap-2">
       <LockIcon />
-      <span className="text-caption font-semibold">
-        Processado no seu navegador · Nada é enviado
-      </span>
+      <span className="text-small font-semibold">Processado no seu navegador · Nada é enviado</span>
     </span>
   )
 }

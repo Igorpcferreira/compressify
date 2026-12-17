@@ -69,17 +69,14 @@ export function OptionsPanel() {
   const active = matchProfile(options)
 
   return (
-    <section
-      aria-label="Preferências de compressão"
-      className="border-border bg-surface-raised rounded-card flex flex-col gap-7 border p-7"
-    >
+    <section aria-label="Preferências de compressão" className="flex flex-col gap-5 p-5">
       <div className="flex items-center gap-3">
         <Settings2 size={18} className="text-text-muted" aria-hidden />
         <h2 className="text-h3">Preferências</h2>
       </div>
 
-      <div className="flex flex-col gap-3">
-        <span className="text-eyebrow text-text-muted uppercase">Perfil</span>
+      <div className="flex flex-col gap-2.5">
+        <span className="text-small font-medium">Perfil</span>
         {/*
           Botões comuns, não um radiogroup: um perfil não é um valor da
           configuração, é um atalho que **escreve** vários valores de uma vez.
@@ -88,7 +85,7 @@ export function OptionsPanel() {
           vigor sem prometer um grupo de escolha que não existe — repare que
           "Personalizado" não é clicável: ele é o que sobra.
         */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           {PROFILES.map((profile) => {
             const selected = active?.id === profile.id
 
@@ -101,7 +98,7 @@ export function OptionsPanel() {
                 disabled={disabled}
                 onClick={() => applyProfile(profile.id)}
                 className={cn(
-                  'h-control-sm text-small rounded-pill px-4 transition-colors',
+                  'h-control-sm text-small rounded-pill px-3 transition-colors',
                   'disabled:pointer-events-none disabled:opacity-50',
                   selected
                     ? 'bg-ink dark:bg-white dark:text-ink font-medium text-white'
@@ -120,15 +117,13 @@ export function OptionsPanel() {
             clicável. O separador e o itálico dizem "é isto que está valendo"
             em vez de "clique aqui".
           */}
-          {!active && (
-            <span className="text-caption text-text-muted ml-1 italic">· Personalizado</span>
-          )}
+          {!active && <span className="text-caption text-text-muted italic">· Personalizado</span>}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-start gap-x-8 gap-y-6">
-        <div className="flex flex-col gap-3">
-          <span className="text-eyebrow text-text-muted uppercase">Modo</span>
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2.5">
+          <span className="text-small font-medium">Modo</span>
           <SegmentedControl
             label="Modo de compressão"
             value={options.mode}
@@ -139,9 +134,9 @@ export function OptionsPanel() {
         </div>
 
         {options.mode === 'target' && (
-          <div className="flex flex-col gap-3">
-            <span className="text-eyebrow text-text-muted uppercase">Meta de tamanho</span>
-            <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex flex-col gap-2.5">
+            <span className="text-small font-medium">Meta de tamanho</span>
+            <div className="flex flex-col gap-2">
               <SegmentedControl
                 label="Meta de tamanho"
                 value={options.preset}
@@ -152,7 +147,7 @@ export function OptionsPanel() {
               />
 
               {options.preset === 'custom' && (
-                <label className="border-border bg-surface-raised h-control rounded-button flex items-center gap-2 border px-3.5">
+                <label className="bg-surface h-control rounded-button flex items-center gap-2 px-3.5">
                   <span className="sr-only">Meta personalizada em MB</span>
                   <input
                     type="number"
@@ -163,7 +158,7 @@ export function OptionsPanel() {
                     disabled={disabled}
                     value={options.customTargetMb ?? 10}
                     onChange={(event) => setOptions({ customTargetMb: Number(event.target.value) })}
-                    className="text-data w-16 bg-transparent font-mono font-medium outline-none"
+                    className="text-data min-w-0 flex-1 bg-transparent font-mono font-medium outline-none"
                   />
                   <span className="text-caption text-text-muted font-mono">MB</span>
                 </label>
@@ -173,8 +168,8 @@ export function OptionsPanel() {
         )}
       </div>
 
-      <div className="flex flex-col gap-3">
-        <span className="text-eyebrow text-text-muted uppercase">Formato de saída</span>
+      <div className="flex flex-col gap-2.5">
+        <span className="text-small font-medium">Formato de saída</span>
         <ChipGroup
           label="Formato de saída"
           value={options.outputFormat}
