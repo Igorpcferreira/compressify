@@ -48,7 +48,7 @@ function StageMark({ dragging, compact }: { dragging: boolean; compact: boolean 
         'pointer-events-none absolute',
         compact
           ? 'top-1/2 right-8 hidden h-[62%] -translate-y-1/2 sm:block'
-          : 'right-5 bottom-5 h-24 sm:right-10 sm:bottom-auto sm:top-1/2 sm:h-[62%] sm:-translate-y-1/2',
+          : 'right-5 bottom-5 h-[min(6rem,20vw)] sm:right-10 sm:bottom-auto sm:top-1/2 sm:h-[62%] sm:-translate-y-1/2',
       )}
     >
       <path

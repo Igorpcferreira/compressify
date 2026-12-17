@@ -60,8 +60,9 @@ export function ConversionBar() {
 
   return (
     <section aria-label="Conversão de formato" className="flex flex-col gap-3 p-5">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5">
-        <span className="text-small col-span-3 font-medium">Converter de</span>
+      {/* No celular os dois não cabem lado a lado sem cortar o texto: empilham. */}
+      <div className="grid items-center gap-1.5 min-[30rem]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <span className="text-small font-medium min-[30rem]:col-span-3">Converter de</span>
 
         <select
           aria-label="Formato de origem"
@@ -81,7 +82,11 @@ export function ConversionBar() {
           ))}
         </select>
 
-        <ArrowRight size={16} className="text-text-muted" aria-hidden />
+        <ArrowRight
+          size={16}
+          className="text-text-muted rotate-90 justify-self-center min-[30rem]:rotate-0"
+          aria-hidden
+        />
 
         <select
           aria-label="Formato de destino"
