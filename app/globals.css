@@ -36,16 +36,16 @@
      Estes três tokens existem porque os valores originais do board reprovam
      no WCAG AA. Não substituem os de cima: convivem com eles, cada um no
      contexto em que é seguro. */
-  --color-on-signal: #023b2c; /* texto sobre Signal — 6,44:1  (board: #04624A, 3,76:1) */
-  --color-slate-dark: #8a908c; /* texto secundário no escuro — 5,99:1 sobre Ink (board: #6B716D, 3,91:1) */
-  --color-error-text: #d93030; /* mensagem de erro sobre claro — 4,54:1 (board: #FF4D4D, 3,27:1) */
+  --color-on-signal: #023b2c; /* texto sobre Signal: 6,44:1  (board: #04624A, 3,76:1) */
+  --color-slate-dark: #8a908c; /* texto secundário no escuro: 5,99:1 sobre Ink (board: #6B716D, 3,91:1) */
+  --color-error-text: #d93030; /* mensagem de erro sobre claro: 4,54:1 (board: #FF4D4D, 3,27:1) */
 
   /* -- tipografia -- */
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Escala do board. O tracking é por nível, não global — o brief citava
+  /* Escala do board. O tracking é por nível, não global: o brief citava
      -0.035em para tudo, mas o board usa valores distintos por tamanho. */
   --text-display: 3.5rem; /* 56px */
   --text-display--line-height: 3.75rem; /* 60px */
@@ -62,7 +62,7 @@
   --text-h2--letter-spacing: -0.025em;
   --text-h2--font-weight: 600;
 
-  --text-h3: 1.25rem; /* 20px — Inter, não Bricolage */
+  --text-h3: 1.25rem; /* 20px: Inter, não Bricolage */
   --text-h3--line-height: 1.35;
   --text-h3--letter-spacing: -0.01em;
   --text-h3--font-weight: 600;
@@ -78,7 +78,7 @@
   --text-caption--letter-spacing: 0.02em;
   --text-caption--font-weight: 500;
 
-  --text-data: 0.875rem; /* 14px — sempre JetBrains Mono, tabular */
+  --text-data: 0.875rem; /* 14px: sempre JetBrains Mono, tabular */
   --text-data--line-height: 1.4;
 
   /* Rótulo de seção: 11-12px, 600, tracking largo, caixa alta */
@@ -111,7 +111,7 @@
 
 /* ---------------------------------------------------------------------------
    Superfícies semânticas: um par de tokens por papel, resolvido por tema.
-   Os componentes usam estes, nunca os neutros crus — é o que mantém o modo
+   Os componentes usam estes, nunca os neutros crus: é o que mantém o modo
    escuro completo em vez de um afterthought.
    --------------------------------------------------------------------------- */
 @theme inline {
@@ -251,7 +251,7 @@
   }
 }
 
-/* prefers-reduced-motion respeitado globalmente — exigência do brief §7. */
+/* prefers-reduced-motion respeitado globalmente: exigência do brief §7. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

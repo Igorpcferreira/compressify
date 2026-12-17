@@ -51,7 +51,7 @@ describe('suporte de entrada', () => {
   })
 })
 
-describe('resolveOutputFormat — modo smart', () => {
+describe('resolveOutputFormat: modo smart', () => {
   it('converte tudo para WebP', () => {
     expect(resolveOutputFormat('foto.jpg', 'smart')).toBe('webp')
     expect(resolveOutputFormat('foto.png', 'smart')).toBe('webp')
@@ -63,7 +63,7 @@ describe('resolveOutputFormat — modo smart', () => {
   })
 })
 
-describe('resolveOutputFormat — modo original', () => {
+describe('resolveOutputFormat: modo original', () => {
   it.each([
     ['foto.jpg', 'jpeg'],
     ['foto.jpeg', 'jpeg'],
@@ -101,7 +101,7 @@ describe('inputFormatOf', () => {
   })
 })
 
-describe('resolveOutputFormat — formato explícito', () => {
+describe('resolveOutputFormat: formato explícito', () => {
   it.each(['jpeg', 'webp', 'avif', 'png'] as const)('respeita %s', (format) => {
     expect(resolveOutputFormat('foto.jpg', format)).toBe(format)
   })

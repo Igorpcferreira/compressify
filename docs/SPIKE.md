@@ -1,4 +1,4 @@
-# Spike do motor — Incremento 0
+# Spike do motor: Incremento 0
 
 > Objetivo: responder **go/no-go** sobre os codecs WASM antes de escrever qualquer
 > linha de UI. O `PLANO.md` afirmava que este era o maior risco do projeto; este
@@ -10,17 +10,17 @@
 
 ## Veredito
 
-**GO** — o motor é viável no navegador. Mas as medições derrubaram **quatro suposições
+**GO**: o motor é viável no navegador. Mas as medições derrubaram **quatro suposições
 do `PLANO.md`**, uma delas séria o bastante para virar decisão de produto.
 
 | Descoberta                                                                 | Efeito no plano                                |
 | -------------------------------------------------------------------------- | ---------------------------------------------- |
 | AVIF com `speed: 8` é **6,3× mais rápido** que com `speed: 6`              | Viabiliza o AVIF. Muda §3.6                    |
-| Firefox é **3–9× mais lento que o Chromium em WASM**                       | Novo. Muda o dimensionamento e a UX            |
+| Firefox é **3 a 9× mais lento que o Chromium em WASM**                     | Novo. Muda o dimensionamento e a UX            |
 | `oxipng` nível 1 entrega os **mesmos bytes** do nível 2 em metade do tempo | Muda §3.4                                      |
-| `image-q` custa 13–32 s por imagem de 12MP mesmo otimizado                 | Ameaça a decisão 1. **Precisa da sua escolha** |
+| `image-q` custa 13 a 32 s por imagem de 12MP mesmo otimizado               | Ameaça a decisão 1. **Precisa da sua escolha** |
 | `target_size` do libwebp **estoura a meta**                                | Rejeitado. A busca binária fica                |
-| Decode nativo ganha 1,0–6,9×, não "ordens de grandeza"                     | Corrige um exagero meu em §3.2                 |
+| Decode nativo ganha 1,0 a 6,9×, não "ordens de grandeza"                   | Corrige um exagero meu em §3.2                 |
 | Saída antecipada da busca economiza ~14%, não ~30%                         | Corrige minha estimativa em §3.1               |
 
 ---
@@ -30,16 +30,16 @@ do `PLANO.md`**, uma delas séria o bastante para virar decisão de produto.
 - Codecs reais nas versões fixadas no `PLANO.md`, empacotados por Vite e servidos como
   build de produção (não dev server).
 - **Tudo roda dentro de um Web Worker**, como em produção. Isso também valida que os
-  codecs funcionam em contexto de worker — risco que estava aberto.
+  codecs funcionam em contexto de worker: risco que estava aberto.
 - Chromium 141 e Firefox 153, via Playwright, sequencialmente na mesma máquina
   (16 núcleos lógicos, `crossOriginIsolated: false`).
 - Imagem de teste gerada proceduralmente com entropia de fotografia: gradiente de céu,
   brilho radial, bandas de terreno, arestas duras e ruído de alta frequência. LCG com
-  semente fixa — verifiquei que os dois navegadores produzem bytes idênticos, então as
+  semente fixa: verifiquei que os dois navegadores produzem bytes idênticos, então as
   comparações são válidas.
 - **Warmup descartado** antes de cada medição cronometrada. Sem isso a primeira rodada
   produziu absurdos (12MP "mais lento" que 24MP), porque a primeira chamada paga
-  instanciação do módulo WASM e JIT. Mediana de 2–3 execuções; AVIF e `oxipng` com
+  instanciação do módulo WASM e JIT. Mediana de 2 a 3 execuções; AVIF e `oxipng` com
   execução única por custo.
 
 > **Ressalva sobre o Firefox:** o build do Playwright é uma variante compilada pelo
@@ -87,7 +87,7 @@ No `PLANO.md` §3.2 escrevi que o decode nativo seria "ordens de grandeza mais r
 **Estava errado.** No Chromium o ganho é modesto e, em JPEG de 12MP, o decoder WASM foi
 _mais rápido_ que o nativo. A justificativa real é outra e continua forte:
 
-1. **No Firefox o ganho é grande** — 3–7×. E o Firefox é justamente onde sobra menos
+1. **No Firefox o ganho é grande**: 3 a 7×. E o Firefox é justamente onde sobra menos
    margem (§4).
 2. **1,5 MB de WASM fora do caminho crítico**, que é o que salva a meta de Lighthouse.
 3. **Orientação EXIF resolvida em todos os formatos**, não só JPEG.
@@ -131,8 +131,8 @@ Auxiliares:
 O Firefox é consistentemente **3 a 10× mais lento** que o Chromium nos codecs. Isso não
 aparecia em lugar nenhum do brief nem do plano.
 
-Para saber se é o WASM ou o build inteiro, rodei uma linha de base em **JavaScript puro**
-— a geração procedural da imagem de 12MP, laços numéricos sobre typed arrays, sem WASM:
+Para saber se é o WASM ou o build inteiro, rodei uma linha de base em **JavaScript puro**:
+a geração procedural da imagem de 12MP, laços numéricos sobre typed arrays, sem WASM:
 
 |                                           | Chromium | Firefox | razão    |
 | ----------------------------------------- | -------- | ------- | -------- |
@@ -140,7 +140,7 @@ Para saber se é o WASM ou o build inteiro, rodei uma linha de base em **JavaScr
 | `image-q` 12MP (JS puro, alocação pesada) | 21,1 s   | 83,0 s  | **3,9×** |
 | AVIF 12MP `speed: 6` (WASM)               | 9,5 s    | 88,9 s  | **9,4×** |
 
-**Conclusão: não é o build.** Em JS numérico apertado o Firefox está a 1,3× — normal. A
+**Conclusão: não é o build.** Em JS numérico apertado o Firefox está a 1,3×, normal. A
 diferença explode no WASM (9×) e no JS pesado em alocação (4×). É característica de
 carga, não de máquina.
 
@@ -155,14 +155,14 @@ Três coisas entram no plano:
 2. **O aviso de custo na UI passa a ser sensível ao navegador**, não só ao formato. A
    combinação AVIF + meta + arquivo grande no Firefox precisa avisar antes de começar.
 3. **A degradação documentada do README ganha número real.** "Funciona em Chrome,
-   Firefox e Safari (com degradação documentada onde houver)" — a degradação é esta, e
+   Firefox e Safari (com degradação documentada onde houver)": a degradação é esta, e
    agora ela tem tabela.
 
 ---
 
 ## 5. Mitigações medidas
 
-### 5.1 AVIF: o parâmetro `speed` resolve — este é o achado que salva o formato
+### 5.1 AVIF: o parâmetro `speed` resolve, este é o achado que salva o formato
 
 Imagem de 12MP, qualidade nominal 50:
 
@@ -173,14 +173,14 @@ Imagem de 12MP, qualidade nominal 50:
 | 10                                | 1,1 s     | 10,8 s     | 453.221 |
 
 `speed: 8` é **6,3× mais rápido no Chromium e 6,5× no Firefox**, e o arquivo sai 13%
-menor. Os bytes foram idênticos nos dois navegadores — o encoder é determinístico.
+menor. Os bytes foram idênticos nos dois navegadores: o encoder é determinístico.
 
 **Cuidado ao ler isso:** menor não significa melhor. A qualidade nominal 50 é
 interpretada de forma diferente em cada preset de velocidade; o arquivo de `speed: 8` é
 menor porque também é de qualidade um pouco menor, não porque o encoder ficou mágico. O
 que o número prova é que existe um ponto de operação muito melhor que o do plano.
 
-`speed: 10` só ganha mais 27% de tempo sobre o 8 e piora o tamanho — não compensa.
+`speed: 10` só ganha mais 27% de tempo sobre o 8 e piora o tamanho, não compensa.
 
 **Decisão: AVIF passa a usar `speed: 8`.** Consequência de fidelidade em §7.
 
@@ -203,7 +203,7 @@ O nível 2 custa **62% mais tempo no Chromium e 118% mais no Firefox** para entr
 
 **Decisão: nível 1.** O `PLANO.md` §3.4 será corrigido.
 
-### 5.3 image-q: funciona, mas o preço é alto — precisa da sua decisão
+### 5.3 image-q: funciona, mas o preço é alto, precisa da sua decisão
 
 | Variante (12MP)                    | Chromium   | Firefox    |
 | ---------------------------------- | ---------- | ---------- |
@@ -215,7 +215,7 @@ navegador** é caro demais para um lote. Uma pasta com 30 PNGs de 12MP levaria 7
 só quantizando no Chromium, e 16 minutos no Firefox.
 
 Isto é o único ponto onde o spike não fecha sozinho. Três caminhos, na minha ordem de
-preferência — **detalhados na §8, onde peço sua escolha**.
+preferência: **detalhados na §8, onde peço sua escolha**.
 
 Lembrando o escopo real: o formato padrão é `smart`, que converte PNG → WebP. Este
 caminho só é exercido quando o usuário escolhe PNG explicitamente ou "manter original"
@@ -226,14 +226,14 @@ com entrada PNG, **e** puxa a qualidade abaixo de 88.
 Testei substituir a busca binária pelo `target_size` nativo do libwebp, que eu havia
 sinalizado na Etapa 1 como possível ganho grande. Imagem de 12MP:
 
-| Meta   | Método                     | Chromium | Firefox | Encodes | Resultado                |
-| ------ | -------------------------- | -------- | ------- | ------- | ------------------------ |
-| 1 MB   | busca binária (7 fixos)    | 9,4 s    | 61,1 s  | 7       | 1024 KB — 100,0% da meta |
-| 1 MB   | busca com saída antecipada | 10,2 s   | 49,3 s  | 6       | 1024 KB — idêntico       |
-| 1 MB   | `target_size` nativo       | 5,9 s    | 39,2 s  | 1       | 1016 KB — 99,2%          |
-| 0,5 MB | busca binária (7 fixos)    | 7,2 s    | 51,4 s  | 7       | 495 KB — 96,6%           |
-| 0,5 MB | busca com saída antecipada | 6,2 s    | 42,8 s  | 6       | 495 KB — idêntico        |
-| 0,5 MB | `target_size` nativo       | 5,9 s    | 34,6 s  | 1       | **513 KB — 100,2%** ❌   |
+| Meta   | Método                     | Chromium | Firefox | Encodes | Resultado               |
+| ------ | -------------------------- | -------- | ------- | ------- | ----------------------- |
+| 1 MB   | busca binária (7 fixos)    | 9,4 s    | 61,1 s  | 7       | 1024 KB: 100,0% da meta |
+| 1 MB   | busca com saída antecipada | 10,2 s   | 49,3 s  | 6       | 1024 KB: idêntico       |
+| 1 MB   | `target_size` nativo       | 5,9 s    | 39,2 s  | 1       | 1016 KB: 99,2%          |
+| 0,5 MB | busca binária (7 fixos)    | 7,2 s    | 51,4 s  | 7       | 495 KB: 96,6%           |
+| 0,5 MB | busca com saída antecipada | 6,2 s    | 42,8 s  | 6       | 495 KB: idêntico        |
+| 0,5 MB | `target_size` nativo       | 5,9 s    | 34,6 s  | 1       | **513 KB: 100,2%** ❌   |
 
 Dois motivos para rejeitar:
 
@@ -251,7 +251,7 @@ que serve um spike.
 ### 5.4.1 Um resultado colateral: a saída antecipada foi validada empiricamente
 
 Nas quatro comparações acima, a busca com saída antecipada produziu **bytes idênticos**
-à busca de 7 iterações fixas — 1024 KB e 495 KB nos dois casos. É a confirmação prática
+à busca de 7 iterações fixas: 1024 KB e 495 KB nos dois casos. É a confirmação prática
 do argumento de monotonicidade que fiz no `PLANO.md` §3.1.
 
 Mas a economia real foi de **1 encode em 7 (~14%)**, não os ~30% que estimei. A
@@ -271,12 +271,12 @@ simultâneas):
 | **Lote de 50, 4 simultâneas**  | **~19 s** | **~109 s** |
 | Lote de 50, 8 simultâneas      | ~9 s      | ~55 s      |
 
-O modo automático costuma resolver em **um encode** quando há conversão de formato — o
+O modo automático costuma resolver em **um encode** quando há conversão de formato: o
 resultado em WebP já é menor que o JPEG de origem no primeiro degrau. É o caminho comum
 e ele é rápido.
 
 **O orçamento de memória de 48 MP está custando 2× de tempo.** 4 imagens de 12MP
-simultâneas são 192 MB de `ImageData` — folgado para qualquer navegador de desktop.
+simultâneas são 192 MB de `ImageData`: folgado para qualquer navegador de desktop.
 Proponho subir o padrão para **96 MP** e afinar no Incremento 4 com medição de memória
 real, em vez de fixar no chute que fiz no plano.
 
@@ -284,7 +284,7 @@ Pior caso do modo meta (meta inatingível, 8 níveis de escala), uma imagem de 1
 
 |                                               | Chromium | Firefox |
 | --------------------------------------------- | -------- | ------- |
-| App Electron (re-decodifica a cada tentativa) | ~106 s   | —       |
+| App Electron (re-decodifica a cada tentativa) | ~106 s   | -       |
 | Nosso motor (decode único + cache de escala)  | ~82 s    | ~305 s  |
 
 Mesmo com WASM mais lento que libvips, **o modo meta fica mais rápido que o app desktop
@@ -297,19 +297,19 @@ uma. No Firefox o pior caso é ruim o bastante para justificar a guarda de tempo
 
 Correções a aplicar quando o plano for atualizado (não editei o documento ainda):
 
-| §   | Estava                           | Fica                                                                                           |
-| --- | -------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 3.2 | "ordens de grandeza mais rápido" | 1,0–2,8× no Chromium, 2,9–6,9× no Firefox. A justificativa passa a ser bundle + EXIF + Firefox |
-| 3.1 | Saída antecipada economiza ~30%  | ~14% (1 encode em 7), validada como output-idêntica                                            |
-| 3.4 | oxipng nível 2                   | **nível 1** — mesmos bytes, 40–55% mais rápido                                                 |
-| 3.6 | AVIF `speed`/`effort` padrão     | **`speed: 8`** — 6,3× mais rápido                                                              |
-| 2.1 | Orçamento de 48 MP               | **96 MP**, a afinar no Incremento 4                                                            |
-| 3.1 | Tolerância de ±10% vs Electron   | Mantida para JPEG/WebP/PNG. **AVIF fica fora da banda** — ver abaixo                           |
-| —   | —                                | **Novo:** guarda de orçamento de tempo por arquivo (20 s)                                      |
-| —   | —                                | **Novo:** tabela de degradação do Firefox no README                                            |
+| §   | Estava                           | Fica                                                                                               |
+| --- | -------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 3.2 | "ordens de grandeza mais rápido" | 1,0 a 2,8× no Chromium, 2,9 a 6,9× no Firefox. A justificativa passa a ser bundle + EXIF + Firefox |
+| 3.1 | Saída antecipada economiza ~30%  | ~14% (1 encode em 7), validada como output-idêntica                                                |
+| 3.4 | oxipng nível 2                   | **nível 1**: mesmos bytes, 40 a 55% mais rápido                                                    |
+| 3.6 | AVIF `speed`/`effort` padrão     | **`speed: 8`**, 6,3× mais rápido                                                                   |
+| 2.1 | Orçamento de 48 MP               | **96 MP**, a afinar no Incremento 4                                                                |
+| 3.1 | Tolerância de ±10% vs Electron   | Mantida para JPEG/WebP/PNG. **AVIF fica fora da banda**: ver abaixo                                |
+| -   | -                                | **Novo:** guarda de orçamento de tempo por arquivo (20 s)                                          |
+| -   | -                                | **Novo:** tabela de degradação do Firefox no README                                                |
 
 **Sobre a fidelidade do AVIF.** Com `speed: 8` o AVIF se afasta mais do app Electron que
-os demais formatos — o Sharp usava `effort: 5`, mais próximo de `speed: 6`. O ganho de
+os demais formatos: o Sharp usava `effort: 5`, mais próximo de `speed: 6`. O ganho de
 6,3× é grande demais para recusar em nome de paridade com um app que ninguém mais vai
 rodar. **Proponho que o AVIF seja explicitamente excluído da banda de ±10%** do critério
 de aceite #2 e tratado como "melhor esforço", com a razão documentada no README.
@@ -322,37 +322,37 @@ Você aprovou o `image-q` na Etapa 2 com base na minha estimativa de custo. A me
 mostrou que o custo é maior do que eu supunha: **13,6 s por imagem de 12MP no Chromium,
 32 s no Firefox**, já na variante otimizada. Por isso devolvo a decisão com dados.
 
-**A — Escrever nosso próprio quantizador** _(minha recomendação)_
+**A: Escrever nosso próprio quantizador** _(minha recomendação)_
 Histograma sobre amostra → median cut → LUT de 15 bits (32.768 entradas) → aplicação por
 lookup direto. A etapa de aplicação vira O(n) com uma consulta por pixel, e a estimativa
-é de **200–400 ms a 12MP** — cerca de 40× mais rápido que o `image-q`. São ~120 linhas,
+é de **200 a 400 ms a 12MP**: cerca de 40× mais rápido que o `image-q`. São ~120 linhas,
 puras e perfeitamente testáveis, e removem uma dependência. Custo: mais código nosso
 para manter, e um dia a mais no Incremento 3.
 
-**B — Manter o `image-q`, com portão de tamanho**
+**B: Manter o `image-q`, com portão de tamanho**
 Aplica quantização só em imagens até ~8 MP; acima disso, PNG sem perda com aviso claro
 na UI. Zero código novo, mas entrega uma inconsistência que o usuário percebe: a mesma
 opção se comporta diferente conforme o tamanho do arquivo.
 
-**C — PNG sempre sem perda**
+**C: PNG sempre sem perda**
 Reverte a decisão 1. O mais simples e o mais rápido; abre mão de uma capacidade que o
 app Electron tinha.
 
-Sigo com a **A** se você não tiver preferência — é a que preserva a funcionalidade sem
+Sigo com a **A** se você não tiver preferência: é a que preserva a funcionalidade sem
 o custo, e o código é pequeno e testável. Diga se prefere B ou C.
 
 ---
 
 ## 9. Riscos de §11 do plano, reavaliados
 
-| Risco                                 | Situação após o spike                                                                                                                                                                                                                                         |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AVIF lento demais                     | **Resolvido** com `speed: 8` (§5.1)                                                                                                                                                                                                                           |
-| WASM do jSquash não empacotar bem     | **Resolvido** para Vite/Rollup — build limpa, `.wasm` emitidos, codecs funcionam dentro de Worker. Turbopack ainda a verificar no Incremento 1                                                                                                                |
-| Safari com limites de memória menores | **Em aberto** — o Playwright/WebKit não foi medido aqui. Vai para o Incremento 1                                                                                                                                                                              |
-| `image-q` lento em imagens grandes    | **Confirmado, pior que o previsto** — §8                                                                                                                                                                                                                      |
-| —                                     | **Novo:** desempenho do Firefox (§4)                                                                                                                                                                                                                          |
-| —                                     | **Novo:** o `@jsquash/avif` quebrou uma vez no Firefox sob pressão de memória, ao instanciar o módulo pela segunda vez. Não reproduziu na segunda tentativa. O pool precisa tratar falha de worker com retry — já previsto em §2.2, agora com motivo concreto |
+| Risco                                 | Situação após o spike                                                                                                                                                                                                                                        |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| AVIF lento demais                     | **Resolvido** com `speed: 8` (§5.1)                                                                                                                                                                                                                          |
+| WASM do jSquash não empacotar bem     | **Resolvido** para Vite/Rollup: build limpa, `.wasm` emitidos, codecs funcionam dentro de Worker. Turbopack ainda a verificar no Incremento 1                                                                                                                |
+| Safari com limites de memória menores | **Em aberto**: o Playwright/WebKit não foi medido aqui. Vai para o Incremento 1                                                                                                                                                                              |
+| `image-q` lento em imagens grandes    | **Confirmado, pior que o previsto**: §8                                                                                                                                                                                                                      |
+| -                                     | **Novo:** desempenho do Firefox (§4)                                                                                                                                                                                                                         |
+| -                                     | **Novo:** o `@jsquash/avif` quebrou uma vez no Firefox sob pressão de memória, ao instanciar o módulo pela segunda vez. Não reproduziu na segunda tentativa. O pool precisa tratar falha de worker com retry: já previsto em §2.2, agora com motivo concreto |
 
 ---
 
@@ -363,11 +363,11 @@ O harness vive fora do repositório (é instrumentação, não produto). Estrutu
 ```
 spike/
   src/synth.js           gerador determinístico da imagem de teste
-  src/bench.worker.js    bateria 1 — decode/encode/resize/oxipng/image-q
-  src/mitig.worker.js    bateria 2 — speed do AVIF, níveis de oxipng, image-q, linha de base JS
-  src/webp.worker.js     bateria 3 — target_size vs busca binária
+  src/bench.worker.js    bateria 1, decode/encode/resize/oxipng/image-q
+  src/mitig.worker.js    bateria 2, speed do AVIF, níveis de oxipng, image-q, linha de base JS
+  src/webp.worker.js     bateria 3: target_size vs busca binária
   run.mjs                driver Playwright (Chromium + Firefox)
 ```
 
-Se você quiser que ele entre no repositório para reprodutibilidade, é só dizer — hoje
+Se você quiser que ele entre no repositório para reprodutibilidade, é só dizer: hoje
 optei por manter fora para não poluir a raiz do projeto.

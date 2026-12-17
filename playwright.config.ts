@@ -4,7 +4,7 @@
  * Roda contra o **build de produção servido estaticamente**, não contra o
  * `next dev`. Dois motivos: é o artefato que vai para a Vercel, com os mesmos
  * chunks e os mesmos `.wasm`, e é a única forma de o `privacy.spec.ts` afirmar
- * algo de verdade — no dev existe o websocket de HMR, que poluiria a inspeção
+ * algo de verdade: no dev existe o websocket de HMR, que poluiria a inspeção
  * de requisições.
  *
  * O `npx serve` não entra no projeto: o `next start` não funciona com
@@ -24,7 +24,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : [['list']],
 
-  // Os codecs em WASM são lentos no Firefox (3–10x o Chromium, docs/SPIKE.md
+  // Os codecs em WASM são lentos no Firefox (3 a 10x o Chromium, docs/SPIKE.md
   // §4). Um teto curto reprovaria o navegador em vez do produto.
   timeout: 120_000,
   expect: { timeout: 20_000 },

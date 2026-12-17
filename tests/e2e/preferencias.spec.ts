@@ -7,7 +7,7 @@
  *
  * O teste também é a rede de segurança da decisão descrita em
  * `QueueWorkspace`: se alguém "otimizar" a hidratação lendo `localStorage`
- * durante a primeira renderização, o React vai reclamar de divergência — e o
+ * durante a primeira renderização, o React vai reclamar de divergência, e o
  * caso do JavaScript desligado, no `a11y.spec.ts`, quebra junto.
  */
 
@@ -19,7 +19,7 @@ const CHAVE = 'compressify:preferencias:1'
  * Espera a hidratação antes de tocar em qualquer controle.
  *
  * A página vai ao ar pré-renderizada e **funciona como HTML** antes de o React
- * assumir — o que é uma qualidade do produto e uma armadilha para o teste: uma
+ * assumir: o que é uma qualidade do produto e uma armadilha para o teste: uma
  * seta pressionada nesse intervalo mexe no valor do `<input>` nativo, não chega
  * na store, e some no primeiro render do React, que é controlado. Foi assim que
  * este arquivo falhou só no WebKit e só sob carga.
@@ -119,7 +119,7 @@ test.describe('preferências', () => {
     const guardado = await page.evaluate(() => ({ ...localStorage }))
 
     // A promessa de privacidade vale para o disco local também. Só duas chaves
-    // podem existir — a preferência de compressão e a de tema — e este teste é
+    // podem existir, a preferência de compressão e a de tema, e este teste é
     // o que obriga qualquer terceira a ser uma decisão consciente.
     expect(Object.keys(guardado)).toContain(CHAVE)
     for (const chave of Object.keys(guardado)) {

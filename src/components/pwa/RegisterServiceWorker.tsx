@@ -1,15 +1,15 @@
 /**
- * Registra o service worker — e só em produção.
+ * Registra o service worker, e só em produção.
  *
  * Em `next dev` o registro seria ativamente nocivo: o service worker
  * interceptaria os chunks do Turbopack e o HMR passaria a servir a versão
- * cacheada, produzindo o bug mais confuso que um desenvolvedor pode encontrar
- * — "eu salvei o arquivo e a tela não muda". O `sw.js` também nem existe no
+ * cacheada, produzindo o bug mais confuso que um desenvolvedor pode encontrar:
+ * "eu salvei o arquivo e a tela não muda". O `sw.js` também nem existe no
  * dev: ele é gerado por `scripts/gerar-sw.mjs` a partir do `out/`.
  *
  * Não renderiza nada. Poderia ser um `<script>` inline como o `ThemeScript`,
  * mas ao contrário do tema isto não precisa acontecer antes da primeira
- * pintura — registrar depois é melhor, inclusive, porque não disputa banda com
+ * pintura: registrar depois é melhor, inclusive, porque não disputa banda com
  * o carregamento inicial que o Lighthouse mede.
  */
 
@@ -24,7 +24,7 @@ export function RegisterServiceWorker() {
 
     const registrar = (): void => {
       // A promessa é ignorada de propósito: falhar em registrar não pode
-      // impedir nada. Sem service worker o app continua funcionando — ele só
+      // impedir nada. Sem service worker o app continua funcionando: ele só
       // deixa de funcionar sem rede.
       void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {})
     }

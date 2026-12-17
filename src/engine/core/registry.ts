@@ -6,7 +6,7 @@
  * registrando um `PdfEngine` sem tocar em nada do que já existe
  * (docs/PLANO.md §1.2).
  *
- * Este módulo é a raiz de composição do motor — o único ponto de `core` que
+ * Este módulo é a raiz de composição do motor: o único ponto de `core` que
  * conhece uma implementação concreta, e só dentro da fábrica padrão.
  */
 
@@ -26,7 +26,7 @@ export function createRegistry(initial: readonly CompressionEngine[] = []): Engi
 
   return {
     register(engine) {
-      // Re-registrar o mesmo `id` substitui, em vez de acumular duplicatas —
+      // Re-registrar o mesmo `id` substitui, em vez de acumular duplicatas:
       // um recarregamento de worker não deve dobrar a lista.
       const existing = engines.findIndex((candidate) => candidate.id === engine.id)
       if (existing === -1) {

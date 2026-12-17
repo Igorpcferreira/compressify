@@ -1,4 +1,4 @@
-# Plano técnico — Compressify Web
+# Plano técnico: Compressify Web
 
 > Documento da Etapa 2. Descreve a arquitetura decidida, o inventário de dependências
 > com versões verificadas em 25/07/2026, a estrutura de pastas e o trabalho quebrado
@@ -7,7 +7,7 @@
 > **Revisado em 25/07/2026 após o Incremento 0.** As medições do
 > [`SPIKE.md`](SPIKE.md) derrubaram quatro suposições deste documento; os valores
 > abaixo já são os corrigidos. Onde um número mudou, o texto diz qual era o anterior e
-> por quê — a rastreabilidade importa mais que a limpeza.
+> por quê: a rastreabilidade importa mais que a limpeza.
 
 ---
 
@@ -15,13 +15,13 @@
 
 Quatro pontos ficaram abertos na Etapa 1. Três foram respondidos e um foi delegado a mim.
 
-| #   | Questão                               | Decisão                                                                               |
-| --- | ------------------------------------- | ------------------------------------------------------------------------------------- |
-| 1   | PNG com perda                         | **Aprovado.** Entra `image-q` para quantização. Detalhe em §3.4                       |
-| 2   | Contrastes do design system           | **Design system é ajustável.** Três emendas em §5                                     |
-| 3   | Piso de 900px                         | **Minha escolha:** corrigir para piso real de 900px. Justificativa em §3.3            |
-| 4   | Decodificação                         | **Minha escolha:** híbrida — nativa primeiro, WASM de fallback. Justificativa em §3.2 |
-| 5   | Quantização PNG (reaberta pelo spike) | **Quantizador próprio**, não `image-q`. Justificativa em §3.4                         |
+| #   | Questão                               | Decisão                                                                              |
+| --- | ------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1   | PNG com perda                         | **Aprovado.** Entra `image-q` para quantização. Detalhe em §3.4                      |
+| 2   | Contrastes do design system           | **Design system é ajustável.** Três emendas em §5                                    |
+| 3   | Piso de 900px                         | **Minha escolha:** corrigir para piso real de 900px. Justificativa em §3.3           |
+| 4   | Decodificação                         | **Minha escolha:** híbrida: nativa primeiro, WASM de fallback. Justificativa em §3.2 |
+| 5   | Quantização PNG (reaberta pelo spike) | **Quantizador próprio**, não `image-q`. Justificativa em §3.4                        |
 
 ---
 
@@ -57,7 +57,7 @@ Quatro pontos ficaram abertos na Etapa 1. Três foram respondidos e um foi deleg
 ```
 
 **Regra estrutural:** a thread principal nunca toca em pixels. Ela só orquestra,
-recebe `postMessage` e renderiza. Nenhum `ArrayBuffer` de imagem é copiado — tudo
+recebe `postMessage` e renderiza. Nenhum `ArrayBuffer` de imagem é copiado: tudo
 passa como `Transferable`.
 
 ### 1.2 A interface do motor
@@ -84,8 +84,8 @@ adiciona `PdfEngine` sem tocar no orquestrador nem na fila.
 
 ### 1.3 O ponto mais importante do plano: o algoritmo é código puro
 
-O ativo intelectual do projeto — a escada de qualidade e a busca binária com downscale
-— vira um módulo **sem nenhuma dependência de WASM, canvas ou DOM**:
+O ativo intelectual do projeto: a escada de qualidade e a busca binária com downscale:
+vira um módulo **sem nenhuma dependência de WASM, canvas ou DOM**:
 
 ```ts
 // src/engine/image/strategy.ts
@@ -100,16 +100,16 @@ A estratégia recebe uma função `render` e não sabe o que há do outro lado. 
 injetamos um renderizador sintético com modelo de tamanho conhecido; em produção,
 injetamos os codecs.
 
-Isso é o que torna o critério do brief §7 — _"o algoritmo de busca binária e a lógica de
-meta de tamanho precisam de testes unitários com casos de borda"_ — realizável de fato,
+Isso é o que torna o critério do brief §7, _"o algoritmo de busca binária e a lógica de
+meta de tamanho precisam de testes unitários com casos de borda"_, realizável de fato,
 sem carregar 3,4 MB de WASM dentro do jsdom.
 
-### 1.4 Estado — Zustand
+### 1.4 Estado: Zustand
 
 Escolhido pelo argumento de re-render, não por preferência. Com um pool de 8 workers
 reportando progresso, teremos dezenas de eventos por segundo. Em Context + reducer,
 cada evento re-renderiza todos os consumidores: 50 cards repintam porque um foi de 61%
-para 62%. O Zustand assina por seletor — cada `FileCard` observa só o próprio item.
+para 62%. O Zustand assina por seletor: cada `FileCard` observa só o próprio item.
 
 Com 50 arquivos na fila essa diferença é exatamente o critério de aceite #4 ("a aba não
 trava nem fica sem resposta").
@@ -142,7 +142,7 @@ orçamentoMP    = deviceMemory ? clamp(deviceMemory * 16, 48, 160) : 96
 
 > **Revisto após o spike.** O padrão era 48 MP. Com 48, um lote de 12MP só roda 4 em
 > paralelo e o tempo dobra (§6 do `SPIKE.md`): 19 s em vez de 9 s para 50 fotos no
-> Chromium. 8 imagens de 12MP simultâneas são ~384 MB de `ImageData` — folgado num
+> Chromium. 8 imagens de 12MP simultâneas são ~384 MB de `ImageData`: folgado num
 > desktop. O valor volta a ser afinado com medição real de memória no Incremento 4.
 
 Cada job reserva `width × height / 1e6` MP antes de entrar num worker e libera ao sair.
@@ -151,7 +151,7 @@ O despacho só ocorre se houver worker livre **e** orçamento disponível.
 Motivo: uma imagem de 24 MP decodificada ocupa 96 MB de RGBA; com a cópia
 redimensionada e os buffers internos do encoder, ~300 MB por worker. Oito workers com
 fotos grandes = 2,4 GB e a aba morre. Com o orçamento, oito fotos de 2 MP rodam em
-paralelo (16 MP), mas duas de 24 MP já saturam — que é o comportamento correto.
+paralelo (16 MP), mas duas de 24 MP já saturam, que é o comportamento correto.
 
 Um job cujo tamanho isolado excede o orçamento roda mesmo assim, sozinho, com aviso na
 UI. Melhor tentar do que recusar.
@@ -163,7 +163,7 @@ envia `{ type: 'abort', jobId }` aos workers ocupados. O worker checa `signal.ab
 entre tentativas de encode (o ponto natural de interrupção, já que um encode individual
 não é interrompível).
 
-Se um worker não responder em 2 s após o abort, ele é **terminado e recriado** — é o
+Se um worker não responder em 2 s após o abort, ele é **terminado e recriado**: é o
 único jeito de garantir o cancelamento durante um encode AVIF longo. O pool mantém
 workers como recurso substituível, não como singleton.
 
@@ -174,14 +174,14 @@ job como `error`.
 
 ### 2.2.1 Guarda de orçamento de tempo (novo, vindo do spike)
 
-O Firefox roda os codecs 3–10× mais devagar que o Chromium (`SPIKE.md` §4). No pior caso
+O Firefox roda os codecs 3 a 10× mais devagar que o Chromium (`SPIKE.md` §4). No pior caso
 do modo meta, uma imagem de 12MP levaria ~305 s lá. Isso trava a fila e o usuário fecha
 a aba.
 
 Cada job recebe um **teto de 20 s**. Ao estourar, a busca para e devolve o melhor
 resultado obtido até ali com status `warning` e mensagem explícita ("interrompido pelo
 limite de tempo; este é o menor tamanho alcançado"). O teto é do job inteiro, não de
-cada encode, e é verificado no mesmo ponto do `signal.aborted` — entre tentativas.
+cada encode, e é verificado no mesmo ponto do `signal.aborted`: entre tentativas.
 
 ### 2.3 Progresso real por arquivo
 
@@ -191,8 +191,8 @@ O worker reporta a cada tentativa concluída:
 - **Modo meta:** `10% + 85% × (tentativasFeitas / tentativasEstimadas)`, onde a
   estimativa começa em 7 e é reestimada a cada novo nível de escala.
 
-O percentual é **clampado como monotônico** — nunca anda para trás, mesmo quando a
-estimativa piora — e trava em 95% até o resultado sair. Progresso que retrocede lê como
+O percentual é **clampado como monotônico** (nunca anda para trás, mesmo quando a
+estimativa piora) e trava em 95% até o resultado sair. Progresso que retrocede lê como
 bug mesmo quando é honesto.
 
 ---
@@ -205,7 +205,7 @@ bug mesmo quando é honesto.
 
 - Escada de qualidade do modo automático, incluindo a injeção da qualidade escolhida
   pelo usuário no conjunto `[requestedQuality, 82, 74, 66, 58, 48, 38]`, deduplicado,
-  clampado em 24–95 e ordenado decrescente.
+  clampado em 24 a 95 e ordenado decrescente.
 - Busca binária: `low = 24`, `high = min(qualidadeMax, 95)`, meta efetiva
   `min(metaPedida, max(1024, floor(originalBytes × 0.98)))`.
 - Downscale progressivo por fator 0,84, até 8 níveis.
@@ -231,18 +231,18 @@ bug mesmo quando é honesto.
 
 **O que não será idêntico, e precisa estar no critério de aceite:**
 
-Os encoders são outros. Sharp/AVIF usa `effort: 0–9` (maior = mais lento); jSquash/AVIF
-usa `speed: 0–10` (maior = mais **rápido**) — escalas invertidas e não equivalentes.
+Os encoders são outros. Sharp/AVIF usa `effort: 0 a 9` (maior = mais lento); jSquash/AVIF
+usa `speed: 0 a 10` (maior = mais **rápido**), escalas invertidas e não equivalentes.
 Sharp/WebP usa `effort`, jSquash usa `method`. Proponho que o critério de aceite #2
 ("resultados equivalentes ao app Electron") seja lido como:
 
 > Sobre o mesmo conjunto de teste: a meta de tamanho é atingida ou não atingida
 > igualmente, e o tamanho final fica dentro de **±10%** do produzido pelo app Electron.
-> **O AVIF fica fora desta banda** e é tratado como melhor esforço — ver §3.6.
+> **O AVIF fica fora desta banda** e é tratado como melhor esforço: ver §3.6.
 
 Bytes idênticos não é uma meta alcançável e perseguir isso seria desperdício.
 
-### 3.2 Decodificação — híbrida (decisão 4)
+### 3.2 Decodificação: híbrida (decisão 4)
 
 **Caminho principal:** `createImageBitmap(blob, { imageOrientation: 'from-image' })` →
 `OffscreenCanvas` → `getImageData()`, tudo dentro do worker.
@@ -252,31 +252,31 @@ Bytes idênticos não é uma meta alcançável e perseguir isso seria desperdíc
 
 Por quê:
 
-- **No Firefox o ganho é grande: 2,9–6,9×** — e o Firefox é onde sobra menos margem
+- **No Firefox o ganho é grande: 2,9 a 6,9×**, e o Firefox é onde sobra menos margem
   (`SPIKE.md` §4). O decode roda em 100% dos arquivos.
 - Resolve orientação EXIF para **todos** os formatos, não só JPEG. O `.rotate()` do
   Sharp é requisito de fidelidade: sem ele, toda foto de celular sai deitada.
 - Tira ~1,5 MB de WASM do caminho crítico (mozjpeg_dec 163 KB + webp_dec 135 KB +
-  avif_dec 1,14 MB + png 177 KB) — é o que sustenta a meta de Lighthouse.
+  avif_dec 1,14 MB + png 177 KB): é o que sustenta a meta de Lighthouse.
 
 > **Revisto após o spike.** Este parágrafo dizia que o decode nativo seria "ordens de
 > grandeza mais rápido". **Era exagero.** No Chromium o ganho vai de 1,0× a 2,8× e, em
 > JPEG de 12MP, o decoder WASM foi na verdade **mais rápido** que o nativo. A decisão se
-> mantém, mas apoiada no Firefox, no bundle e no EXIF — não na velocidade em Chromium.
+> mantém, mas apoiada no Firefox, no bundle e no EXIF: não na velocidade em Chromium.
 
 Riscos aceitos e mitigados:
 
 - O readback do canvas passa pelo gerenciamento de cor. Uso
   `getContext('2d', { colorSpace: 'srgb', willReadFrequently: true })` para fixar o
   espaço. O Sharp já descarta o perfil ICC por padrão hoje, então o app desktop tem o
-  mesmo desvio em imagens wide-gamut — não é regressão.
+  mesmo desvio em imagens wide-gamut: não é regressão.
 - Firefox com `privacy.resistFingerprinting` injeta ruído no `getImageData`. Afeta
   pixels de forma imperceptível e não corrompe. Documentado no README como degradação
   conhecida.
 - PNG de 16 bits é rebaixado para 8 bits no canvas. O fallback WASM preserva; adiciono
   detecção de profundidade no `probe()` para rotear PNGs de 16 bits ao caminho WASM.
 
-### 3.3 Piso de 900px — corrigir (decisão 3)
+### 3.3 Piso de 900px: corrigir (decisão 3)
 
 Comportamento atual em [`src/main/index.ts:567`](../src/main/index.ts#L567): testa as
 dimensões **da escala atual** e só então multiplica por 0,84. Uma imagem de 1000px passa
@@ -287,7 +287,7 @@ passo. Um passo só é aceito se ambas as dimensões permanecerem ≥ 900px.
 
 Três motivos: o contrato documentado é o que o produto promete; o comportamento vira
 previsível ("nunca abaixo de 900px" é verdade, ponto); e "imagem menor que 900px" é
-literalmente um dos casos de borda que o brief §7 exige testar — o teste precisa de um
+literalmente um dos casos de borda que o brief §7 exige testar: o teste precisa de um
 contrato limpo para verificar.
 
 **Uma limitação do original que preservo de propósito:** a condição é um `AND` sobre as
@@ -296,9 +296,9 @@ duas dimensões, então uma imagem cujo lado menor já é ≤ 900px nunca é red
 divergência; fica registrado no `ROADMAP.md` como melhoria candidata, não como bug a
 corrigir agora.
 
-### 3.4 PNG com perda — quantizador próprio (decisão 5)
+### 3.4 PNG com perda: quantizador próprio (decisão 5)
 
-O Sharp faz `png({ quality, palette: quality < 88 })` — quantização com perda para
+O Sharp faz `png({ quality, palette: quality < 88 })`, quantização com perda para
 paleta indexada. **Não existe quantizador na família jSquash** (confirmei:
 `@jsquash/imagequant` retorna 404).
 
@@ -306,12 +306,12 @@ Pipeline:
 
 ```
 quality < 88 ?  quantizador próprio (≤256 cores)  →  @jsquash/png (encode)
-             →  @jsquash/oxipng (optimise, level 1 — reduz o color type
+             →  @jsquash/oxipng (optimise, level 1: reduz o color type
                 para paleta indexada ao detectar ≤256 cores)
 quality ≥ 88 ?  @jsquash/png (encode)  →  @jsquash/oxipng (level 1)
 ```
 
-> **Revisto após o spike — duas mudanças.**
+> **Revisto após o spike: duas mudanças.**
 >
 > **`image-q` saiu.** Medido em `SPIKE.md` §5.3: 13,6 s por imagem de 12MP no Chromium e
 > 32 s no Firefox, já na variante otimizada com paleta amostrada. Uma pasta com 30 PNGs
@@ -328,34 +328,34 @@ quality ≥ 88 ?  @jsquash/png (encode)  →  @jsquash/oxipng (level 1)
    32.768 baldes). Amostrar é seguro aqui: a distribuição de cores de uma foto não muda
    materialmente com 1/8 dos pixels.
 2. **Median cut** sobre os baldes ocupados até obter `n` caixas, onde `n` deriva da
-   qualidade (256 em q=87, descendo até 32 em q=24 — mapeamento tabelado e testado).
+   qualidade (256 em q=87, descendo até 32 em q=24: mapeamento tabelado e testado).
    Cada caixa vira uma cor de paleta pela média ponderada por população.
 3. **LUT de 15 bits.** Uma tabela `Uint8Array(32768)` mapeia cada balde ao índice da cor
    de paleta mais próxima, calculada uma única vez.
-4. **Aplicação.** Um lookup por pixel — `lut[(r>>3)<<10 | (g>>3)<<5 | (b>>3)]`. Sem
+4. **Aplicação.** Um lookup por pixel: `lut[(r>>3)<<10 | (g>>3)<<5 | (b>>3)]`. Sem
    dithering na v1, como o `palette: true` do Sharp em seu modo padrão.
 5. **Alfa.** Preservado por limiar: pixels com `a < 128` viram totalmente transparentes,
    os demais totalmente opacos. É o que o formato indexado suporta sem canal alfa
    completo, e evita a bomba de tamanho de um PNG RGBA.
 
-Estimativa: **200–400 ms a 12MP**, contra 13,6 s do `image-q` — a etapa cara do
+Estimativa: **200 a 400 ms a 12MP**, contra 13,6 s do `image-q`: a etapa cara do
 `image-q` é a aplicação com dithering pixel a pixel, que a LUT elimina. A estimativa
 será verificada no Incremento 3; se não se confirmar, a decisão volta à mesa.
 
-É código puro sobre typed arrays, sem WASM e sem DOM — logo, testável na mesma suíte do
+É código puro sobre typed arrays, sem WASM e sem DOM: logo, testável na mesma suíte do
 `strategy.ts`.
 
 Nota de escopo: o formato padrão é `smart`, que converte PNG → WebP. Esse caminho só é
 exercido quando o usuário escolhe PNG explicitamente ou usa "manter original" com
 entrada PNG, **e** puxa a qualidade abaixo de 88.
 
-### 3.5 TIFF — removido
+### 3.5 TIFF: removido
 
 Não há decoder TIFF no jSquash e `createImageBitmap` não decodifica TIFF em Chrome nem
 Firefox (apenas Safari). Sai da lista de entrada. O README e a UI dirão isso
 explicitamente; um `.tif` arrastado recebe erro claro, não falha silenciosa.
 
-### 3.6 AVIF — `speed: 8` e contenção do custo
+### 3.6 AVIF: `speed: 8` e contenção do custo
 
 O encoder AVIF tem 3,4 MB de WASM e é o mais lento da família. O modo meta pode disparar
 até 56 encodes por imagem.
@@ -373,7 +373,7 @@ mas isso não é ganho gratuito: cada preset de velocidade interpreta a qualidad
 de forma diferente, então é outro ponto de operação, não um encoder melhor.
 
 **Consequência de fidelidade:** o Sharp usava `effort: 5`, mais próximo de `speed: 6`.
-Com `speed: 8` o AVIF se afasta do app Electron mais que os outros formatos — por isso
+Com `speed: 8` o AVIF se afasta do app Electron mais que os outros formatos, por isso
 ele fica **fora da banda de ±10%** do critério de aceite #2 e é tratado como melhor
 esforço, com a razão documentada no README.
 
@@ -382,43 +382,43 @@ Contenções complementares, em ordem de eficácia:
 1. **Decodificar uma vez.** O app desktop re-decodifica o arquivo a cada tentativa (até
    56 vezes); nós decodificamos uma vez e mantemos o `ImageData`. Medido: é o que faz o
    modo meta ficar **mais rápido que o app desktop** no Chromium (`SPIKE.md` §6).
-2. **Cachear o `ImageData` redimensionado por nível de escala** — 8 resizes em vez de 56.
-3. **Saída antecipada da busca binária** (§3.1) — ~14% menos encodes, sem mudar o
+2. **Cachear o `ImageData` redimensionado por nível de escala**: 8 resizes em vez de 56.
+3. **Saída antecipada da busca binária** (§3.1): ~14% menos encodes, sem mudar o
    resultado.
 4. **Carregamento sob demanda.** O `avif_enc.wasm` só é buscado quando o job realmente
-   produz AVIF. Nunca entra no bundle inicial — requisito também para o Lighthouse ≥90.
-5. **Guarda de orçamento de tempo** (§2.2.1) — o teto de 20 s protege o Firefox.
+   produz AVIF. Nunca entra no bundle inicial: requisito também para o Lighthouse ≥90.
+5. **Guarda de orçamento de tempo** (§2.2.1): o teto de 20 s protege o Firefox.
 6. **Aviso na UI** quando AVIF + modo meta forem combinados em arquivos grandes.
 
 Carta na mão, se voltar a incomodar: buscar numa proxy reduzida a 1/4 da área e fazer só
 o encode final em tamanho cheio. Medido em 259 ms no Chromium, mas desnecessário com
 `speed: 8`.
 
-### 3.6.1 `target_size` do libwebp — testado e rejeitado
+### 3.6.1 `target_size` do libwebp: testado e rejeitado
 
 Na Etapa 1 sinalizei o `target_size` nativo do libwebp como possível substituto da busca
 binária. **Medido e rejeitado** (`SPIKE.md` §5.4), por dois motivos:
 
 - **Estoura a meta.** Na meta de 0,5 MB devolveu 513 KB contra alvo de 512 KB. Uma
   funcionalidade de "meta de tamanho" que entrega acima da meta está quebrada.
-- **O ganho é de 1,6×, não 7×** — o libwebp faz sua própria busca multi-passo
+- **O ganho é de 1,6×, não 7×**: o libwebp faz sua própria busca multi-passo
   internamente. Não é um encode; são vários disfarçados de um.
 
 A busca binária do app Electron fica.
 
 **Registrado para a Fase 3:** verifiquei em `avif/encode.js` que o pacote troca
 automaticamente para `avif_enc_mt.wasm` (multi-thread) quando `wasm-feature-detect`
-detecta threads. Hoje isso não dispara. Mas a Fase 3 (`ffmpeg.wasm`) exige COOP/COEP —
+detecta threads. Hoje isso não dispara. Mas a Fase 3 (`ffmpeg.wasm`) exige COOP/COEP:
 no dia em que esses headers forem ligados, cada worker do nosso pool passa a abrir seu
 próprio pool de threads. Vai para o `ROADMAP.md` como pré-condição, não para ser
 descoberto lá na frente.
 
-### 3.7 OPFS — fora da v1, com justificativa
+### 3.7 OPFS: fora da v1, com justificativa
 
 O brief pede que eu investigue. **Decisão: não entra na v1.**
 
 Os resultados são mantidos como `Blob`. Chrome, Firefox e Safari já respaldam blobs
-grandes em disco automaticamente — o problema que o OPFS resolveria já é resolvido pela
+grandes em disco automaticamente: o problema que o OPFS resolveria já é resolvido pela
 implementação de `Blob`. Adotá-lo agora custaria plumbing de quota, limpeza e
 sincronização entre workers por ganho marginal.
 
@@ -435,7 +435,7 @@ Três caminhos, todos preservando caminho relativo quando existe:
 
 | Caminho             | Mecanismo                                                             | Estrutura relativa |
 | ------------------- | --------------------------------------------------------------------- | ------------------ |
-| Arrastar arquivos   | `DataTransfer.files`                                                  | —                  |
+| Arrastar arquivos   | `DataTransfer.files`                                                  | -                  |
 | Arrastar **pastas** | `DataTransferItem.webkitGetAsEntry()` + varredura recursiva           | preservada         |
 | Botão "selecionar"  | `<input type="file" webkitdirectory multiple>` → `webkitRelativePath` | preservada         |
 
@@ -446,7 +446,7 @@ subpastas" do app desktop sobrevive na web.
 
 - **Padrão:** download individual (`URL.createObjectURL` + `<a download>`, com `revoke`
   no `onclick` seguinte) e "Baixar tudo (.zip)" via `fflate`. O zip é montado **num
-  worker dedicado**, com `zip()` assíncrono — nunca na thread principal. Caminhos
+  worker dedicado**, com `zip()` assíncrono: nunca na thread principal. Caminhos
   relativos preservados dentro do arquivo.
 - **Progressive enhancement:** se `window.showDirectoryPicker` existir, oferecemos
   salvar direto numa pasta, recriando a árvore com
@@ -455,27 +455,27 @@ subpastas" do app desktop sobrevive na web.
 
 ---
 
-## 5. Design system — emendas aprovadas
+## 5. Design system: emendas aprovadas
 
 O brand board reprova no WCAG AA em quatro pares que ele efetivamente usa. Com o aval
 de que o design system não é intocável, aplico o **mínimo necessário**, preservando a
 identidade. Os valores foram calculados, não estimados.
 
-| Onde                                              | Antes                           | Depois        | Contraste                                       |
-| ------------------------------------------------- | ------------------------------- | ------------- | ----------------------------------------------- |
-| Texto sobre Signal (botão primário, badge `−86%`) | `#04624A` — 3,76:1 ❌           | **`#023B2C`** | **6,44:1** ✅                                   |
-| Slate no modo escuro (texto secundário)           | `#6B716D` — 3,91:1 sobre Ink ❌ | **`#8A908C`** | **5,99:1** sobre Ink · 5,22:1 sobre Graphite ✅ |
-| Mensagem de erro em superfície clara              | `#FF4D4D` — 3,27:1 ❌           | **`#D93030`** | 4,54:1 ✅                                       |
+| Onde                                              | Antes                          | Depois        | Contraste                                       |
+| ------------------------------------------------- | ------------------------------ | ------------- | ----------------------------------------------- |
+| Texto sobre Signal (botão primário, badge `−86%`) | `#04624A`: 3,76:1 ❌           | **`#023B2C`** | **6,44:1** ✅                                   |
+| Slate no modo escuro (texto secundário)           | `#6B716D`: 3,91:1 sobre Ink ❌ | **`#8A908C`** | **5,99:1** sobre Ink · 5,22:1 sobre Graphite ✅ |
+| Mensagem de erro em superfície clara              | `#FF4D4D`: 3,27:1 ❌           | **`#D93030`** | 4,54:1 ✅                                       |
 
 Notas:
 
 - Escolhi `#023B2C` em vez de trocar para Ink (`#0B0D0C`, 9,95:1) porque mantém o texto
   do botão **verde**, que é a leitura de marca do board. `#04624A` continua existindo
-  como token — segue válido sobre branco (7,37:1) e é onde ele é usado no board fora do
+  como token: segue válido sobre branco (7,37:1) e é onde ele é usado no board fora do
   botão.
 - `#FF4D4D` **permanece inalterado** como cor de borda e de ícone: 3,27:1 satisfaz o
   mínimo de 3:1 para elementos não-textuais (WCAG 1.4.11). Só o texto da mensagem muda.
-- No modo escuro, Signal puro sobre Ink já dá 9,95:1 — nenhuma mudança necessária lá.
+- No modo escuro, Signal puro sobre Ink já dá 9,95:1: nenhuma mudança necessária lá.
 
 Cada emenda vira uma variável separada no `@theme` (ex.: `--color-on-signal`,
 `--color-slate-dark`), com um comentário citando o valor original do board e a razão.
@@ -486,7 +486,7 @@ e o desvio seja rastreável.
 
 - Tracking por nível: Display −0,04em · H1 −0,035em · H2 −0,025em · H3 −0,01em
 - Raios: card 14px · bloco 12px · card de arquivo 10px · botão 9px · thumb 8px ·
-  badge 5–6px · chip 999px
+  badge 5 a 6px · chip 999px
 - Alturas de controle: 42px (botão/segmented/input) · 34px (chip, botão pequeno) ·
   32px (nav) · 30px (selo) · 26px (badge de %)
 - Dropzone: borda 1,5px tracejada; ativo `#00D47E` sobre `rgba(0,212,126,0.07)`
@@ -495,18 +495,18 @@ e o desvio seja rastreável.
   tem token de borda escura separado)
 
 **Ícones:** o board traz 8 SVGs autorais com traço 1,5px. Cinco têm equivalente no
-lucide; três não — _comprimir_, _converter_ e _PDF_. Esses três viram componentes
+lucide; três não: _comprimir_, _converter_ e _PDF_. Esses três viram componentes
 próprios em `src/components/icons/`, com o mesmo grid de 24px e traço de 1,5px. Não é
 misturar família: é completar a que já existe.
 
 ---
 
-## 6. Inventário de dependências — versões verificadas em 25/07/2026
+## 6. Inventário de dependências: versões verificadas em 25/07/2026
 
 ### 6.1 Dois achados que mudam o que o brief presume
 
 **⚠ TypeScript: usar 6.0.3, não 7.x.** O `latest` do npm hoje é **7.0.2** (a porta em
-Go). Mas `typescript-eslint@8.65.0` declara peer `typescript: ">=4.8.4 <6.1.0"` — com TS
+Go). Mas `typescript-eslint@8.65.0` declara peer `typescript: ">=4.8.4 <6.1.0"`, com TS
 7 o lint quebra. **TypeScript 6.0.3** é estável, atual e compatível. Revisitamos quando
 o typescript-eslint suportar a linha 7.
 
@@ -521,33 +521,33 @@ o typescript-eslint suportar a linha 7.
 | `XCircle`       | `CircleX`        |
 | `ImageIcon`     | `Image`          |
 
-Sem impacto prático aqui — a UI é nova — mas é a razão pela qual não se pode copiar
+Sem impacto prático aqui, a UI é nova, mas é a razão pela qual não se pode copiar
 imports do código antigo.
 
 ### 6.2 Runtime
 
-| Pacote                | Versão  | Papel                                 |
-| --------------------- | ------- | ------------------------------------- |
-| `next`                | 16.2.12 | App Router, SSG, `output: 'export'`   |
-| `react` / `react-dom` | 19.2.8  |                                       |
-| `zustand`             | 5.0.14  | Estado da fila                        |
-| `lucide-react`        | 1.27.0  | Ícones ⚠ ver §6.1                     |
-| `fflate`              | 0.8.3   | ZIP de saída                          |
-| `@jsquash/jpeg`       | 1.6.0   | mozjpeg — enc 246 KB                  |
-| `@jsquash/png`        | 3.1.1   | PNG — 177 KB                          |
-| `@jsquash/webp`       | 1.5.0   | libwebp — enc 275 KB (338 KB SIMD)    |
-| `@jsquash/avif`       | 2.1.1   | libavif — enc **3,4 MB**, sob demanda |
-| `@jsquash/resize`     | 2.1.1   | lanczos3 — 34 KB                      |
-| `@jsquash/oxipng`     | 2.3.0   | Otimização PNG lossless — 160 KB      |
+| Pacote                | Versão  | Papel                                |
+| --------------------- | ------- | ------------------------------------ |
+| `next`                | 16.2.12 | App Router, SSG, `output: 'export'`  |
+| `react` / `react-dom` | 19.2.8  |                                      |
+| `zustand`             | 5.0.14  | Estado da fila                       |
+| `lucide-react`        | 1.27.0  | Ícones ⚠ ver §6.1                    |
+| `fflate`              | 0.8.3   | ZIP de saída                         |
+| `@jsquash/jpeg`       | 1.6.0   | mozjpeg: enc 246 KB                  |
+| `@jsquash/png`        | 3.1.1   | PNG: 177 KB                          |
+| `@jsquash/webp`       | 1.5.0   | libwebp: enc 275 KB (338 KB SIMD)    |
+| `@jsquash/avif`       | 2.1.1   | libavif: enc **3,4 MB**, sob demanda |
+| `@jsquash/resize`     | 2.1.1   | lanczos3: 34 KB                      |
+| `@jsquash/oxipng`     | 2.3.0   | Otimização PNG lossless: 160 KB      |
 
-~~`image-q` 4.0.0~~ — **removido após o spike.** A quantização passa a ser código
+~~`image-q` 4.0.0~~: **removido após o spike.** A quantização passa a ser código
 próprio (§3.4). Nenhuma dependência a mais entra no lugar.
 
 ### 6.3 Desenvolvimento
 
 | Pacote                                 | Versão    | Nota                             |
 | -------------------------------------- | --------- | -------------------------------- |
-| `typescript`                           | **6.0.3** | ⚠ não 7.x — ver §6.1             |
+| `typescript`                           | **6.0.3** | ⚠ não 7.x: ver §6.1              |
 | `tailwindcss` + `@tailwindcss/postcss` | 4.3.3     | tokens via `@theme`              |
 | `eslint`                               | 10.8.0    |                                  |
 | `eslint-config-next`                   | 16.2.12   | peer `eslint >=9`                |
@@ -597,36 +597,36 @@ Parte da base do brief §6, com três acréscimos justificados abaixo.
 
 Acréscimos ao proposto no brief:
 
-- **`/src/components/icons`** — os três ícones do board sem equivalente no lucide (§5).
-- **`/src/engine/core/budget.ts`** — o orçamento de megapixels (§2.1) é lógica pura e
+- **`/src/components/icons`**: os três ícones do board sem equivalente no lucide (§5).
+- **`/src/engine/core/budget.ts`**: o orçamento de megapixels (§2.1) é lógica pura e
   testável; separá-lo do pool mantém o pool focado em ciclo de vida de worker.
-- **`/tests/fixtures`** — imagens de referência **e** a saída do app Electron sobre
+- **`/tests/fixtures`**: imagens de referência **e** a saída do app Electron sobre
   elas, que é como o critério de aceite #2 deixa de ser subjetivo.
 
 ---
 
 ## 8. Testes e CI
 
-**Unitários (Vitest) — onde importa, conforme o brief §7:**
+**Unitários (Vitest): onde importa, conforme o brief §7:**
 
-- `strategy.test.ts` — o núcleo. Casos de borda exigidos: arquivo já menor que a meta,
+- `strategy.test.ts`: o núcleo. Casos de borda exigidos: arquivo já menor que a meta,
   meta impossível, imagem menor que 900px. Mais: meta exatamente igual ao original
   (a regra dos 98%), qualidade pedida coincidindo com um degrau da escada, e a prova de
   equivalência da saída antecipada da busca binária (§3.1).
-- `naming.test.ts` — sufixo `-compressify`, colisão, incremento de índice, caminho
+- `naming.test.ts`: sufixo `-compressify`, colisão, incremento de índice, caminho
   relativo preservado.
-- `budget.test.ts` — despacho sob pressão de memória, job maior que o orçamento.
-- `format.test.ts` — `smart` e `original` sobre cada extensão de entrada.
-- `quantize.test.ts` — imagem com ≤256 cores fica idêntica; imagem de cor contínua cai
+- `budget.test.ts`: despacho sob pressão de memória, job maior que o orçamento.
+- `format.test.ts`: `smart` e `original` sobre cada extensão de entrada.
+- `quantize.test.ts`: imagem com ≤256 cores fica idêntica; imagem de cor contínua cai
   para o número certo de cores; alfa por limiar; mapeamento qualidade → nº de cores.
 
 Sem perseguir cobertura em componentes de UI.
 
 **E2E (Playwright), em Chrome, Firefox e WebKit:**
 
-- `queue.spec.ts` — arrastar N imagens, verificar progresso individual, cancelar no
+- `queue.spec.ts`: arrastar N imagens, verificar progresso individual, cancelar no
   meio, baixar o ZIP.
-- `privacy.spec.ts` — **automatiza o critério de aceite #3**: intercepta todas as
+- `privacy.spec.ts`: **automatiza o critério de aceite #3**: intercepta todas as
   requisições e falha se qualquer corpo contiver bytes do arquivo de teste. O
   diferencial do produto vira um teste que roda em cada PR, não uma promessa.
 
@@ -644,10 +644,10 @@ de Playwright (que precisa de browsers instalados e é mais lento).
 ## 9. Plano de migração do repositório
 
 O repo `github.com/Igorpcferreira/compressify` **existe e está vazio** (`git ls-remote`
-não retorna refs). A pasta local `Compressify/` hoje **não é um repositório git** — ela
+não retorna refs). A pasta local `Compressify/` hoje **não é um repositório git**: ela
 está solta dentro de um repo cuja raiz é `C:/Users/user`.
 
-Proposta, **para sua aprovação — não executo nada disto sem seu "pode ir"**:
+Proposta, **para sua aprovação: não executo nada disto sem seu "pode ir"**:
 
 ```bash
 # 1. repositório próprio
@@ -664,7 +664,7 @@ git branch legacy/electron
 git push -u origin main && git push origin legacy/electron --tags
 ```
 
-Uma correção ao brief §8: **não há histórico do Electron a preservar** — nunca houve
+Uma correção ao brief §8: **não há histórico do Electron a preservar**, nunca houve
 commit. A tag e a branch marcam um snapshot criado agora. Continua valendo (o código é
 trabalho válido e o README deve citar a origem), mas é honesto chamar pelo nome.
 
@@ -686,7 +686,7 @@ validar antes de qualquer commit**.
 
 | #         | Incremento                              | Entrega                                                                                                                      | Por que nesta ordem                         |
 | --------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| ~~**0**~~ | ~~**Spike do motor**~~ ✅ **CONCLUÍDO** | [`docs/SPIKE.md`](SPIKE.md) — veredito **GO**, com quatro correções a este plano                                             | Era o maior risco. Resolvido                |
+| ~~**0**~~ | ~~**Spike do motor**~~ ✅ **CONCLUÍDO** | [`docs/SPIKE.md`](SPIKE.md): veredito **GO**, com quatro correções a este plano                                              | Era o maior risco. Resolvido                |
 | **1**     | Fundação                                | Next 16 + TS 6 + Tailwind 4 com o `@theme` completo, ESLint/Prettier, `npm run check`, CI, migração do repo (após aprovação) | Base de qualidade antes do código           |
 | **2**     | Algoritmo puro                          | `strategy.ts` + `naming.ts` + suíte de testes, **sem WASM**                                                                  | O ativo do projeto, testado isoladamente    |
 | **3**     | Motor de imagem                         | `ImageEngine`: decode híbrido, codecs, resize, quantização PNG                                                               | Fecha o motor rodando de verdade            |
@@ -705,12 +705,12 @@ entrega números, não código de produção.
 
 | Risco                                                            | Situação            | Mitigação                                                                                                                                                                                                            |
 | ---------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AVIF lento demais                                                | ✅ **Resolvido**    | `speed: 8` — 6,3× mais rápido (§3.6)                                                                                                                                                                                 |
+| AVIF lento demais                                                | ✅ **Resolvido**    | `speed: 8`, 6,3× mais rápido (§3.6)                                                                                                                                                                                  |
 | WASM do jSquash não empacotar bem                                | 🟡 **Parcial**      | Resolvido para Vite/Rollup: build limpa, `.wasm` emitidos, codecs rodam dentro de Worker. **Turbopack ainda a verificar no Incremento 1**. Plano B: copiar para `/public` e usar o `init(url)` que os pacotes expõem |
-| **Desempenho do Firefox (3–10× mais lento)**                     | 🔴 **Novo, aberto** | Guarda de tempo (§2.2.1), pool adaptativo (§2.1), degradação documentada no README                                                                                                                                   |
+| **Desempenho do Firefox (3 a 10× mais lento)**                   | 🔴 **Novo, aberto** | Guarda de tempo (§2.2.1), pool adaptativo (§2.1), degradação documentada no README                                                                                                                                   |
 | `eslint-config-next` 16 com ESLint 10                            | 🟡 Aberto           | Peer declara `>=9`. Verifico na instalação do Incremento 1                                                                                                                                                           |
 | Safari / WebKit não medido                                       | 🟡 Aberto           | Não entrou no spike. Rodar a mesma bateria no WebKit durante o Incremento 1                                                                                                                                          |
-| Quantizador próprio não atingir 200–400 ms                       | 🟡 Aberto           | Verificar no Incremento 3. Se falhar, volta à mesa com as opções B e C do `SPIKE.md` §8                                                                                                                              |
+| Quantizador próprio não atingir 200 a 400 ms                     | 🟡 Aberto           | Verificar no Incremento 3. Se falhar, volta à mesa com as opções B e C do `SPIKE.md` §8                                                                                                                              |
 | `@jsquash/avif` falhou uma vez no Firefox sob pressão de memória | 🟡 Aberto           | Retentativa de worker no pool (§2.2)                                                                                                                                                                                 |
 
 ---

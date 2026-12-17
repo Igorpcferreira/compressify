@@ -1,10 +1,10 @@
 /**
- * Acessibilidade e SEO — o que dá para afirmar sem um humano na frente.
+ * Acessibilidade e SEO: o que dá para afirmar sem um humano na frente.
  *
  * Sem `axe-core`: uma varredura automática pega contraste e rótulo faltando,
  * mas nada do que quebra de verdade neste produto, que é **operar a fila só
- * com o teclado**. O que está aqui é o caminho completo — Tab até o dropzone,
- * escolher formato com as setas, comprimir com Enter — e as âncoras que a
+ * com o teclado**. O que está aqui é o caminho completo (Tab até o dropzone,
+ * escolher formato com as setas, comprimir com Enter) e as âncoras que a
  * busca lê.
  */
 
@@ -43,7 +43,7 @@ test.describe('estrutura das páginas', () => {
   }
 
   test('o conteúdo vem no HTML, não montado por JavaScript', async ({ browser }) => {
-    // Sem JavaScript o produto não funciona — mas o texto que a busca lê tem
+    // Sem JavaScript o produto não funciona, mas o texto que a busca lê tem
     // que estar no documento mesmo assim.
     const context = await browser.newContext({ javaScriptEnabled: false })
     const page = await context.newPage()
@@ -64,7 +64,7 @@ test.describe('teclado', () => {
     const pulo = page.getByRole('link', { name: 'Pular para a ferramenta' })
 
     // O Safari não põe links na ordem de Tab a menos que "Acesso total pelo
-    // teclado" esteja ligado — é configuração do sistema, não do documento.
+    // teclado" esteja ligado: é configuração do sistema, não do documento.
     // Onde isso vale, verificamos a posição; em todo lugar verificamos o que
     // depende de nós: o link existe, recebe foco e **aparece** ao focar.
     if (browserName !== 'webkit') {
@@ -159,7 +159,7 @@ test.describe('compartilhamento', () => {
 
     // A rota de metadata do Next sai **sem extensão** na exportação estática.
     // Se o host servir isso como octet-stream, o cartão não renderiza em lugar
-    // nenhum — e o erro só aparece quando alguém compartilha o link.
+    // nenhum, e o erro só aparece quando alguém compartilha o link.
     const response = await request.get(new URL(url ?? '').pathname)
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toContain('image/png')

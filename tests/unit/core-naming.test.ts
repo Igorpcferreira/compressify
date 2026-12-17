@@ -44,7 +44,7 @@ describe('reserveUniquePath', () => {
     expect(reserveUniquePath('b/praia-compressify.webp', taken)).toBe('b/praia-compressify.webp')
   })
 
-  it('ignora a caixa ao comparar — Windows e macOS não distinguem', () => {
+  it('ignora a caixa ao comparar: Windows e macOS não distinguem', () => {
     const taken = new Set<string>()
 
     expect(reserveUniquePath('Praia-compressify.webp', taken)).toBe('Praia-compressify.webp')

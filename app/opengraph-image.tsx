@@ -2,19 +2,19 @@
  * A imagem de compartilhamento, gerada na build.
  *
  * `ImageResponse` roda no momento do build (`dynamic = 'force-static'`), então
- * a exportação estática sai com o PNG pronto — nenhuma function no deploy, que
+ * a exportação estática sai com o PNG pronto: nenhuma function no deploy, que
  * é a regra que sustenta a promessa de privacidade.
  *
  * As fontes são as do sistema do gerador, não as da marca: embutir Bricolage
  * Grotesque aqui exigiria carregar o arquivo `.ttf` no build, e o ganho não
  * paga o custo numa imagem que aparece a 1200×630 num cartão de rede social. O
- * que precisa ser reconhecível — o símbolo, o verde Signal, o fundo Ink — é
+ * que precisa ser reconhecível (o símbolo, o verde Signal, o fundo Ink) é
  * desenhado com formas.
  */
 
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Compressify — comprima qualquer imagem, sem upload'
+export const alt = 'Compressify: comprima qualquer imagem, sem upload'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export const dynamic = 'force-static'

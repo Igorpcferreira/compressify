@@ -1,5 +1,5 @@
 /**
- * As preferências de compressão — os mesmos controles e os mesmos padrões do
+ * As preferências de compressão: os mesmos controles e os mesmos padrões do
  * app Electron (auto · meta 5 MB · formato inteligente · qualidade 82).
  *
  * A meta de tamanho só aparece no modo meta, e o campo personalizado só aparece
@@ -13,7 +13,7 @@
  * Os **perfis** ficam em cima porque são a resposta para a pergunta que a
  * pessoa realmente tem ("para onde essa foto vai?"), e os controles detalhados
  * viram o que sempre deveriam ter sido: o ajuste fino de quem quer ajustar. O
- * perfil aceso é derivado das opções, não guardado ao lado delas — mexer no
+ * perfil aceso é derivado das opções, não guardado ao lado delas: mexer no
  * slider cai em "Personalizado" sozinho.
  */
 
@@ -82,7 +82,7 @@ export function OptionsPanel() {
           configuração, é um atalho que **escreve** vários valores de uma vez.
           O estado real continua sendo modo, formato e qualidade logo abaixo, e
           é lá que o teclado navega por setas. `aria-pressed` diz o que está em
-          vigor sem prometer um grupo de escolha que não existe — repare que
+          vigor sem prometer um grupo de escolha que não existe: repare que
           "Personalizado" não é clicável: ele é o que sobra.
         */}
         <div className="flex flex-wrap items-center gap-2">
@@ -113,7 +113,7 @@ export function OptionsPanel() {
           {/*
             Um estado, não uma quarta opção. Na captura de tela do README a
             primeira versão saiu alinhada com os três botões e com o mesmo
-            peso — quem olha lê quatro escolhas, sendo que esta não é
+            peso: quem olha lê quatro escolhas, sendo que esta não é
             clicável. O separador e o itálico dizem "é isto que está valendo"
             em vez de "clique aqui".
           */}
@@ -182,7 +182,7 @@ export function OptionsPanel() {
       {/*
         No modo converter a qualidade não existe: onde o formato tem modo sem
         perda ela seria ignorada, e no JPEG ela é fixa no teto. Deixar o slider
-        na tela seria um controle inerte — a mesma razão que esconde a meta de
+        na tela seria um controle inerte: a mesma razão que esconde a meta de
         tamanho fora do modo meta. No lugar dele vai a explicação, porque
         "sem comprimir" significa coisas diferentes em cada destino e chamar a
         saída JPEG de "sem perda" seria mentira.
@@ -192,7 +192,7 @@ export function OptionsPanel() {
           <Info size={16} className="mt-0.5 flex-none" aria-hidden />
           <span>
             <strong className="text-text font-medium">PNG, WebP e AVIF</strong> saem sem perda
-            nenhuma — os pixels do original são preservados byte a byte.{' '}
+            nenhuma: os pixels do original são preservados byte a byte.{' '}
             <strong className="text-text font-medium">JPEG</strong> não tem modo sem perda: sai na
             qualidade máxima. Converter para um formato mais fiel costuma produzir um arquivo{' '}
             <em>maior</em>, e isso está certo.

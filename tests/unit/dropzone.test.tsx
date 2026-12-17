@@ -10,7 +10,7 @@ afterEach(cleanup)
 /**
  * O teste de componente aqui é deliberadamente estreito: o `PLANO.md` §8 diz
  * para não perseguir cobertura de UI. O que é coberto são as três coisas que
- * quebram sem alarde — teclado, o contador de `dragenter`/`dragleave`, e a
+ * quebram sem alarde: teclado, o contador de `dragenter`/`dragleave`, e a
  * varredura assíncrona do `drop`.
  */
 function transferWith(files: File[]) {
@@ -25,7 +25,7 @@ function transferWith(files: File[]) {
 }
 
 describe('Dropzone', () => {
-  it('é um botão de verdade — foco e teclado sem ARIA extra', () => {
+  it('é um botão de verdade: foco e teclado sem ARIA extra', () => {
     render(<Dropzone onFiles={() => {}} />)
 
     const zone = screen.getByRole('button', { name: /arraste seus arquivos/i })
@@ -65,7 +65,7 @@ describe('Dropzone', () => {
     expect(screen.getByText('Solte para adicionar à fila')).toBeDefined()
 
     // Entrar num filho dispara `dragleave` no pai. Sem o contador, a moldura
-    // pisca a cada movimento do mouse — o bug clássico deste componente.
+    // pisca a cada movimento do mouse: o bug clássico deste componente.
     fireEvent.dragEnter(zone)
     fireEvent.dragLeave(zone)
     expect(screen.getByText('Solte para adicionar à fila')).toBeDefined()

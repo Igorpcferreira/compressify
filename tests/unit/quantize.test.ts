@@ -15,7 +15,7 @@ function contarCores(data: Uint8ClampedArray): number {
   return cores.size
 }
 
-/** Gradiente de cor contínua — milhares de cores distintas. */
+/** Gradiente de cor contínua: milhares de cores distintas. */
 function gradiente(width: number, height: number): Uint8ClampedArray {
   const data = new Uint8ClampedArray(width * height * 4)
   for (let y = 0; y < height; y += 1) {

@@ -18,7 +18,7 @@ describe('perfis', () => {
     }
   })
 
-  it('cada perfil tem descrição — ela vira o nome acessível do botão', () => {
+  it('cada perfil tem descrição: ela vira o nome acessível do botão', () => {
     for (const profile of PROFILES) {
       expect(profile.description.length).toBeGreaterThan(profile.label.length)
     }
@@ -50,7 +50,7 @@ describe('perfis', () => {
     expect(matchProfile({ ...email.options, preset: 50 })).toBeNull()
   })
 
-  it('o padrão do app não é nenhum perfil — é o padrão do Electron', () => {
+  it('o padrão do app não é nenhum perfil: é o padrão do Electron', () => {
     // Se um dia um perfil coincidir com o padrão, o rótulo "Personalizado"
     // some da primeira visita. É uma decisão de produto, e este teste força
     // que ela seja tomada de propósito.

@@ -1,7 +1,7 @@
 /**
  * Workers de mentira, dirigidos pelo teste.
  *
- * O pool nunca conhece a classe `Worker` — ele recebe uma fábrica de
+ * O pool nunca conhece a classe `Worker`: ele recebe uma fábrica de
  * `PoolWorkerHandle`. É o que permite exercitar em Node exatamente o que
  * importa: ordem de despacho, orçamento de memória, cancelamento com worker
  * travado e retentativa depois de falha. Nada disto precisa de navegador, e
@@ -60,7 +60,7 @@ export class FakeWorker implements PoolWorkerHandle {
     this.messageHandler?.(message)
   }
 
-  /** O worker morreu — o evento `error` do `Worker` real. */
+  /** O worker morreu: o evento `error` do `Worker` real. */
   crash(error: unknown = new Error('worker morreu')): void {
     this.errorHandler?.(error)
   }
@@ -106,7 +106,7 @@ export function fakeWorkerFleet(hooks: FakeWorkerHooks = {}): FakeWorkerFleet {
   }
 }
 
-/** Espera a fila de microtasks drenar — o pool responde em microtasks. */
+/** Espera a fila de microtasks drenar: o pool responde em microtasks. */
 export async function flush(times = 3): Promise<void> {
   for (let i = 0; i < times; i += 1) await Promise.resolve()
 }

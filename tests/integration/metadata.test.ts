@@ -1,5 +1,5 @@
 /**
- * Os metadados não sobrevivem — e isso não é efeito colateral, é a resposta.
+ * Os metadados não sobrevivem, e isso não é efeito colateral, é a resposta.
  *
  * O roadmap pedia "remover metadados EXIF **opcionalmente**", pensando na foto
  * de celular que carrega a coordenada de onde foi tirada. Ao ir implementar,
@@ -8,8 +8,8 @@
  * XMP ou perfil ICC atravessa. Não há o que ligar; há o que provar.
  *
  * Este arquivo é a prova. Ele constrói um JPEG com um bloco EXIF de verdade,
- * contendo um marcador reconhecível — o mesmo truque que o `privacy.spec.ts`
- * usa para afirmar que nenhum byte do usuário sai pela rede — e verifica que o
+ * contendo um marcador reconhecível: o mesmo truque que o `privacy.spec.ts`
+ * usa para afirmar que nenhum byte do usuário sai pela rede, e verifica que o
  * marcador não está na saída de nenhum dos formatos.
  *
  * A exceção deliberada é a **orientação**, que não é preservada como metadado e
@@ -50,7 +50,7 @@ function tiffComMarcador(texto: string): number[] {
 
   return [
     0x49,
-    0x49, // 'II' — little endian
+    0x49, // 'II': little endian
     ...uint16le(0x002a), // marca do TIFF
     ...uint32le(8), // offset do IFD0
     ...uint16le(1), // uma entrada
@@ -104,7 +104,7 @@ beforeAll(async () => {
 }, 60_000)
 
 describe('metadados da entrada', () => {
-  it('a fixtura realmente carrega o marcador — senão o resto não prova nada', () => {
+  it('a fixtura realmente carrega o marcador: senão o resto não prova nada', () => {
     expect(contem(comMetadados, MARCADOR)).toBe(true)
     expect(contem(comMetadados, 'Exif')).toBe(true)
   })

@@ -1,5 +1,5 @@
 /**
- * A estratégia de compressão — o ativo intelectual do projeto.
+ * A estratégia de compressão: o ativo intelectual do projeto.
  *
  * Porte direto de `src/main/index.ts` do app Electron (preservado na tag
  * v1.0.0-electron), com duas mudanças deliberadas documentadas em
@@ -18,7 +18,7 @@ export const QUALITY_MAX = 95
 
 /**
  * Degraus do modo automático. A qualidade pedida pelo usuário é injetada
- * neste conjunto, não o substitui — comportamento do app Electron.
+ * neste conjunto, não o substitui: comportamento do app Electron.
  */
 export const QUALITY_LADDER = [82, 74, 66, 58, 48, 38] as const
 
@@ -32,7 +32,7 @@ export const SCALE_STEP = 0.84
 export const MIN_DIMENSION = 900
 /**
  * Mesmo que a meta seja maior que o original, exigimos ao menos 2% de
- * redução — senão "comprimir" devolveria o arquivo praticamente intacto.
+ * redução: senão "comprimir" devolveria o arquivo praticamente intacto.
  */
 export const TARGET_HEADROOM = 0.98
 
@@ -67,7 +67,7 @@ export interface RenderOutcome {
   bytes: Uint8Array
   /** Combinação que produziu este resultado. */
   attempt: RenderAttempt
-  /** Quantos encodes foram executados — usado para progresso e para os testes. */
+  /** Quantos encodes foram executados: usado para progresso e para os testes. */
   encodes: number
   warning?: string
 }
@@ -142,7 +142,7 @@ export interface AutomaticOptions {
  * que o original. Nunca redimensiona.
  *
  * Na conversão de formato (o padrão `smart`) isso quase sempre resolve no
- * primeiro degrau — é o caminho comum e é barato.
+ * primeiro degrau: é o caminho comum e é barato.
  */
 export async function renderAutomatic(
   render: Renderer,
@@ -175,7 +175,7 @@ export async function renderAutomatic(
 
   if (!smallest) {
     // Inalcançável: QUALITY_LADDER é constante e não-vazia.
-    throw new Error('renderAutomatic terminou sem nenhum encode — invariante violada.')
+    throw new Error('renderAutomatic terminou sem nenhum encode: invariante violada.')
   }
 
   return { ...smallest, encodes, warning: MESSAGES.automaticFloor }
@@ -199,9 +199,9 @@ export interface TargetedOptions {
  * 1. **Saída antecipada** quando `low > high`. A sequência de qualidades
  *    aceitas é monotonicamente crescente, logo o último aceito é sempre o de
  *    maior qualidade sob a meta; as iterações após a convergência só
- *    reencodam qualidades já testadas. Produz bytes idênticos — verificado
+ *    reencodam qualidades já testadas. Produz bytes idênticos: verificado
  *    empiricamente no spike (docs/SPIKE.md §5.4.1) e coberto por teste.
- * 2. **Piso de 900px real** — ver `canScale`.
+ * 2. **Piso de 900px real**: ver `canScale`.
  */
 export async function renderTargeted(
   render: Renderer,
@@ -218,7 +218,7 @@ export async function renderTargeted(
 
   // O teto é clampado ao piso: sem isto, um `maxQuality` abaixo de 24 faria a
   // saída antecipada disparar já na primeira iteração e a busca terminaria sem
-  // nenhum encode. O Electron não tinha o problema porque nunca saía cedo — ele
+  // nenhum encode. O Electron não tinha o problema porque nunca saía cedo: ele
   // calculava a qualidade fora de faixa e deixava o clamp do encoder corrigir.
   const searchCeiling = Math.max(QUALITY_MIN, Math.min(options.maxQuality, QUALITY_MAX))
 
@@ -227,7 +227,7 @@ export async function renderTargeted(
     let high = searchCeiling
 
     for (let attempt = 0; attempt < TARGET_SEARCH_ITERATIONS; attempt += 1) {
-      if (low > high) break // saída antecipada — resultado idêntico, menos encodes
+      if (low > high) break // saída antecipada: resultado idêntico, menos encodes
       checkAborted(ctx)
 
       const quality = Math.floor((low + high) / 2)
@@ -265,8 +265,8 @@ export async function renderTargeted(
 
   if (!smallest) {
     // Inalcançável: `searchCeiling >= QUALITY_MIN` garante ao menos um encode.
-    // Explícito em vez de asserção — se a invariante quebrar, o erro é claro.
-    throw new Error('renderTargeted terminou sem nenhum encode — invariante violada.')
+    // Explícito em vez de asserção: se a invariante quebrar, o erro é claro.
+    throw new Error('renderTargeted terminou sem nenhum encode: invariante violada.')
   }
 
   return {
@@ -279,7 +279,7 @@ export async function renderTargeted(
 export interface ConvertOptions {
   /**
    * Qualidade do encode. Onde o formato de destino tem modo sem perda, ela não
-   * é usada — quem decide isso é o `codecs.ts`, que conhece cada encoder. Ela
+   * é usada: quem decide isso é o `codecs.ts`, que conhece cada encoder. Ela
    * existe para o JPEG, que **não tem** modo sem perda: lá "sem comprimir" só
    * pode significar `QUALITY_MAX`.
    */
@@ -290,7 +290,7 @@ export interface ConvertOptions {
 /**
  * Modo converter: um decode, um encode, e acabou.
  *
- * Sem escada de qualidade, sem busca binária e sem downscale — é o que
+ * Sem escada de qualidade, sem busca binária e sem downscale: é o que
  * distingue "trocar o formato" de "comprimir". A única decisão que sobra é
  * avisar quando o resultado ficar maior que a origem, que é o caso comum de
  * converter um JPEG para PNG sem perda.

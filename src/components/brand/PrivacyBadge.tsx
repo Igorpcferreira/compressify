@@ -2,11 +2,11 @@
  * O selo de privacidade.
  *
  * Não é enfeite: é a afirmação central do produto, e o `PLANO.md` §1.5 a torna
- * estrutural — o deploy é estático e não existe function para onde enviar nada.
+ * estrutural: o deploy é estático e não existe function para onde enviar nada.
  * O selo diz em texto o que a arquitetura garante.
  *
  * O cadeado usa o traço 1,7px do board. No claro, texto em Signal Deep sobre
- * tinta de Signal; no escuro, Signal puro sobre Ink (9,95:1) — os dois pares
+ * tinta de Signal; no escuro, Signal puro sobre Ink (9,95:1): os dois pares
  * medidos em docs/brand/DESVIOS.md.
  */
 

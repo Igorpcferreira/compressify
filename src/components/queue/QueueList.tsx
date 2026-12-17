@@ -5,7 +5,7 @@
  * inteiro é lido dentro do `FileCard`, que é `memo`. Sem essa divisão, um
  * evento de 1% re-renderizaria a lista com 50 filhos.
  *
- * `aria-live="polite"` no resumo — e não em cada card — dá a quem usa leitor de
+ * `aria-live="polite"` no resumo, e não em cada card, dá a quem usa leitor de
  * tela o andamento sem narrar 100 mudanças de porcentagem por arquivo.
  */
 

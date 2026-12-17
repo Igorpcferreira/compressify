@@ -1,10 +1,10 @@
 /**
- * A store da fila — o que a UI lê e o que a UI dispara.
+ * A store da fila: o que a UI lê e o que a UI dispara.
  *
  * Zustand foi escolhido por um argumento de re-render, não por preferência
  * (docs/PLANO.md §1.4): com oito workers reportando progresso, são dezenas de
  * eventos por segundo. Em Context + reducer, cada evento repinta todos os
- * consumidores — 50 cards repintam porque um foi de 61% para 62%.
+ * consumidores: 50 cards repintam porque um foi de 61% para 62%.
  *
  * Duas regras sustentam essa promessa aqui dentro, e quebrar qualquer uma delas
  * anula o motivo de a store existir:
@@ -13,7 +13,7 @@
  *    mapa por `id`; os outros itens continuam sendo o mesmo objeto, então o
  *    `FileCard` que assina `state.items[id]` não re-renderiza.
  * 2. **Nada de derivar objeto novo em seletor.** `stats` é estado, recalculado
- *    só quando um job entra, sai ou termina — nunca a cada 1% de progresso.
+ *    só quando um job entra, sai ou termina: nunca a cada 1% de progresso.
  *
  * O orquestrador vive fora da store e nasce na primeira interação: ele cria
  * workers, e workers não existem durante a pré-renderização estática.
@@ -55,7 +55,7 @@ export interface QueueItem {
   /**
    * O formato de entrada, lido da extensão uma única vez na aceitação.
    *
-   * `null` quando a extensão não diz — um arquivo colado sem nome, por exemplo.
+   * `null` quando a extensão não diz: um arquivo colado sem nome, por exemplo.
    * É informação estática do item: um arquivo não muda de formato no meio da
    * fila, então recalculá-la a cada render seria trabalho por nada.
    */
@@ -70,7 +70,7 @@ export interface QueueItem {
    * O arquivo de entrada, guardado para a comparação antes/depois.
    *
    * Não custa memória: um `File` é uma referência ao que o navegador já tem em
-   * disco, não os bytes — e o orquestrador já segura a mesma referência
+   * disco, não os bytes, e o orquestrador já segura a mesma referência
    * enquanto o job existe. Quem lê os bytes é o `URL.createObjectURL` da
    * comparação, sob demanda, e só do arquivo que a pessoa abriu.
    */
@@ -99,8 +99,8 @@ export interface QueueStats {
   /**
    * Quantos arquivos da fila **não** são do formato de origem escolhido.
    *
-   * Vive em `stats` — que é estado recalculado quando a fila muda, nunca a cada
-   * 1% de progresso — em vez de num seletor derivado. Um seletor que percorresse
+   * Vive em `stats` (que é estado recalculado quando a fila muda, nunca a cada
+   * 1% de progresso) em vez de num seletor derivado. Um seletor que percorresse
    * `items` para contar isto assinaria o mapa inteiro e faria a barra repintar
    * dezenas de vezes por segundo, que é exatamente o que a store existe para
    * evitar (docs/HANDOFF.md §8).
@@ -137,7 +137,7 @@ export interface QueueState {
    * "qualquer um".
    *
    * **Ele não filtra o motor, e não pode filtrar.** Quem chega por
-   * `/jpg-para-webp` e arrasta um PNG tem o PNG convertido do mesmo jeito —
+   * `/jpg-para-webp` e arrasta um PNG tem o PNG convertido do mesmo jeito:
    * recusar seria transformar uma escolha de vitrine em regra de negócio. O que
    * ele faz é dar contexto à interface e contar o que destoa (`stats.foreign`),
    * para a fila poder dizer o que vai acontecer em vez de calar.
@@ -164,7 +164,7 @@ export interface QueueState {
    */
   applyConversion(pair: { from: ImageFormat | null; to: ImageFormat }): void
   /**
-   * Lê as preferências guardadas. Chamada uma vez, depois da montagem — nunca
+   * Lê as preferências guardadas. Chamada uma vez, depois da montagem: nunca
    * durante a pré-renderização, onde `localStorage` não existe.
    */
   hydratePreferences(): void
@@ -180,7 +180,7 @@ export interface QueueState {
 
 /**
  * Reexportados de `lib/defaults.ts`, que é folha e pode ser importado pela
- * persistência e pelos perfis sem arrastar a store — e a store arrasta o
+ * persistência e pelos perfis sem arrastar a store, e a store arrasta o
  * orquestrador, que arrasta o pool.
  */
 export { CUSTOM_TARGET_RANGE, DEFAULT_OPTIONS, QUALITY_RANGE }
@@ -203,7 +203,7 @@ const IDLE_OUTPUT: OutputState = { phase: 'idle', percent: 0, error: null, notic
 /**
  * Os resultados prontos, na ordem da fila.
  *
- * Aviso conta: o arquivo existe, é menor que o original e é baixável — a
+ * Aviso conta: o arquivo existe, é menor que o original e é baixável, a
  * mensagem diz que a meta não foi alcançada, não que falhou.
  */
 function readyEntries(state: QueueState): Array<{ path: string; blob: Blob }> {
@@ -460,7 +460,7 @@ export function createQueueStore(options: QueueStoreOptions = {}): QueueStore {
         set((state) => {
           const next = { ...state.options, ...patch }
           // Escrita direta, sem debounce: são ~120 bytes e o `localStorage` só
-          // é tocado quando a pessoa mexe num controle — o caminho quente da
+          // é tocado quando a pessoa mexe num controle: o caminho quente da
           // aplicação (progresso dos workers) não passa por aqui.
           writePreferences(next)
           return { options: next }
@@ -505,8 +505,8 @@ export function createQueueStore(options: QueueStoreOptions = {}): QueueStore {
 
       hydratePreferences() {
         // Trocar as preferências no meio de um lote produziria cards com
-        // configurações diferentes sem explicação. Não deve acontecer — a
-        // hidratação roda na montagem — mas a guarda é barata.
+        // configurações diferentes sem explicação. Não deve acontecer, a
+        // hidratação roda na montagem, mas a guarda é barata.
         if (get().phase === 'running') return
         set({ options: readPreferences() })
       },
@@ -522,7 +522,7 @@ export function createQueueStore(options: QueueStoreOptions = {}): QueueStore {
           const summary = await ensure().run(get().options)
           set({ phase: 'idle', lastSummary: summary })
         } catch {
-          // `run` não rejeita — cada job já é resolvido individualmente. O
+          // `run` não rejeita: cada job já é resolvido individualmente. O
           // catch existe para que uma falha inesperada não deixe a UI travada
           // em "processando" para sempre.
           set({ phase: 'idle' })
@@ -641,7 +641,7 @@ export const useQueueStore = createQueueStore()
 
 /* -------------------------------------------------------------------------
    Seletores estáveis. Cada um devolve valor primitivo ou a mesma referência
-   entre renders — é o contrato que mantém o custo de re-render onde deve.
+   entre renders: é o contrato que mantém o custo de re-render onde deve.
    ------------------------------------------------------------------------- */
 
 export const selectOrder = (state: QueueState): string[] => state.order

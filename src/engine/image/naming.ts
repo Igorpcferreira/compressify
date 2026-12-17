@@ -5,7 +5,7 @@
  * garantias são preservadas: o sufixo `-compressify` e a desambiguação por
  * índice, que juntas asseguram que nada é sobrescrito.
  *
- * Caminhos aqui são sempre relativos e com barra normal — é o formato de
+ * Caminhos aqui são sempre relativos e com barra normal: é o formato de
  * `webkitRelativePath` e o que o ZIP espera.
  */
 
@@ -37,7 +37,7 @@ export function splitRelativePath(relativePath: string): SplitPath {
  * o nome **já sufixado**, então a segunda colisão de `foto.jpg` vira
  * `foto-compressify-1.jpg`, não `foto-1-compressify.jpg`.
  *
- * `taken` é mutado — o chamador mantém um único Set por lote. Dentro de um
+ * `taken` é mutado: o chamador mantém um único Set por lote. Dentro de um
  * worker esse Set é local, então o orquestrador reserva de novo, globalmente,
  * quando o resultado chega (docs/HANDOFF.md §6).
  */
@@ -51,7 +51,7 @@ export function buildOutputPath(
   return reserveUniquePath(joinRelativePath(dir, baseName), taken)
 }
 
-/** Nome exibido na UI e usado no download individual — sem o diretório. */
+/** Nome exibido na UI e usado no download individual: sem o diretório. */
 export function fileNameOf(relativePath: string): string {
   const normalized = relativePath.replace(/\\/g, '/')
   return normalized.slice(normalized.lastIndexOf('/') + 1)

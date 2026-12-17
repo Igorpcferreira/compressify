@@ -11,8 +11,8 @@
  *
  * A lista é **valor**, não só tipo, e o tipo é derivado dela. Não é cerimônia:
  * `lib/preferences.ts` valida o que vem do `localStorage` contra listas
- * fechadas, e uma lista escrita à mão lá seria um subconjunto válido deste tipo
- * — o TypeScript não reclamaria, nenhum teste falharia, e o sintoma apareceria
+ * fechadas, e uma lista escrita à mão lá seria um subconjunto válido deste tipo:
+ * o TypeScript não reclamaria, nenhum teste falharia, e o sintoma apareceria
  * só em uso real (a pessoa escolhe um modo, fecha a aba, volta e ele sumiu).
  * Com uma fonte só, esquecer deixa de ser possível.
  *
@@ -27,7 +27,7 @@ export type CompressionMode = (typeof COMPRESSION_MODES)[number]
 /** O que o usuário escolhe no seletor de formato. */
 export type OutputFormat = 'smart' | 'original' | 'jpeg' | 'webp' | 'avif' | 'png'
 
-/** Formato concreto que um encoder sabe produzir — `smart`/`original` já resolvidos. */
+/** Formato concreto que um encoder sabe produzir: `smart`/`original` já resolvidos. */
 export type ImageFormat = 'jpeg' | 'webp' | 'avif' | 'png'
 
 /** Metas de tamanho pré-definidas, em MB. `custom` usa `customTargetMb`. */
@@ -40,7 +40,7 @@ export interface JobOptions {
   preset: CompressionPreset
   customTargetMb?: number
   outputFormat: OutputFormat
-  /** Qualidade base, 35–95 na UI; o motor clampa em 24–95. */
+  /** Qualidade base, 35 a 95 na UI; o motor clampa em 24 a 95. */
   quality: number
 }
 
@@ -67,7 +67,7 @@ export interface JobResult {
   savedPercent: number
   status: Extract<JobStatus, 'success' | 'warning'>
   message?: string
-  /** Dimensões finais — diferem da origem quando houve downscale. */
+  /** Dimensões finais: diferem da origem quando houve downscale. */
   width: number
   height: number
 }

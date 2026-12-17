@@ -1,5 +1,5 @@
 /**
- * O controle segmentado do board — usado no modo (Auto · Meta) e nas metas de
+ * O controle segmentado do board: usado no modo (Auto · Meta) e nas metas de
  * tamanho.
  *
  * Acessibilidade: é um grupo de rádio, não uma barra de abas. Abas trocam o

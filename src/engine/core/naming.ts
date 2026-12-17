@@ -1,5 +1,5 @@
 /**
- * Unicidade de caminhos de saída — a parte que não é específica de imagem.
+ * Unicidade de caminhos de saída: a parte que não é específica de imagem.
  *
  * O sufixo `-compressify` e a extensão por formato são do motor de imagem
  * (`engine/image/naming.ts`). O que mora aqui é o que qualquer motor precisa,
@@ -7,7 +7,7 @@
  *
  * A razão está em docs/HANDOFF.md §6: cada worker tem sua própria instância de
  * motor, logo seu próprio `Set` de nomes. Dois workers processando um `foto.jpg`
- * cada — de pastas diferentes, ou soltos sem `webkitRelativePath` — produzem o
+ * cada: de pastas diferentes, ou soltos sem `webkitRelativePath`: produzem o
  * mesmo `foto-compressify.webp` sem saber um do outro. A reserva final é global
  * e acontece na thread principal, que é a única que vê o lote inteiro.
  */
@@ -48,7 +48,7 @@ export function joinRelativePath(dir: string, base: string): string {
  * descompactar o ZIP.
  *
  * Aplicar esta função a um caminho já reservado por outra instância é
- * idempotente no caso comum — se ninguém tomou o nome, ele volta igual — e é
+ * idempotente no caso comum (se ninguém tomou o nome, ele volta igual) e é
  * exatamente esse o uso do orquestrador. `taken` é mutado.
  */
 export function reserveUniquePath(path: string, taken: Set<string>): string {

@@ -3,7 +3,7 @@
  *
  * O primário usa `--color-on-signal` (#023B2C) em vez do Signal Deep do board:
  * o original dá 3,76:1 sobre Signal e reprova no WCAG AA. A emenda mantém o
- * texto verde — a leitura de marca — e sobe para 6,44:1
+ * texto verde, a leitura de marca, e sobe para 6,44:1
  * (docs/brand/DESVIOS.md).
  */
 

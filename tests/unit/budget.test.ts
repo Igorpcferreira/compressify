@@ -38,7 +38,7 @@ describe('megapixelBudget', () => {
     expect(megapixelBudget({ deviceMemory: 64 })).toBe(MAX_MEGAPIXEL_BUDGET)
   })
 
-  it('usa 96 quando deviceMemory não existe — Firefox e Safari', () => {
+  it('usa 96 quando deviceMemory não existe: Firefox e Safari', () => {
     expect(megapixelBudget()).toBe(DEFAULT_MEGAPIXEL_BUDGET)
     expect(megapixelBudget({ deviceMemory: 0 })).toBe(DEFAULT_MEGAPIXEL_BUDGET)
   })

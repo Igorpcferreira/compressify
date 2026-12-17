@@ -8,7 +8,7 @@
  * O teste faz três afirmações independentes, em ordem crescente de força:
  *
  * 1. Nenhuma requisição sai da origem do site.
- * 2. Nenhuma requisição tem corpo — não existe POST, PUT ou PATCH.
+ * 2. Nenhuma requisição tem corpo: não existe POST, PUT ou PATCH.
  * 3. Nenhum corpo de requisição contém o marcador que está dentro do arquivo
  *    de teste. Esta é a que pega o caso esperto: um upload disfarçado de GET
  *    com os bytes em query string também falharia.

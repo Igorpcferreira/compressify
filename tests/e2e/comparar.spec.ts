@@ -6,7 +6,7 @@
  * outro depende de `document.title`, que em Node é nada.
  *
  * O que mais importa aqui é o `<dialog>`: a escolha de usar o elemento nativo
- * foi feita para ganhar armadilha de foco, `Esc` e inerte de graça — e "de
+ * foi feita para ganhar armadilha de foco, `Esc` e inerte de graça, e "de
  * graça" é uma afirmação sobre o navegador, então ela é medida nos três.
  */
 
@@ -34,7 +34,7 @@ test.describe('comparação antes e depois', () => {
     const modal = page.getByRole('dialog')
     await expect(modal).toBeVisible()
 
-    // As duas imagens carregaram de verdade — `naturalWidth` só é maior que
+    // As duas imagens carregaram de verdade: `naturalWidth` só é maior que
     // zero depois de o navegador decodificar os bytes. Sem isto o teste
     // passaria com dois `<img>` quebrados.
     const antes = modal.getByRole('img', { name: /antes da compressão/ })

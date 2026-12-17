@@ -12,7 +12,7 @@
  * livres com fotos de 24MP são ~2,4 GB de RGBA e a aba morre. Cada job reserva
  * `largura × altura / 1e6` antes de entrar num worker e libera ao sair.
  *
- * Este módulo é puro de propósito — nenhuma referência a `Worker`, a `Blob` ou
+ * Este módulo é puro de propósito: nenhuma referência a `Worker`, a `Blob` ou
  * a `navigator` fora de `readHardwareHints`. Separá-lo do pool é o acréscimo
  * justificado em docs/PLANO.md §7: o pool cuida de ciclo de vida de worker, o
  * orçamento cuida de aritmética, e a aritmética é o que precisa de teste.
@@ -26,7 +26,7 @@ export const DEFAULT_HARDWARE_CONCURRENCY = 4
 export const MIN_MEGAPIXEL_BUDGET = 48
 export const MAX_MEGAPIXEL_BUDGET = 160
 /**
- * Sem `navigator.deviceMemory` — o caso do Firefox e do Safari, ou seja, a
+ * Sem `navigator.deviceMemory`: o caso do Firefox e do Safari, ou seja, a
  * maioria fora do Chromium. O padrão era 48 e subiu para 96 depois do spike:
  * com 48, um lote de 12MP só roda 4 em paralelo e o tempo dobra
  * (docs/SPIKE.md §6). Ver a nota revisada em docs/PLANO.md §2.1.
@@ -49,8 +49,8 @@ interface HardwareNavigator {
 /**
  * Lê as dicas do `navigator` quando elas existem.
  *
- * Fora do navegador — nos testes, e em qualquer render de servidor que venha a
- * existir — devolve um objeto vazio, e as duas funções abaixo caem nos padrões.
+ * Fora do navegador (nos testes, e em qualquer render de servidor que venha a
+ * existir) devolve um objeto vazio, e as duas funções abaixo caem nos padrões.
  */
 export function readHardwareHints(): HardwareHints {
   const nav = (globalThis as { navigator?: HardwareNavigator }).navigator
@@ -105,7 +105,7 @@ export function megapixelsOf(size: { width: number; height: number }): number {
  * Contador de megapixels reservados.
  *
  * A regra que não é óbvia: **um job maior que o orçamento inteiro roda mesmo
- * assim, sozinho**. Recusar seria pior do que tentar — uma foto de 200 MP num
+ * assim, sozinho**. Recusar seria pior do que tentar: uma foto de 200 MP num
  * celular de 2 GB provavelmente falha, mas a decisão é do navegador, não nossa.
  * É o que `tryReserve` faz quando nada está em voo.
  */
@@ -125,7 +125,7 @@ export class MegapixelBudget {
     return Math.max(0, this.total - this.used)
   }
 
-  /** Verdadeiro quando o job sozinho não cabe — a UI avisa, e ele roda só. */
+  /** Verdadeiro quando o job sozinho não cabe: a UI avisa, e ele roda só. */
   exceedsTotal(cost: number): boolean {
     return cost > this.total
   }

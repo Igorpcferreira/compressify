@@ -2,7 +2,7 @@
  * O manifesto do app instalável.
  *
  * Um compressor que roda inteiro no cliente não tem motivo nenhum para exigir
- * conexão depois do primeiro carregamento — é a tese do produto levada às
+ * conexão depois do primeiro carregamento: é a tese do produto levada às
  * últimas consequências, e o item mais alinhado do roadmap.
  *
  * Os ícones são os mesmos SVG que a aba já usa. Nada de PNG de 192 e 512: SVG é
@@ -11,7 +11,7 @@
  * `apple-icon.svg` pelo caminho dele, que o Next já emite.
  *
  * `id` fixo e `start_url` com a barra final combinam com `trailingSlash: true`
- * do `next.config.ts` — se divergirem, o navegador trata o app instalado como
+ * do `next.config.ts`: se divergirem, o navegador trata o app instalado como
  * uma origem diferente da aba e a instalação some.
  */
 
@@ -22,10 +22,10 @@ export const dynamic = 'force-static'
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Compressify — comprima qualquer imagem, sem upload',
+    name: 'Compressify: comprima qualquer imagem, sem upload',
     short_name: 'Compressify',
     description:
-      'Comprima e converta imagens em massa direto no navegador. Sem upload, sem limite, sem cadastro — seus arquivos nunca saem do seu computador.',
+      'Comprima e converta imagens em massa direto no navegador. Sem upload, sem limite, sem cadastro: seus arquivos nunca saem do seu computador.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

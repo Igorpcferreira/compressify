@@ -4,7 +4,7 @@
  * No navegador nada disto é necessário: cada pacote do jSquash busca seu
  * `.wasm` sozinho, por `fetch`. Em Node o `fetch` não atende `file://`, então
  * os testes de integração passam os bytes na mão. É a única concessão que os
- * testes fazem — o motor sob teste é o de produção, com `browserCodecs`.
+ * testes fazem: o motor sob teste é o de produção, com `browserCodecs`.
  *
  * O que isto **não** cobre: o caminho de decode nativo
  * (`createImageBitmap` + `OffscreenCanvas`), que não existe em Node. Em Node o
@@ -25,7 +25,7 @@ async function compiled(relative: string): Promise<WebAssembly.Module> {
 
 /**
  * O glue emscripten do jSquash já injeta um `ImageData` mínimo quando detecta
- * Node — mas só quando um codec emscripten é carregado primeiro. O `oxipng`
+ * Node, mas só quando um codec emscripten é carregado primeiro. O `oxipng`
  * faz `data instanceof ImageData` e quebraria se a ordem de carga mudasse.
  * Declarar aqui tira a suíte da dependência de ordem.
  */
@@ -85,7 +85,7 @@ export function initNodeCodecs(): Promise<void> {
  * custa caro. Só os testes que realmente produzem AVIF pagam esse preço.
  *
  * O decoder entra junto porque a ida-e-volta sem perda do modo converter
- * precisa ler de volta o que acabou de escrever — e em Node não existe
+ * precisa ler de volta o que acabou de escrever, e em Node não existe
  * `createImageBitmap` para fazer isso pelo caminho nativo.
  */
 let avifReady: Promise<void> | null = null

@@ -68,7 +68,7 @@ describe('createZipRunner', () => {
     ])
   })
 
-  it('guarda sem recomprimir — o conteúdo já saiu de um encoder', async () => {
+  it('guarda sem recomprimir: o conteúdo já saiu de um encoder', async () => {
     const { runner, sent } = runnerFor()
     // Bytes altamente compressíveis: com deflate o ZIP ficaria bem menor que a
     // entrada. Com "stored" ele fica maior, por causa dos cabeçalhos. É a prova

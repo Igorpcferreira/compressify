@@ -3,25 +3,25 @@
  *
  * Roda depois do `next build`, dentro do `npm run build`. Não dá para escrever
  * este arquivo à mão: os chunks têm hash no nome, e uma lista de precache
- * escrita à mão apontaria para o build anterior — que é o modo clássico de um
+ * escrita à mão apontaria para o build anterior, que é o modo clássico de um
  * PWA servir uma versão fantasma para sempre.
  *
  * ### O que entra no precache e o que não entra
  *
  * **Entra o casco, e só ele:** os documentos e exatamente os recursos que os
- * documentos referenciam — o CSS, os chunks iniciais, as fontes, o manifesto e
+ * documentos referenciam: o CSS, os chunks iniciais, as fontes, o manifesto e
  * o ícone. A lista não é "todo `.js` do build": é o que sai do próprio HTML,
  * pela mesma técnica que o Incremento 3 usou para provar que nenhum codec
  * vazava para o bundle inicial.
  *
  * A diferença é grande e é o ponto: varrer o diretório inteiro daria 1,7 MB,
- * porque arrastaria junto os chunks que só são carregados sob demanda — o
+ * porque arrastaria junto os chunks que só são carregados sob demanda: o
  * worker, o do ZIP, a cola dos codecs. Precachear tudo isso obrigaria quem
  * abriu a página uma vez, e talvez não volte, a baixar o produto inteiro.
  *
  * **Não entram os `.wasm`**, pelo mesmo motivo levado ao extremo: são 9,7 MB de
  * codec, e baixá-los na primeira visita para alguém que talvez só comprima um
- * JPEG seria cobrar de todo mundo o custo de todos os formatos — exatamente o
+ * JPEG seria cobrar de todo mundo o custo de todos os formatos: exatamente o
  * que o carregamento sob demanda do Incremento 3 evitou. Eles entram no cache
  * **quando são usados**, pela regra de runtime: quem comprimiu um AVIF uma vez
  * comprime AVIF offline depois.
@@ -49,12 +49,12 @@ const SEMPRE = ['/manifest.webmanifest', '/icon.svg']
 const NUNCA = ['/sw.js']
 
 /**
- * As landings "X para Y" ficam **fora** do casco — só elas, não os chunks que
+ * As landings "X para Y" ficam **fora** do casco: só elas, não os chunks que
  * elas compartilham com o resto do app.
  *
  * É a mesma regra dos `.wasm`, aplicada a documentos: são doze páginas, 562 KB
  * de HTML, e quem chega pela home vai abrir no máximo uma. Precacheá-las
- * inflaria o casco de 832 KB para 1,4 MB — +68% na primeira visita — para
+ * inflaria o casco de 832 KB para 1,4 MB, +68% na primeira visita, para
  * guardar onze páginas que aquela pessoa não vai ver.
  *
  * Elas continuam funcionando offline **depois de visitadas**: a navegação é
@@ -62,7 +62,7 @@ const NUNCA = ['/sw.js']
  * no cache quando é usado.
  *
  * O padrão é o formato do slug de `lib/conversions.ts` (`jpg-para-webp`). Se
- * ele mudar lá, muda aqui — e o teste `sw.test.ts` é o que avisa.
+ * ele mudar lá, muda aqui, e o teste `sw.test.ts` é o que avisa.
  */
 const FORA_DO_CASCO = /^\/[a-z0-9]+-para-[a-z0-9]+\/$/
 
@@ -95,7 +95,7 @@ function paraUrl(caminho) {
  *
  * Regex sobre o HTML em vez de um parser: o que interessa são os caminhos
  * absolutos de `/_next/`, que aparecem em `src`, `href` e nas listas de
- * preload — e todos têm a mesma forma. Um parser de DOM daria a mesma resposta
+ * preload, e todos têm a mesma forma. Um parser de DOM daria a mesma resposta
  * com uma dependência a mais.
  */
 function referenciasDe(html) {
@@ -104,12 +104,12 @@ function referenciasDe(html) {
   for (const [, url] of html.matchAll(/["'(](\/_next\/[^"')\s]+)["')\s]/g)) {
     // O `&` escapado aparece em atributos HTML. A `\` sobra quando a mesma URL
     // também aparece dentro do payload de flight do RSC, como string JSON com
-    // aspas escapadas (`\"...\"`) — a regex não sabe que `\"` fecha a string e
+    // aspas escapadas (`\"...\"`): a regex não sabe que `\"` fecha a string e
     // inclui a barra na captura. Sem o `replace`, essa barra vira um caminho
     // que nunca existiu no disco, e só quebra em Linux: `path.join` e
     // `fs.stat` do Windows toleram barra invertida sobrando no fim do
     // caminho, então o bug ficava invisível localmente.
-    // O `.wasm` fica de fora por decisão, não por acidente — ver o cabeçalho.
+    // O `.wasm` fica de fora por decisão, não por acidente: ver o cabeçalho.
     const limpa = url.replaceAll('&amp;', '&').replace(/\\+$/, '')
     if (!limpa.endsWith('.wasm')) encontradas.add(limpa)
   }
@@ -139,13 +139,13 @@ const precache = [...new Set([...paginas, ...referencias, ...SEMPRE])]
   .filter((url) => !NUNCA.includes(url))
   .sort()
 
-// Uma referência que não existe no disco quebraria o `addAll` inteiro — e um
+// Uma referência que não existe no disco quebraria o `addAll` inteiro, e um
 // `install` que rejeita deixa o app sem service worker, silenciosamente.
 for (const url of precache) {
   // `decodeURIComponent` porque a rota `app/[conversao]` emite um chunk dentro
   // de um diretório com colchetes no nome, e o HTML o referencia
-  // percent-encoded (`%5Bconversao%5D`). A URL vai para o precache como está —
-  // é ela que o navegador pede —, mas no disco o diretório tem colchetes.
+  // percent-encoded (`%5Bconversao%5D`). A URL vai para o precache como está,
+  // é ela que o navegador pede, mas no disco o diretório tem colchetes.
   const caminho = join(SAIDA, decodeURIComponent(url.endsWith('/') ? `${url}index.html` : url))
   const existe = await stat(caminho).catch(() => null)
 
@@ -166,7 +166,7 @@ for (const url of precache) {
 const versao = createHash('sha256').update(precache.join('\n')).digest('hex').slice(0, 12)
 
 const sw = `/**
- * Service worker do Compressify — GERADO. Não edite à mão.
+ * Service worker do Compressify: GERADO. Não edite à mão.
  *
  * A fonte é scripts/gerar-sw.mjs, e ele roda dentro do \`npm run build\`.
  * Editar este arquivo funciona até o próximo build.
@@ -208,7 +208,7 @@ self.addEventListener('fetch', (event) => {
   const requisicao = event.request
 
   // Só GET de mesma origem. Um POST não é cacheável, e este produto não faz
-  // nenhum — mas a guarda é o que impede que um dia alguém ache que faz.
+  // nenhum, mas a guarda é o que impede que um dia alguém ache que faz.
   if (requisicao.method !== 'GET') return
 
   const url = new URL(requisicao.url)
@@ -217,7 +217,7 @@ self.addEventListener('fetch', (event) => {
   /*
    * Navegação: rede primeiro, cache depois.
    *
-   * O contrário — cache primeiro — deixaria a pessoa presa numa versão antiga
+   * O contrário, cache primeiro, deixaria a pessoa presa numa versão antiga
    * até o service worker trocar, e este é um app que ganha capacidade a cada
    * deploy. Offline, o cache responde e o app funciona inteiro.
    */
@@ -238,7 +238,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   /*
-   * O resto — chunks, fontes, .wasm — é cache primeiro.
+   * O resto (chunks, fontes, .wasm) é cache primeiro.
    *
    * São todos imutáveis por construção: o nome tem hash, então um arquivo com
    * o mesmo nome tem o mesmo conteúdo. É o que faz os 3,4 MB do avif_enc serem
@@ -263,17 +263,17 @@ self.addEventListener('fetch', (event) => {
 `
 
 // As conferências vêm antes da escrita: publicar um service worker que não
-// cacheia nada é pior que não publicar nenhum — ele fica instalado.
+// cacheia nada é pior que não publicar nenhum: ele fica instalado.
 if (precache.length === 0) {
-  console.error('Nenhum arquivo para precachear — o `next build` rodou?')
+  console.error('Nenhum arquivo para precachear: o `next build` rodou?')
   process.exit(1)
 }
 
 if (!precache.includes('/')) {
-  console.error('A raiz não está no precache — o app não abriria offline.')
+  console.error('A raiz não está no precache: o app não abriria offline.')
   process.exit(1)
 }
 
 await writeFile(join(SAIDA, 'sw.js'), sw, 'utf8')
 
-console.log(`sw.js gerado — versão ${versao}, ${precache.length} arquivos no casco.`)
+console.log(`sw.js gerado: versão ${versao}, ${precache.length} arquivos no casco.`)

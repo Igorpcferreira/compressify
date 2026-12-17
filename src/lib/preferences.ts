@@ -3,7 +3,7 @@
  *
  * Quem comprime para a web comprime para a web sempre; reescolher modo, formato
  * e qualidade a cada visita é atrito puro. São ~120 bytes em `localStorage`,
- * **nada sobre os arquivos** — nem nome, nem tamanho, nem histórico. A promessa
+ * **nada sobre os arquivos**, nem nome, nem tamanho, nem histórico. A promessa
  * de privacidade vale para o armazenamento local também: o que fica guardado é
  * a configuração do painel, e nada que descreva o que a pessoa comprimiu.
  *
@@ -28,7 +28,7 @@ import { CUSTOM_TARGET_RANGE, DEFAULT_OPTIONS, QUALITY_RANGE } from './defaults'
 
 /**
  * A versão faz parte da chave. Se o formato mudar, a chave muda junto e o valor
- * antigo é simplesmente ignorado — migração de preferência não vale o código
+ * antigo é simplesmente ignorado: migração de preferência não vale o código
  * que custaria.
  */
 export const PREFERENCES_KEY = 'compressify:preferencias:1'
@@ -38,7 +38,7 @@ export const PREFERENCES_KEY = 'compressify:preferencias:1'
  *
  * Uma cópia local seria um subconjunto válido do tipo: acrescentar um modo e
  * esquecer desta linha compilaria, passaria em todos os testes existentes, e o
- * sintoma apareceria só no uso real — a pessoa escolhe o modo novo, fecha a
+ * sintoma apareceria só no uso real: a pessoa escolhe o modo novo, fecha a
  * aba, volta, e a validação silenciosamente devolveu o padrão.
  */
 const MODES = COMPRESSION_MODES
@@ -89,7 +89,7 @@ export function sanitizeOptions(input: unknown): JobOptions {
 export function browserStorage(): Storage | null {
   try {
     // O acesso em si pode lançar `SecurityError` quando cookies de terceiros
-    // estão bloqueados — daí o try envolver a leitura da propriedade também.
+    // estão bloqueados: daí o try envolver a leitura da propriedade também.
     return typeof localStorage === 'undefined' ? null : localStorage
   } catch {
     return null

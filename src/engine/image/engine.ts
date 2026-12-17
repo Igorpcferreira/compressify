@@ -1,5 +1,5 @@
 /**
- * `ImageEngine` — onde a estratégia encontra os codecs.
+ * `ImageEngine`: onde a estratégia encontra os codecs.
  *
  * Este módulo é fino de propósito. Ele não decide *como* comprimir (isso é do
  * `strategy.ts`, que é puro e testado) nem *como* codificar (isso é do
@@ -101,8 +101,8 @@ export interface ImageEngineOptions {
  * Progresso monotônico.
  *
  * Duas regras vêm de docs/PLANO.md §2.3: o percentual **nunca anda para trás**
- * — mesmo quando a estimativa piora, porque progresso que retrocede lê como
- * bug ainda que seja honesto — e trava em 95% até o resultado existir.
+ * (mesmo quando a estimativa piora, porque progresso que retrocede lê como
+ * bug ainda que seja honesto) e trava em 95% até o resultado existir.
  */
 class ProgressReporter {
   private last = 0
@@ -178,7 +178,7 @@ function targetBytesOf(options: JobOptions): number {
 }
 
 /**
- * Quantos encodes o modo escolhido deve gastar — a estimativa inicial do
+ * Quantos encodes o modo escolhido deve gastar: a estimativa inicial do
  * progresso. O modo converter tem a estimativa exata: é sempre um.
  */
 function estimatedEncodes(options: JobOptions): number {
@@ -198,8 +198,8 @@ function throwIfAborted(signal: AbortSignal): void {
 
 /**
  * Um `Uint8Array` genérico não é `BlobPart` para o TypeScript, porque poderia
- * estar sobre um `SharedArrayBuffer`. Quando a view cobre o buffer inteiro —
- * o caso de tudo que sai dos nossos encoders — passamos o próprio buffer e não
+ * estar sobre um `SharedArrayBuffer`. Quando a view cobre o buffer inteiro,
+ * o caso de tudo que sai dos nossos encoders, passamos o próprio buffer e não
  * copiamos nada. Um PNG de 24MP são dezenas de megabytes; a cópia só acontece
  * no caso improvável de uma view parcial.
  */
@@ -251,7 +251,7 @@ export class ImageEngine implements CompressionEngine {
     }
 
     // Cabeçalho ilegível (arquivo truncado, variante exótica): resta decodificar
-    // para medir. Caro, mas raro — e melhor que despachar sem estimativa.
+    // para medir. Caro, mas raro, e melhor que despachar sem estimativa.
     const { image } = await this.codecs.decode(file, { format: null })
     return { width: image.width, height: image.height, format: null, bytes: file.size }
   }
@@ -290,7 +290,7 @@ export class ImageEngine implements CompressionEngine {
      *
      * A busca percorre as escalas em ordem decrescente e nunca volta a uma
      * anterior, então guardar apenas a escala corrente já entrega o ganho que
-     * importa — 8 resizes no pior caso, não 56 — e libera a escala antiga
+     * importa (8 resizes no pior caso, não 56) e libera a escala antiga
      * assim que a próxima nasce. Cada `ImageData` de 12MP são ~48 MB; com oito
      * workers, segurar escalas mortas é como a aba morre.
      */
@@ -319,7 +319,7 @@ export class ImageEngine implements CompressionEngine {
     const strategyContext = { signal: ctx.signal, isExpired }
 
     // No modo converter a qualidade da UI não entra: onde há modo sem perda ela
-    // seria ignorada de qualquer forma, e no JPEG — que não tem — "sem
+    // seria ignorada de qualquer forma, e no JPEG, que não tem, "sem
     // comprimir" só pode significar o teto. Pedir o teto nos dois casos deixa a
     // regra num lugar só.
     const outcome: RenderOutcome = converting
@@ -347,7 +347,7 @@ export class ImageEngine implements CompressionEngine {
     const savedPercent = originalBytes > 0 ? (savedBytes / originalBytes) * 100 : 0
 
     // Regra do app Electron preservada: resultado maior que o original é
-    // aviso, não sucesso — mesmo quando a estratégia não reclamou.
+    // aviso, não sucesso: mesmo quando a estratégia não reclamou.
     const message =
       outcome.warning ?? (savedBytes < 0 ? ENGINE_MESSAGES.largerThanOriginal : undefined)
 

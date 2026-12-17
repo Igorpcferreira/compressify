@@ -4,7 +4,7 @@
  * Substitui o `png({ quality, palette: quality < 88 })` do Sharp, que não tem
  * equivalente na família jSquash. Escrito à mão em vez de usar `image-q`
  * porque a biblioteca custou 13,6 s por imagem de 12MP no Chromium e 32 s no
- * Firefox — inviável para lote (docs/SPIKE.md §5.3).
+ * Firefox: inviável para lote (docs/SPIKE.md §5.3).
  *
  * A economia vem da estrutura, não de micro-otimização:
  *
@@ -43,9 +43,9 @@ export function shouldQuantize(quality: number): boolean {
 }
 
 /**
- * Mapeia a qualidade (24–87) para o número de cores da paleta (32–256).
+ * Mapeia a qualidade (24 a 87) para o número de cores da paleta (32 a 256).
  * Interpolação linear, arredondada para a potência de dois mais próxima por
- * baixo — paletas em potência de dois são as que o PNG indexado codifica
+ * baixo: paletas em potência de dois são as que o PNG indexado codifica
  * com menos bits por pixel.
  */
 export function paletteSizeForQuality(quality: number): number {
@@ -62,7 +62,7 @@ interface Box {
   /** Índices de baldes do histograma que pertencem a esta caixa. */
   buckets: number[]
   population: number
-  /** Extensão do canal mais largo — critério de corte do median cut. */
+  /** Extensão do canal mais largo: critério de corte do median cut. */
   widestChannel: 0 | 1 | 2
   widestSpread: number
 }
@@ -177,7 +177,7 @@ function normalizeAlpha(data: Uint8ClampedArray, pixelCount: number): void {
 export interface QuantizeResult {
   /** Os mesmos dados, com as cores reduzidas à paleta. Mutação in-place. */
   data: Uint8ClampedArray
-  /** Cores efetivamente usadas — pode ser menor que o pedido. */
+  /** Cores efetivamente usadas: pode ser menor que o pedido. */
   paletteSize: number
 }
 
@@ -222,7 +222,7 @@ export function quantize(
   }
 
   // Imagem já dentro do orçamento de cores (ou totalmente transparente): não
-  // há o que remapear. Mas o alfa ainda precisa ser resolvido por limiar — é
+  // há o que remapear. Mas o alfa ainda precisa ser resolvido por limiar: é
   // parte do contrato da função, não um efeito colateral da quantização.
   if (occupied.length === 0 || occupied.length <= colors) {
     normalizeAlpha(data, pixelCount)
@@ -246,7 +246,7 @@ export function quantize(
     let total = 0
     for (const bucket of box.buckets) {
       const weight = histogram[bucket] ?? 0
-      // Centro do balde: +0,5 nível, reconvertido para 0–255.
+      // Centro do balde: +0,5 nível, reconvertido para 0 a 255.
       sumR += ((channelOf(bucket, 0) << SHIFT) + (1 << (SHIFT - 1))) * weight
       sumG += ((channelOf(bucket, 1) << SHIFT) + (1 << (SHIFT - 1))) * weight
       sumB += ((channelOf(bucket, 2) << SHIFT) + (1 << (SHIFT - 1))) * weight
@@ -280,7 +280,7 @@ export function quantize(
       const dr = r - (paletteR[b] ?? 0)
       const dg = g - (paletteG[b] ?? 0)
       const db = bl - (paletteB[b] ?? 0)
-      // Distância ponderada por luminância — erro percebido, não euclidiano cru.
+      // Distância ponderada por luminância: erro percebido, não euclidiano cru.
       const distance = dr * dr * 0.299 + dg * dg * 0.587 + db * db * 0.114
       if (distance < bestDistance) {
         bestDistance = distance

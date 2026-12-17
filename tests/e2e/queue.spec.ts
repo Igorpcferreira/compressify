@@ -24,13 +24,13 @@ test.describe('fila de compressão', () => {
     const cards = page.getByRole('region', { name: 'Fila de arquivos' }).getByRole('listitem')
     await expect(cards).toHaveCount(3)
     // `exact` porque o resumo convive com uma região `aria-live` que diz
-    // "0 de 3 arquivos concluídos" — as duas contêm "3 arquivos".
+    // "0 de 3 arquivos concluídos": as duas contêm "3 arquivos".
     await expect(page.getByText('3 arquivos', { exact: true })).toBeVisible()
 
     await page.getByRole('button', { name: 'Comprimir tudo' }).click()
 
     // Sem `.toHaveCount` aqui: o que importa é cada card ter chegado ao fim,
-    // com o badge de economia — que só existe quando há resultado.
+    // com o badge de economia, que só existe quando há resultado.
     await expect(page.getByRole('button', { name: /^Baixar foto-\d+/ })).toHaveCount(3, {
       timeout: 90_000,
     })
@@ -72,7 +72,7 @@ test.describe('fila de compressão', () => {
   test('cancela a fila no meio', async ({ page }) => {
     await page.goto('/')
     // O lote precisa durar mais que o clique em "Cancelar tudo", senão não
-    // sobra nada para cancelar e o teste falha por ter sido rápido demais —
+    // sobra nada para cancelar e o teste falha por ter sido rápido demais:
     // aconteceu com seis arquivos numa máquina descarregada, onde cada um sai
     // em ~0,5 s. Quatorze também garante mais arquivos que slots de worker, ou
     // seja, sempre há alguém na fila para cancelar. O teto é o buffer de 50 MB
@@ -146,7 +146,7 @@ test.describe('fila de compressão', () => {
       page.getByRole('alert').filter({ hasText: /não entr(ou|aram) na fila/ }),
     ).toContainText('não decodificam TIFF')
 
-    // A fila nem aparece — e não vale contar `listitem`: o próprio aviso lista
+    // A fila nem aparece, e não vale contar `listitem`: o próprio aviso lista
     // os arquivos recusados numa `<ul>`.
     await expect(page.getByRole('region', { name: 'Fila de arquivos' })).toHaveCount(0)
   })
@@ -164,7 +164,7 @@ test.describe('fila de compressão', () => {
     // inerte na tela ensina a ignorar a tela.
     await expect(page.getByRole('slider', { name: /qualidade/i })).toHaveCount(0)
 
-    // A explicação toma o lugar do slider — e chamar a saída JPEG de "sem
+    // A explicação toma o lugar do slider, e chamar a saída JPEG de "sem
     // perda" seria mentira, então ela diz o contrário, em letras.
     const painel = page.getByRole('region', { name: 'Preferências de compressão' })
     await expect(painel.getByText(/não tem modo sem perda/)).toBeVisible()
@@ -185,7 +185,7 @@ test.describe('fila de compressão', () => {
     const bytes = Buffer.concat(chunks)
 
     // O cabeçalho é a prova: RIFF/WEBP com o chunk **VP8L**, que é o WebP sem
-    // perda. Um WebP de qualidade alta traria "VP8 " — parecido na tela,
+    // perda. Um WebP de qualidade alta traria "VP8 ": parecido na tela,
     // diferente na promessa.
     expect(bytes.subarray(0, 4).toString('latin1')).toBe('RIFF')
     expect(bytes.subarray(8, 12).toString('latin1')).toBe('WEBP')

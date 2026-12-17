@@ -1,21 +1,21 @@
 /**
- * Perfis de saída — "para a web", "para e-mail", "para impressão".
+ * Perfis de saída: "para a web", "para e-mail", "para impressão".
  *
  * A observação por trás disto: quase ninguém sabe o que significa qualidade 82.
  * As pessoas sabem para onde a foto vai. Um perfil é um nome para uma
- * combinação de preferências que já existe — ele não acrescenta nenhum
+ * combinação de preferências que já existe: ele não acrescenta nenhum
  * comportamento ao motor, e é justamente por isso que vale: a UI ganha uma
  * porta de entrada sem que o pipeline ganhe um caso especial.
  *
  * Cuidado de vocabulário: `JobOptions.preset` já significa **meta de tamanho**
  * (5/10/50 MB), herdado do app Electron. Por isso estes se chamam *perfis* e
- * não *presets* — dois "preset" no mesmo arquivo seria uma armadilha para quem
+ * não *presets*: dois "preset" no mesmo arquivo seria uma armadilha para quem
  * chegar depois.
  *
  * `matchProfile` é o que permite não ter estado duplicado: o perfil ativo é
  * **derivado** das opções, não guardado ao lado delas. Mexer na qualidade na
  * mão cai em "Personalizado" sozinho, e voltar a bater com um perfil o
- * reacende — sem nenhuma sincronização para dar errado.
+ * reacende: sem nenhuma sincronização para dar errado.
  */
 
 import type { JobOptions } from '@/engine/core/types'

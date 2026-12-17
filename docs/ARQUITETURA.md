@@ -15,8 +15,8 @@ aba congela. Resolve-se com workers.
 
 O real: **quase nada disso é testável se as camadas não forem separadas na mão**. Um
 codec WASM não roda em jsdom. Um `Worker` não existe em Node. Um `OffscreenCanvas` não
-existe fora do navegador. Escrito do jeito natural — o motor importando os codecs, o pool
-instanciando `Worker`, a store chamando o pool — o projeto inteiro só seria verificável
+existe fora do navegador. Escrito do jeito natural: o motor importando os codecs, o pool
+instanciando `Worker`, a store chamando o pool: o projeto inteiro só seria verificável
 com um navegador aberto, o que na prática significa não ser verificado.
 
 Toda a arquitetura abaixo é consequência de recusar isso.
@@ -53,24 +53,24 @@ Toda a arquitetura abaixo é consequência de recusar isso.
    JobResult { blob, outputName, bytes, savedPercent, status }
 ```
 
-### 2.1 Estratégia — `engine/image/strategy.ts`
+### 2.1 Estratégia: `engine/image/strategy.ts`
 
 O ativo intelectual do projeto: a escada de qualidade do modo automático e a busca binária
 com downscale do modo meta. Porte fiel do app Electron.
 
 **Não importa nada.** Nem WASM, nem canvas, nem DOM. Recebe uma função
-`render(attempt) => Promise<Uint8Array>` e não sabe o que há do outro lado — nos testes é
+`render(attempt) => Promise<Uint8Array>` e não sabe o que há do outro lado: nos testes é
 um modelo de tamanho sintético, em produção são os codecs.
 
 É o que torna realizável o requisito de "casos de borda testados": arquivo já menor que a
 meta, meta impossível, imagem menor que 900 px, meta igual ao original, qualidade pedida
 coincidindo com um degrau. Todos verificáveis sem carregar 3,4 MB de WebAssembly.
 
-### 2.2 Motor — `engine/image/engine.ts`
+### 2.2 Motor: `engine/image/engine.ts`
 
-Implementa `CompressionEngine`: `supports`, `probe`, `process`. Coordena — decodifica uma
+Implementa `CompressionEngine`: `supports`, `probe`, `process`. Coordena (decodifica uma
 vez, mantém o cache de escala, conta progresso, cuida do orçamento de tempo, monta o
-resultado — e não decide **como** comprimir (é da estratégia) nem **como** codificar (é do
+resultado) e não decide **como** comprimir (é da estratégia) nem **como** codificar (é do
 `codecs.ts`).
 
 Os codecs entram por injeção (`ImageCodecs`). Não é cerimônia: é o que permite exercitar o
@@ -86,18 +86,18 @@ Três detalhes que parecem arbitrários e não são:
 - **Progresso monotônico, travado em 95%.** Progresso que retrocede lê como bug mesmo
   quando é honesto.
 
-### 2.3 Registro — `engine/core/registry.ts`
+### 2.3 Registro: `engine/core/registry.ts`
 
 A fila nunca menciona `ImageEngine`: ela pergunta ao registro quem sabe processar um
 arquivo. É o que faz a Fase 2 (PDF) entrar registrando um `PdfEngine` sem tocar em nada.
 
 **O registro vive dentro do worker.** Isso não é detalhe de organização: instanciar o
-motor na thread principal — só para responder "este arquivo é suportado?" — colocava 13 KB
+motor na thread principal, só para responder "este arquivo é suportado?", colocava 13 KB
 de estratégia e decode no bundle inicial, medido no build. A política de aceitação foi
 extraída para `engine/image/support.ts`, que é puro e importa só a resolução de formato.
 Na Fase 2, a mesma linha arrastaria o motor de PDF junto.
 
-### 2.4 Concorrência — `engine/core/{pool,budget}.ts`
+### 2.4 Concorrência: `engine/core/{pool,budget}.ts`
 
 Dois limites simultâneos, não um:
 
@@ -113,19 +113,19 @@ worker e libera ao sair.
 A fila é **FIFO estrita**: quando o primeiro não cabe no orçamento, ninguém passa na
 frente, mesmo havendo slot livre. Deixar os pequenos furarem renderia mais vazão e faria a
 foto grande esperar enquanto o usuário olha um card parado. Previsibilidade ganhou de
-vazão — e há um teste que trava a escolha.
+vazão, e há um teste que trava a escolha.
 
 Um job maior que o orçamento inteiro **roda mesmo assim, sozinho**. Recusar seria pior que
 tentar.
 
 O pool recebe uma **fábrica de workers**, não a classe `Worker`. É o que permite testar
-ordem de despacho, orçamento, cancelamento com worker travado e retentativa — em Node, de
+ordem de despacho, orçamento, cancelamento com worker travado e retentativa: em Node, de
 forma determinística.
 
 ### 2.5 Cancelamento
 
 Um encode isolado não é interrompível. O worker checa o `signal` entre tentativas; se não
-responder ao `abort` em 2 s — porque está dentro de um AVIF longo — é **terminado e
+responder ao `abort` em 2 s, porque está dentro de um AVIF longo, é **terminado e
 substituído**. É o único jeito de o cancelamento ser imediato do ponto de vista de quem
 clicou.
 
@@ -133,7 +133,7 @@ Um detalhe que só aparece ao escrever o teste: o worker também precisa **desca
 resultado** de um job abortado que terminou o encode mesmo assim. Sem isso, um card
 cancelado volta sozinho para "concluído".
 
-### 2.6 Fila — `engine/core/orchestrator.ts`
+### 2.6 Fila: `engine/core/orchestrator.ts`
 
 A única peça que vê o lote inteiro, e é por isso que três responsabilidades moram nela:
 aceitar ou recusar na entrada, **garantir nomes de saída únicos** e cancelar.
@@ -141,9 +141,9 @@ aceitar ou recusar na entrada, **garantir nomes de saída únicos** e cancelar.
 A unicidade merece explicação: cada worker tem sua própria instância de motor, logo seu
 próprio `Set` de nomes. Dois `foto.jpg` de pastas diferentes produzem o mesmo
 `foto-compressify.webp` sem saber um do outro. A reserva final é global e acontece na
-thread principal — `reserveUniquePath`, idempotente quando não há colisão.
+thread principal: `reserveUniquePath`, idempotente quando não há colisão.
 
-### 2.7 Store — `store/queue.ts`
+### 2.7 Store: `store/queue.ts`
 
 Zustand foi escolhido por um argumento de re-render: com oito workers reportando
 progresso, são dezenas de eventos por segundo, e em Context + reducer cada evento repinta
@@ -154,12 +154,12 @@ Duas regras sustentam a promessa, e quebrar qualquer uma anula o motivo de a sto
 1. **Um evento de progresso troca a referência de um item só.** `items` é um mapa por
    `id`; o `FileCard` que assina `state.items[id]` não repinta quando o vizinho anda 1%.
 2. **`stats` é estado, não seletor derivado.** Recalculado quando um job entra, sai ou
-   termina — nunca a cada 1%.
+   termina: nunca a cada 1%.
 
 Ambas estão sob teste: um compara referências de objeto antes e depois de um progresso, o
 outro exige que `stats` seja o **mesmo objeto** depois de um evento de 40%.
 
-### 2.8 Saída — `lib/{download,archive,fsAccess}.ts`
+### 2.8 Saída: `lib/{download,archive,fsAccess}.ts`
 
 Três caminhos, nenhum passando por servidor. O ZIP é montado **num worker**, em fluxo
 (`Zip` + `ZipPassThrough`), com método **stored**: tudo que entra já saiu de um encoder, e
@@ -185,11 +185,11 @@ Cada linha é uma decisão de design pagando por si mesma em cobertura.
 
 Três lugares, e só três:
 
-1. `engine/workers/spawn.ts` — `new Worker(new URL(…, import.meta.url))`. Isolado num
+1. `engine/workers/spawn.ts`: `new Worker(new URL(…, import.meta.url))`. Isolado num
    módulo próprio porque é a única linha que o bundler trata como ponto de entrada de
    worker, e tanto o Vite quanto o webpack seguem essa URL ao resolver módulos.
-2. `engine/image/decode.ts` — `createImageBitmap` + `OffscreenCanvas`, com fallback WASM.
-3. `lib/{download,fsAccess}.ts` — `URL.createObjectURL` e `showDirectoryPicker`.
+2. `engine/image/decode.ts`: `createImageBitmap` + `OffscreenCanvas`, com fallback WASM.
+3. `lib/{download,fsAccess}.ts`: `URL.createObjectURL` e `showDirectoryPicker`.
 
 Tudo isso é coberto pelo E2E, que é a única camada que precisa mesmo de um navegador.
 
@@ -208,7 +208,7 @@ out/
     compressify-image.<hash>.js o worker de imagem
     compressify-zip.<hash>.js   o worker de ZIP
   _next/static/media/
-    *.wasm                      14 arquivos, 9,7 MB — baixados sob demanda
+    *.wasm                      14 arquivos, 9,7 MB: baixados sob demanda
 ```
 
 **Nenhuma serverless function.** É o que torna a promessa de privacidade estrutural em vez
@@ -223,5 +223,5 @@ alguma.
   entram em ação com `crossOriginIsolated`, que exige COOP/COEP. São 3,4 MB de
   armazenamento no host, zero banda de usuário. O gatilho para tratar é a Fase 3.
 - **OPFS** ficou para a Fase 3. `Blob` já é respaldado em disco pelos navegadores.
-- **TIFF está fora** — não há decoder no jSquash e nenhum navegador além do Safari
+- **TIFF está fora**: não há decoder no jSquash e nenhum navegador além do Safari
   decodifica. A recusa é explicativa, não silenciosa.

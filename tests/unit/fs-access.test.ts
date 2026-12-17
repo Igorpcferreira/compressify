@@ -11,7 +11,7 @@ import {
  *
  * O que precisa ser provado é a recriação da árvore: `getDirectoryHandle` com
  * `create: true` a cada segmento, e o arquivo no fim. Um handle falso mostra
- * isso com precisão — e sem escrever no disco de quem roda os testes.
+ * isso com precisão, e sem escrever no disco de quem roda os testes.
  */
 function fakeDirectory(name = 'Downloads') {
   const written = new Map<string, string>()

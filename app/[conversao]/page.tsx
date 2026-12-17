@@ -5,7 +5,7 @@
  * `/converter-webp`, `/converter-avif`) porque segmento literal ganha de
  * segmento dinâmico no roteador do Next. Com `dynamicParams = false` e
  * `output: 'export'`, o que sai da build são exatamente os doze diretórios de
- * `generateStaticParams` — nenhuma rota curinga chega ao deploy, e um endereço
+ * `generateStaticParams`: nenhuma rota curinga chega ao deploy, e um endereço
  * inventado cai no 404 estático.
  *
  * Todas reusam `ToolPage` e `StructuredData`. A máquina de SEO é a mesma das

@@ -2,20 +2,20 @@
  * O contrato entre a thread principal e os workers.
  *
  * Módulo folha de propósito: só tipos e funções puras. Ele é importado pelos
- * dois lados — pelo pool, que roda na thread principal, e pelo runner, que roda
- * dentro do worker — e importar qualquer coisa pesada aqui arrastaria os codecs
+ * dois lados (pelo pool, que roda na thread principal, e pelo runner, que roda
+ * dentro do worker) e importar qualquer coisa pesada aqui arrastaria os codecs
  * para o bundle inicial, que é justamente o que docs/HANDOFF.md §5 mediu para
  * garantir.
  *
  * **Nada de imagem é copiado nesta fronteira.** O `File` de entrada e o `Blob`
- * de saída são clonados por referência ao conteúdo — o navegador não duplica os
+ * de saída são clonados por referência ao conteúdo: o navegador não duplica os
  * bytes, eles ficam no armazenamento de blobs. É o mesmo efeito prático dos
  * `Transferable` que docs/PLANO.md §1.1 pede, sem precisar destacar buffers.
  */
 
 import type { FileMetadata, JobOptions, JobResult } from '@/engine/core/types'
 
-/** Pede as dimensões sem processar — o orçamento do pool precisa delas antes. */
+/** Pede as dimensões sem processar: o orçamento do pool precisa delas antes. */
 export interface ProbeRequest {
   type: 'probe'
   jobId: string
@@ -76,9 +76,9 @@ export type WorkerResponse =
 /**
  * Como o pool deve reagir a um erro:
  *
- * - `aborted` — o usuário cancelou. Não é falha, não retenta.
- * - `unsupported` — o arquivo não serve. Determinístico, retentar é desperdício.
- * - `failed` — qualquer outra coisa. **Retenta uma vez com worker novo**, que é
+ * - `aborted`: o usuário cancelou. Não é falha, não retenta.
+ * - `unsupported`: o arquivo não serve. Determinístico, retentar é desperdício.
+ * - `failed`: qualquer outra coisa. **Retenta uma vez com worker novo**, que é
  *   a mitigação de docs/PLANO.md §2.2 para o `@jsquash/avif` que falhou uma vez
  *   no Firefox ao instanciar o módulo sob pressão de memória.
  */
@@ -154,7 +154,7 @@ export function isAbortError(error: unknown): boolean {
 export interface PoolWorkerHandle {
   post(message: WorkerRequest): void
   onMessage(handler: (message: WorkerResponse) => void): void
-  /** Erro de carregamento ou morte do worker — o job em voo é retentado. */
+  /** Erro de carregamento ou morte do worker: o job em voo é retentado. */
   onError(handler: (error: unknown) => void): void
   terminate(): void
 }

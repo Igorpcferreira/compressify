@@ -27,7 +27,7 @@ export function formatBytes(bytes: number): string {
  * Percentual de redução, com o sinal de menos tipográfico (U+2212) que o
  * design system usa nos badges: "−86%".
  *
- * Um resultado maior que o original devolve "+12%" — a UI trata isso como
+ * Um resultado maior que o original devolve "+12%": a UI trata isso como
  * aviso, então o número precisa dizer a verdade em vez de saturar em zero.
  */
 export function formatSavedPercent(savedPercent: number): string {

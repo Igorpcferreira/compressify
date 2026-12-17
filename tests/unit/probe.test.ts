@@ -17,7 +17,7 @@ describe('sniffFormat', () => {
     expect(sniffFormat(avifHeader({ width: 10, height: 10 }))).toBe('avif')
   })
 
-  it('não se deixa levar pela extensão — só pelos bytes', () => {
+  it('não se deixa levar pela extensão: só pelos bytes', () => {
     // O caso real: um PNG renomeado para .jpg. Escolher o decoder pela
     // extensão falharia com uma mensagem incompreensível.
     expect(sniffFormat(pngHeader({ width: 4000, height: 3000 }))).toBe('png')
@@ -38,7 +38,7 @@ describe('sniffFormat', () => {
   })
 })
 
-describe('readImageHeader — PNG', () => {
+describe('readImageHeader: PNG', () => {
   it('lê dimensões e profundidade', () => {
     const header = readImageHeader(pngHeader({ width: 4032, height: 3024 }))
     expect(header).toEqual({ format: 'png', width: 4032, height: 3024, bitDepth: 8 })
@@ -61,7 +61,7 @@ describe('readImageHeader — PNG', () => {
   })
 })
 
-describe('readImageHeader — JPEG', () => {
+describe('readImageHeader: JPEG', () => {
   it('lê dimensões do SOF0', () => {
     const header = readImageHeader(jpegHeader({ width: 6000, height: 4000 }))
     expect(header).toEqual({ format: 'jpeg', width: 6000, height: 4000, bitDepth: 8 })
@@ -80,7 +80,7 @@ describe('readImageHeader — JPEG', () => {
   })
 
   it('não confunde marcador de tabela Huffman com quadro', () => {
-    // 0xC4 está na faixa 0xC0–0xCF mas é DHT, não SOF.
+    // 0xC4 está na faixa 0xC0 a 0xCF mas é DHT, não SOF.
     const header = readImageHeader(jpegHeader({ width: 640, height: 480, marker: 0xc4 }))
     expect(header).toBeNull()
   })
@@ -93,7 +93,7 @@ describe('readImageHeader — JPEG', () => {
   })
 })
 
-describe('readImageHeader — WebP', () => {
+describe('readImageHeader: WebP', () => {
   it('lê a variante com perda', () => {
     expect(readImageHeader(webpLossyHeader({ width: 1600, height: 1200 }))).toEqual({
       format: 'webp',
@@ -124,7 +124,7 @@ describe('readImageHeader — WebP', () => {
   })
 })
 
-describe('readImageHeader — AVIF', () => {
+describe('readImageHeader: AVIF', () => {
   it('lê as dimensões da caixa ispe', () => {
     expect(readImageHeader(avifHeader({ width: 2048, height: 1536 }))).toEqual({
       format: 'avif',

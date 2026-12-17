@@ -5,7 +5,7 @@ import { canonical } from '@/lib/site'
 
 const TITLE = 'Comprimir imagem online e grátis'
 const DESCRIPTION =
-  'Reduza o tamanho de JPG, PNG, WebP e AVIF em massa, no seu navegador. Escolha uma meta em MB ou deixe no automático — sem upload, sem cadastro e sem marca d’água.'
+  'Reduza o tamanho de JPG, PNG, WebP e AVIF em massa, no seu navegador. Escolha uma meta em MB ou deixe no automático: sem upload, sem cadastro e sem marca d’água.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ const FAQ: readonly FaqItem[] = [
   {
     question: 'Quanto dá para reduzir sem estragar a imagem?',
     answer:
-      'Depende da foto, mas o modo automático costuma tirar entre 60% e 90% de uma foto de celular sem diferença visível — ele desce uma escada de qualidade e para no primeiro degrau que já fica menor que o original.',
+      'Depende da foto, mas o modo automático costuma tirar entre 60% e 90% de uma foto de celular sem diferença visível: ele desce uma escada de qualidade e para no primeiro degrau que já fica menor que o original.',
   },
   {
     question: 'A imagem perde resolução?',

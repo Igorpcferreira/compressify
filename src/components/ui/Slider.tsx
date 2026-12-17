@@ -1,7 +1,7 @@
 /**
  * O controle de qualidade.
  *
- * É um `<input type="range">` de verdade, estilizado — não uma reconstrução com
+ * É um `<input type="range">` de verdade, estilizado: não uma reconstrução com
  * divs e ponteiro. Range nativo já traz teclado (setas, Home/End, PageUp/Down),
  * anúncio de valor por leitor de tela e suporte a toque. Refazer isso à mão é
  * como se perde acessibilidade sem perceber.

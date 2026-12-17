@@ -42,7 +42,7 @@ interface FakePoolHooks {
  * A store com o orquestrador de verdade e o pool trocado por um duplo.
  *
  * O orquestrador real entra no teste de propósito: o que interessa aqui é a
- * fiação — evento do motor virando estado — e testá-la contra um orquestrador
+ * fiação, evento do motor virando estado, e testá-la contra um orquestrador
  * falso provaria apenas que o falso funciona.
  */
 interface FakeStore {
@@ -85,7 +85,7 @@ function storeWith(hooks: FakePoolHooks = {}): FakeStore {
   return { store, runs, downloads }
 }
 
-describe('store da fila — entrada', () => {
+describe('store da fila: entrada', () => {
   it('enfileira o que tem motor e separa o que não tem', () => {
     const { store } = storeWith()
 
@@ -136,7 +136,7 @@ describe('store da fila — entrada', () => {
   })
 })
 
-describe('store da fila — execução', () => {
+describe('store da fila: execução', () => {
   it('leva o job de queued a success com os números do resultado', async () => {
     const { store, runs } = storeWith()
     store.getState().addFiles([imageFile({ name: 'a.jpg', bytes: 1000 })])
@@ -182,7 +182,7 @@ describe('store da fila — execução', () => {
     expect(runs[0]?.options).toMatchObject({ mode: 'convert', outputFormat: 'webp' })
   })
 
-  it('conta o que destoa da origem — e não recusa nada', () => {
+  it('conta o que destoa da origem, e não recusa nada', () => {
     // A regra do seletor: ele filtra a exibição, não o motor. Um PNG numa
     // página de "JPG para WebP" entra na fila do mesmo jeito, e a interface
     // ganha o número para poder dizer isso.
@@ -223,7 +223,7 @@ describe('store da fila — execução', () => {
   })
 
   it('leva o modo converter até o orquestrador', async () => {
-    // O modo novo não tem caminho próprio na store — e é justamente isso que
+    // O modo novo não tem caminho próprio na store, e é justamente isso que
     // este teste prende: se um dia alguém filtrar modos aqui, a fila deixaria
     // de converter sem nenhum outro teste reclamar.
     const { store, runs } = storeWith()
@@ -294,7 +294,7 @@ describe('store da fila — execução', () => {
   })
 })
 
-describe('store da fila — a invariante de re-render', () => {
+describe('store da fila: a invariante de re-render', () => {
   it('progresso troca a referência de um item só', async () => {
     let report: (percent: number) => void = () => {}
 
@@ -359,7 +359,7 @@ describe('store da fila — a invariante de re-render', () => {
   })
 })
 
-describe('store da fila — cancelar e limpar', () => {
+describe('store da fila: cancelar e limpar', () => {
   it('cancela um job em voo', async () => {
     const { store } = storeWith({
       run: (task) =>
@@ -454,7 +454,7 @@ describe('store da fila — cancelar e limpar', () => {
   })
 })
 
-describe('store da fila — saída', () => {
+describe('store da fila: saída', () => {
   async function withOneResult(hooks: FakePoolHooks = {}) {
     const fake = storeWith(hooks)
     fake.store.getState().addFiles([imageFile({ name: 'a.jpg' })])
@@ -662,10 +662,10 @@ describe('store da fila — saída', () => {
  * A store é o único lugar onde persistência e perfis se encontram, e o que
  * estes testes prendem é a fronteira: a leitura acontece **uma vez, sob
  * demanda** (nunca na criação da store, que roda durante a pré-renderização), e
- * a escrita acontece em toda mudança — sem que nenhuma das duas passe perto do
+ * a escrita acontece em toda mudança: sem que nenhuma das duas passe perto do
  * caminho quente do progresso.
  */
-describe('store da fila — preferências', () => {
+describe('store da fila: preferências', () => {
   function storeComPreferencias(guardadas?: Partial<JobOptions>) {
     const escritas: JobOptions[] = []
     const store = createQueueStore({
@@ -751,7 +751,7 @@ describe('store da fila — preferências', () => {
     store.getState().hydratePreferences()
     await rodando
 
-    // A hidratação roda na montagem, então isto não deve acontecer — mas se
+    // A hidratação roda na montagem, então isto não deve acontecer, mas se
     // acontecer, cards do mesmo lote sairiam com configurações diferentes.
     expect(store.getState().options.quality).toBe(DEFAULT_OPTIONS.quality)
   })

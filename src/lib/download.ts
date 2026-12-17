@@ -4,11 +4,11 @@
  * O detalhe que dá trabalho quando se erra: **revogar a URL na hora quebra o
  * download em parte dos navegadores**, porque o clique programático ainda não
  * terminou de resolver o recurso. E não revogar nunca segura o `Blob` inteiro
- * na memória — 50 resultados de 3 MB são 150 MB que só saem ao recarregar a
+ * na memória: 50 resultados de 3 MB são 150 MB que só saem ao recarregar a
  * página. A saída é revogar a URL **anterior** ao criar a próxima, e ainda
  * agendar a revogação da última: no pior caso uma sobrevive.
  *
- * O atributo `download` também ignora diretórios — `pasta/foto.webp` vira
+ * O atributo `download` também ignora diretórios: `pasta/foto.webp` vira
  * `foto.webp` de qualquer forma no disco. Passamos só o nome, para não
  * prometer uma estrutura que o navegador não entrega. Quem quer a árvore usa o
  * ZIP ou "Salvar em pasta".
@@ -49,7 +49,7 @@ export function downloadBlob(blob: Blob, name: string): void {
   anchor.remove()
 
   setTimeout(() => {
-    // Se `previous` já mudou, a próxima chamada revogou esta URL — revogar de
+    // Se `previous` já mudou, a próxima chamada revogou esta URL: revogar de
     // novo é inofensivo, mas "exatamente uma vez" é uma propriedade mais fácil
     // de verificar do que "pelo menos uma vez".
     if (previous !== url) return

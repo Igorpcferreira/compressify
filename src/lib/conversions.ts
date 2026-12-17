@@ -1,12 +1,12 @@
 /**
- * Os pares "X para Y" — o catálogo que gera as landings e alimenta o seletor.
+ * Os pares "X para Y": o catálogo que gera as landings e alimenta o seletor.
  *
  * Módulo folha: importa só o tipo `ImageFormat`. Ele é lido pela rota estática
  * (que roda na build), pelo sitemap, pelo componente de links e pela barra de
  * conversão, e nenhum deles pode arrastar o motor ou a store por tabela.
  *
  * **Por que gerar em vez de escrever doze arquivos.** Doze páginas escritas à
- * mão divergiriam na primeira correção — foi o mesmo argumento que fez as
+ * mão divergiriam na primeira correção: foi o mesmo argumento que fez as
  * quatro landings existentes compartilharem um `ToolPage`. O risco do outro
  * lado é conteúdo repetido, que buscador trata como página-porta e ignora com
  * razão; por isso o texto de cada par **não é um molde com o nome trocado**: o
@@ -24,7 +24,7 @@ import type { FaqItem } from '@/components/landing/ToolPage'
  * - `nenhuma`: o formato é sem perda por definição (PNG).
  * - `sempre`: não existe modo sem perda (JPEG).
  * - `opcional`: tem os dois modos, e nós usamos o sem perda ao converter
- *   (WebP e AVIF — medido em `tests/integration/convert-lossless.test.ts`).
+ *   (WebP e AVIF: medido em `tests/integration/convert-lossless.test.ts`).
  */
 export type LossProfile = 'nenhuma' | 'sempre' | 'opcional'
 
@@ -81,7 +81,7 @@ export function formatBySlug(slug: string): FormatInfo | undefined {
 }
 
 export interface ConversionPair {
-  /** `jpg-para-webp` — o caminho da landing, sem barras. */
+  /** `jpg-para-webp`: o caminho da landing, sem barras. */
   slug: string
   from: FormatInfo
   to: FormatInfo
@@ -90,7 +90,7 @@ export interface ConversionPair {
 /**
  * Os doze pares: quatro formatos, cada um para os outros três.
  *
- * Converter um formato para ele mesmo não é conversão — o modo automático já
+ * Converter um formato para ele mesmo não é conversão: o modo automático já
  * recomprime `original` para quem quer isso.
  */
 export const CONVERSION_PAIRS: readonly ConversionPair[] = FORMATS.flatMap((from) =>
@@ -116,8 +116,8 @@ export function isLosslessTarget(pair: ConversionPair): boolean {
 /**
  * O arquivo tende a crescer na conversão sem perda?
  *
- * A regra óbvia — "guardar sem perda algo que já perdeu informação custa
- * bytes" — explica três quartos dos casos. O quarto veio de medição e
+ * A regra óbvia, "guardar sem perda algo que já perdeu informação custa
+ * bytes", explica três quartos dos casos. O quarto veio de medição e
  * contraria a intuição de que "AVIF é o mais eficiente":
  *
  * | Origem 800×600 | PNG    | WebP sem perda | AVIF sem perda |
@@ -141,7 +141,7 @@ export function tendsToGrow(pair: ConversionPair): boolean {
 }
 
 /**
- * Por que cresce, em uma frase — ou `null` quando não cresce.
+ * Por que cresce, em uma frase, ou `null` quando não cresce.
  *
  * São dois motivos diferentes, e trocá-los seria mentir: converter um JPG para
  * PNG cresce porque o JPG jogou informação fora; converter um PNG para AVIF
@@ -151,7 +151,7 @@ export function growthReason(pair: ConversionPair): string | null {
   if (!tendsToGrow(pair)) return null
 
   if (pair.from.loss === 'nenhuma') {
-    return `o modo sem perda do ${pair.to.label} não foi feito para competir com o ${pair.from.label} — numa foto de 800×600 medida aqui ele saiu 45% maior. A eficiência do ${pair.to.label} está no modo com perda, que é o modo Auto`
+    return `o modo sem perda do ${pair.to.label} não foi feito para competir com o ${pair.from.label}: numa foto de 800×600 medida aqui ele saiu 45% maior. A eficiência do ${pair.to.label} está no modo com perda, que é o modo Auto`
   }
 
   return `o ${pair.to.label} guarda exatamente o que recebe, e o ${pair.from.label} já tinha jogado informação fora para ficar pequeno`
@@ -168,7 +168,7 @@ export interface PairCopy {
 /** A frase de destaque que aparece acima da ferramenta, na landing do par. */
 export function pairHighlight(pair: ConversionPair): string {
   if (!isLosslessTarget(pair)) {
-    return 'JPG não tem modo sem perda — nenhum arquivo JPG tem. A conversão sai na qualidade máxima, que é o mais fiel que o formato permite.'
+    return 'JPG não tem modo sem perda: nenhum arquivo JPG tem. A conversão sai na qualidade máxima, que é o mais fiel que o formato permite.'
   }
 
   const semPerda = 'A conversão é sem perda: os pixels que entram são os que saem, byte a byte.'
@@ -185,8 +185,8 @@ export function pairCopy(pair: ConversionPair): PairCopy {
   const plainTitle = `Converter ${from.label} para ${to.label}`
 
   const description = isLosslessTarget(pair)
-    ? `Converta ${from.label} para ${to.label} em massa, direto no navegador e sem perda nenhuma — ${to.summary}. Nenhum arquivo é enviado para servidor algum.`
-    : `Converta ${from.label} para ${to.label} em massa, direto no navegador — ${to.summary}. JPG não tem modo sem perda, então a saída sai na qualidade máxima. Nenhum arquivo é enviado para servidor algum.`
+    ? `Converta ${from.label} para ${to.label} em massa, direto no navegador e sem perda nenhuma: ${to.summary}. Nenhum arquivo é enviado para servidor algum.`
+    : `Converta ${from.label} para ${to.label} em massa, direto no navegador: ${to.summary}. JPG não tem modo sem perda, então a saída sai na qualidade máxima. Nenhum arquivo é enviado para servidor algum.`
 
   const razao = growthReason(pair)
 
@@ -194,7 +194,7 @@ export function pairCopy(pair: ConversionPair): PairCopy {
     {
       question: `A conversão de ${from.label} para ${to.label} perde qualidade?`,
       answer: isLosslessTarget(pair)
-        ? `Não, no modo Converter. O ${to.label} guarda a imagem sem perda nenhuma, então os pixels do arquivo original chegam intactos do outro lado — há um teste no repositório que converte, converte de volta e compara pixel a pixel. Nos modos Auto e Meta a conversão comprime, que é outra escolha e está anunciada como tal.`
+        ? `Não, no modo Converter. O ${to.label} guarda a imagem sem perda nenhuma, então os pixels do arquivo original chegam intactos do outro lado: há um teste no repositório que converte, converte de volta e compara pixel a pixel. Nos modos Auto e Meta a conversão comprime, que é outra escolha e está anunciada como tal.`
         : `Alguma coisa sim, e não há como não perder: o JPG não tem modo sem perda, nenhum arquivo JPG tem. A ferramenta usa a qualidade máxima do formato, que é o mais fiel possível. Se o objetivo é não perder nada, o destino precisa ser PNG ou WebP.`,
     },
     {
@@ -202,10 +202,10 @@ export function pairCopy(pair: ConversionPair): PairCopy {
         ? `Por que o ${to.label} fica maior que o ${from.label}?`
         : `O arquivo fica menor?`,
       answer: razao
-        ? `Porque ${razao}. É o comportamento correto de uma conversão sem perda, não um defeito — e se o que você quer é economizar espaço, o caminho é o modo Auto ou a Meta de tamanho, não o Converter.`
+        ? `Porque ${razao}. É o comportamento correto de uma conversão sem perda, não um defeito, e se o que você quer é economizar espaço, o caminho é o modo Auto ou a Meta de tamanho, não o Converter.`
         : from.id === 'png' && to.id === 'webp'
-          ? `Costuma ficar, mesmo sem perder um pixel: o WebP sem perda comprime melhor que o PNG. Numa medição aqui, uma foto de 800×600 foi de 728 KB para 516 KB (−29%) e uma arte chapada caiu 78% — sem tocar em nenhum pixel.`
-          : `Fica, e bastante — ${to.summary}. Se você precisa de um tamanho específico, o modo Meta aceita um alvo em MB e busca a qualidade que cabe nele.`,
+          ? `Costuma ficar, mesmo sem perder um pixel: o WebP sem perda comprime melhor que o PNG. Numa medição aqui, uma foto de 800×600 foi de 728 KB para 516 KB (−29%) e uma arte chapada caiu 78%: sem tocar em nenhum pixel.`
+          : `Fica, e bastante: ${to.summary}. Se você precisa de um tamanho específico, o modo Meta aceita um alvo em MB e busca a qualidade que cabe nele.`,
     },
     {
       question: 'Os arquivos são enviados para algum servidor?',
@@ -215,7 +215,7 @@ export function pairCopy(pair: ConversionPair): PairCopy {
     {
       question: 'Dá para converter uma pasta inteira de uma vez?',
       answer:
-        'Dá. Arraste a pasta, ou vários arquivos, e converta o lote todo — com progresso por arquivo e cancelamento a qualquer momento. No fim, baixe um a um, tudo num ZIP, ou salve direto numa pasta do disco.',
+        'Dá. Arraste a pasta, ou vários arquivos, e converta o lote todo, com progresso por arquivo e cancelamento a qualquer momento. No fim, baixe um a um, tudo num ZIP, ou salve direto numa pasta do disco.',
     },
   ]
 

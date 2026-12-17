@@ -6,7 +6,7 @@ import { flush } from '../helpers/workers'
 /**
  * O `archive.ts` é plumbing: manda os blobs, recebe progresso, devolve o ZIP.
  * A montagem de verdade tem seus próprios testes em `zip.test.ts`. O que
- * importa aqui é o que só se percebe quando dá errado — **o worker é sempre
+ * importa aqui é o que só se percebe quando dá errado: **o worker é sempre
  * terminado**, inclusive no erro e no cancelamento. Um worker órfão segurando
  * um lote de 500 MB é vazamento que ninguém vê até a aba morrer.
  */

@@ -1,11 +1,11 @@
 /**
- * O modo converter com os codecs reais — a prova da promessa.
+ * O modo converter com os codecs reais: a prova da promessa.
  *
  * "Sem perda" é uma afirmação sobre bytes, e afirmação sobre bytes se verifica
  * comparando bytes. Aqui um PNG vira WebP, volta a PNG **passando pelo motor de
  * produção nas duas idas**, e os pixels são comparados um a um. Se algum dia
  * alguém trocar a flag do encoder por uma qualidade alta qualquer, estes testes
- * caem — que é exatamente o ponto.
+ * caem, que é exatamente o ponto.
  *
  * O que cada formato faz com o pedido de "sem perda" está medido, não suposto:
  *
@@ -30,7 +30,7 @@ const converter: JobOptions = {
   preset: 5,
   outputFormat: 'smart',
   // Baixa de propósito: no modo converter a qualidade da UI não pode reintroduzir
-  // perda nenhuma — nem pelo quantizador do PNG, nem pelo encoder.
+  // perda nenhuma, nem pelo quantizador do PNG, nem pelo encoder.
   quality: 35,
 }
 
@@ -65,7 +65,7 @@ async function decodePng(bytes: Uint8Array): Promise<ImageData> {
   return await decode(bytes.buffer as ArrayBuffer)
 }
 
-/** Quantos subpixels diferem — zero é a única resposta aceitável aqui. */
+/** Quantos subpixels diferem: zero é a única resposta aceitável aqui. */
 function differences(a: Uint8ClampedArray, b: Uint8ClampedArray): number {
   if (a.length !== b.length) return Math.max(a.length, b.length)
 
@@ -112,7 +112,7 @@ describe('PNG → WebP → PNG', () => {
   }, 120_000)
 
   it('preserva o RGB atrás dos pixels transparentes', async () => {
-    // Sem `exact: 1` o libwebp zera o que está invisível e economiza bytes — o
+    // Sem `exact: 1` o libwebp zera o que está invisível e economiza bytes, o
     // arquivo continua "lossless" para quem só olha o que aparece, e deixa de
     // ser para quem edita a imagem depois.
     const original = photoWithHoles(160, 120)
@@ -168,7 +168,7 @@ describe('JPEG → PNG', () => {
 
     const result = await convert(file, 'png')
 
-    // O PNG guarda os pixels que o JPEG jogou fora — o arquivo cresce, e isso
+    // O PNG guarda os pixels que o JPEG jogou fora: o arquivo cresce, e isso
     // está certo. O que não pode é acontecer sem explicação.
     expect(result.compressedBytes).toBeGreaterThan(result.originalBytes)
     expect(result.status).toBe('warning')

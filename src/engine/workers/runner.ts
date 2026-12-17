@@ -1,10 +1,10 @@
 /**
- * O que o worker faz com cada mensagem — separado do próprio worker.
+ * O que o worker faz com cada mensagem: separado do próprio worker.
  *
  * `image.worker.ts` é só a ligação com `self`: quatro linhas que não dá para
  * testar em Node. Toda a lógica mora aqui, recebe o registro e a função de
  * envio por injeção, e é exercitada pelos testes com um registro falso. É a
- * mesma separação que faz o motor ser testável sem WASM (docs/HANDOFF.md §5) —
+ * mesma separação que faz o motor ser testável sem WASM (docs/HANDOFF.md §5):
  * aplicada uma camada acima.
  */
 
@@ -20,7 +20,7 @@ export interface JobRunnerOptions {
 
 export interface JobRunner {
   handle(message: WorkerRequest): void
-  /** Jobs em execução neste worker. Um, na prática — o pool despacha um por vez. */
+  /** Jobs em execução neste worker. Um, na prática: o pool despacha um por vez. */
   readonly active: number
 }
 
@@ -74,7 +74,7 @@ export function createJobRunner({ registry, post }: JobRunnerOptions): JobRunner
         signal: controller.signal,
       })
 
-      // O abort pode ter chegado durante o último encode — um encode isolado não
+      // O abort pode ter chegado durante o último encode: um encode isolado não
       // é interrompível (docs/PLANO.md §2.2), então o resultado existe mas não
       // interessa mais. Reportar `done` aqui deixaria um card cancelado voltar
       // a "concluído" e o pool contaria um job que ninguém está esperando.

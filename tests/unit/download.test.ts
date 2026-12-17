@@ -5,7 +5,7 @@ import { archiveName, downloadBlob } from '@/lib/download'
 
 /**
  * O jsdom não implementa `createObjectURL` nem `revokeObjectURL`, o que é
- * conveniente: instrumentá-los é a única forma de provar a regra que importa —
+ * conveniente: instrumentá-los é a única forma de provar a regra que importa,
  * a URL anterior é revogada, a atual **não**. Revogar na hora quebra o download
  * em parte dos navegadores; nunca revogar segura o `Blob` inteiro na memória.
  *

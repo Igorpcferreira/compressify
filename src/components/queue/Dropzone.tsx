@@ -1,5 +1,5 @@
 /**
- * O dropzone — três caminhos de entrada, um componente.
+ * O dropzone: três caminhos de entrada, um componente.
  *
  * Decisões que valem registro:
  *
@@ -133,7 +133,7 @@ export function Dropzone({ onFiles, disabled = false, compact = false }: Dropzon
   function pick(input: HTMLInputElement | null): void {
     const files = collectInputFiles(input)
     receive(files)
-    // Zerar permite escolher a mesma pasta de novo — sem isto o `change` não
+    // Zerar permite escolher a mesma pasta de novo: sem isto o `change` não
     // dispara na segunda vez.
     if (input) input.value = ''
   }
@@ -174,7 +174,7 @@ export function Dropzone({ onFiles, disabled = false, compact = false }: Dropzon
             : 'Arraste seus arquivos ou clique para selecionar'}
         </span>
         <span className="text-small font-medium">
-          JPG · PNG · WEBP · AVIF — sem limite, sem upload
+          JPG · PNG · WEBP · AVIF: sem limite, sem upload
         </span>
       </button>
 
@@ -219,7 +219,7 @@ export function Dropzone({ onFiles, disabled = false, compact = false }: Dropzon
         ref={folderInput}
         type="file"
         multiple
-        // Atributo não padronizado, sem tipagem no React — é como o Chrome, o
+        // Atributo não padronizado, sem tipagem no React: é como o Chrome, o
         // Edge e o Firefox expõem seleção de pasta.
         {...{ webkitdirectory: '' }}
         className="sr-only"

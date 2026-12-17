@@ -7,7 +7,7 @@
  *
  * ### Por que uma contagem, e não uma porcentagem
  *
- * Uma porcentagem real exigiria a média do progresso de **todos** os itens — ou
+ * Uma porcentagem real exigiria a média do progresso de **todos** os itens, ou
  * seja, assinar `items` inteiro. Isso é exatamente o que a store foi desenhada
  * para evitar (docs/PLANO.md §1.4): um evento de progresso trocaria a
  * referência de um item, o seletor derivaria um número novo e a árvore inteira
@@ -18,7 +18,7 @@
  * e "12 de 50" responde à pergunta melhor que "37%".
  *
  * O título original é lido do documento, e não fixado aqui, porque cada landing
- * tem o seu — e restaurá-lo é obrigação: a aba não pode ficar marcada com um
+ * tem o seu, e restaurá-lo é obrigação: a aba não pode ficar marcada com um
  * lote que já acabou.
  */
 

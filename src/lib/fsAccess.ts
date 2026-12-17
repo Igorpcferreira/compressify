@@ -1,5 +1,5 @@
 /**
- * "Salvar em pasta" — melhoria progressiva sobre a File System Access API.
+ * "Salvar em pasta": melhoria progressiva sobre a File System Access API.
  *
  * A regra do `PLANO.md` §4.2 é explícita e vale repetir: **quando o recurso não
  * existe, ninguém fica sabendo**. Nada de botão desabilitado com "seu navegador
@@ -54,7 +54,7 @@ export interface SaveResult {
   written: number
 }
 
-/** Cancelamento — do usuário na fila ou ao fechar o seletor de pasta. */
+/** Cancelamento: do usuário na fila ou ao fechar o seletor de pasta. */
 export class SaveCancelledError extends Error {
   constructor() {
     super('Gravação cancelada.')
@@ -69,7 +69,7 @@ export function supportsDirectoryPicker(): boolean {
 /**
  * Abre o seletor e devolve a pasta, ou `null` se o usuário fechou.
  *
- * Precisa ser chamada **dentro do gesto do usuário** — um `await` antes do
+ * Precisa ser chamada **dentro do gesto do usuário**: um `await` antes do
  * `showDirectoryPicker` faz o navegador recusar por falta de ativação.
  */
 export async function pickDirectory(): Promise<DirectoryHandleLike | null> {

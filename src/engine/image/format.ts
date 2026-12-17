@@ -21,7 +21,7 @@ export const SUPPORTED_INPUT_MIME_TYPES = [
   'image/avif',
 ] as const
 
-/** Extensões que o app Electron aceitava e nós não — para dar erro explicativo. */
+/** Extensões que o app Electron aceitava e nós não: para dar erro explicativo. */
 export const DROPPED_INPUT_EXTENSIONS = ['.tif', '.tiff'] as const
 
 export function extensionOf(name: string): string {
@@ -42,7 +42,7 @@ export function isDroppedInput(name: string): boolean {
  * O formato de entrada pela extensão, ou `null` quando não é um dos quatro.
  *
  * Diferente de `resolveOutputFormat(name, 'original')`, que devolve `jpeg` para
- * o que não reconhece — ali o fallback é o comportamento certo (é preciso
+ * o que não reconhece: ali o fallback é o comportamento certo (é preciso
  * escolher **algum** formato de saída), aqui o `null` é a informação: quem
  * pergunta "que formato é este arquivo?" precisa saber quando não dá para
  * dizer, senão a interface afirmaria que um `.bmp` é JPG.

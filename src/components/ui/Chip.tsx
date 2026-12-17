@@ -1,7 +1,7 @@
 /**
  * Os chips de formato: uma grade de três colunas, o selecionado em Ink sólido.
  *
- * Também é um radiogroup — escolher o formato de saída é escolher um valor,
+ * Também é um radiogroup: escolher o formato de saída é escolher um valor,
  * não navegar. O `ChipGroup` cuida do teclado; o `Chip` só desenha.
  */
 

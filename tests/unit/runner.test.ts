@@ -113,7 +113,7 @@ describe('createJobRunner', () => {
 
   it('não entrega resultado de um job cancelado durante o último encode', async () => {
     // Um encode isolado não é interrompível: o abort chega, o encode termina
-    // mesmo assim, e o resultado precisa ser descartado — senão um card
+    // mesmo assim, e o resultado precisa ser descartado: senão um card
     // cancelado volta sozinho para "concluído".
     let release: () => void = () => {}
     const engine = fakeEngine({

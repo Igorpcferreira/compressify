@@ -2,8 +2,8 @@
  * As landings "X para Y", num navegador de verdade.
  *
  * O que só dá para afirmar aqui: que a página gerada na build chega ao usuário
- * com o par já escolhido — o que envolve HTML estático, hidratação, efeito de
- * montagem e store, nessa ordem — e que quem chega com o formato "errado" não é
+ * com o par já escolhido (o que envolve HTML estático, hidratação, efeito de
+ * montagem e store, nessa ordem) e que quem chega com o formato "errado" não é
  * recusado. Essa segunda parte é a regra explícita do docs/HANDOFF-CONVERSAO.md
  * §6, e é a que seria fácil quebrar sem ninguém notar.
  */
@@ -13,7 +13,7 @@ import { fixtureFiles } from './fixtures'
 
 const FILE_INPUT = 'input[type="file"]:not([webkitdirectory])'
 
-/** O sinal de hidratação do próprio produto — ver `preferencias.spec.ts`. */
+/** O sinal de hidratação do próprio produto: ver `preferencias.spec.ts`. */
 async function aguardarHidratacao(page: Page): Promise<void> {
   await expect(page.getByRole('button', { name: /^Modo (claro|escuro)$/ })).toBeVisible()
 }

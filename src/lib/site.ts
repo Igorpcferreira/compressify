@@ -12,7 +12,7 @@
  * O padrão é o endereço onde o site **está de fato**. Ele já foi
  * `compressify.vercel.app`, que é outro deploy: enquanto foi, o `og:image`
  * apontava para uma URL que devolvia 404 e todo link compartilhado aparecia sem
- * imagem — e o `canonical` e as 16 URLs do sitemap mandavam a busca para o
+ * imagem, e o `canonical` e as 16 URLs do sitemap mandavam a busca para o
  * lugar errado. Um padrão que não é o endereço real não é um padrão, é um bug
  * silencioso.
  */

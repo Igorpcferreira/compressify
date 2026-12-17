@@ -1,5 +1,5 @@
 /**
- * O app funciona sem rede — inclusive comprimindo.
+ * O app funciona sem rede, inclusive comprimindo.
  *
  * É a tese do produto levada ao fim: um compressor que roda inteiro no cliente
  * não tem motivo nenhum para exigir conexão depois do primeiro carregamento.
@@ -8,7 +8,7 @@
  *
  * O teste importante é o terceiro: **comprimir offline**. Abrir a página sem
  * rede prova que o casco está cacheado; comprimir sem rede prova que os
- * `.wasm` — que de propósito não estão no precache — foram para o cache de
+ * `.wasm`, que de propósito não estão no precache, foram para o cache de
  * runtime quando foram usados. É a política de cache inteira, verificada de
  * ponta a ponta.
  *
@@ -17,7 +17,7 @@
  * `context.setOffline(true)` seguido de `reload()` derruba o driver do WebKit
  * com "WebKit encountered an internal error", **antes** de a navegação chegar
  * ao service worker. É limitação do harness, não do produto: no mesmo WebKit, o
- * primeiro teste passa — o service worker instala, precacheia e assume o
+ * primeiro teste passa: o service worker instala, precacheia e assume o
  * controle da página.
  *
  * Os dois testes que dependem de navegar offline são pulados lá, com esta nota
@@ -79,7 +79,7 @@ test.describe('uso offline', () => {
 
     // Primeira compressão com rede: é ela que puxa os `.wasm` e os deixa no
     // cache de runtime. Sem esta etapa o teste seguinte não teria como passar,
-    // e é justamente esse o desenho — os 9,7 MB de codec não são baixados por
+    // e é justamente esse o desenho: os 9,7 MB de codec não são baixados por
     // quem só abriu a página.
     await page.locator(FILE_INPUT).setInputFiles(fixtureFiles(1))
     await page.getByRole('button', { name: 'Comprimir tudo' }).click()

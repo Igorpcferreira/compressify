@@ -4,12 +4,12 @@
  * As três páginas de SEO (`/comprimir-imagem`, `/converter-webp`,
  * `/converter-avif`) e a home são a **mesma ferramenta** com texto diferente.
  * Duplicar o layout seria convidar as quatro a divergirem; o que varia entra
- * por props, e o que é igual — cabeçalho, selo, espaço de trabalho, rodapé —
+ * por props, e o que é igual (cabeçalho, selo, espaço de trabalho, rodapé)
  * mora aqui.
  *
  * Cada landing chega ao usuário como HTML estático completo: o `h1`, o texto de
  * apoio e o FAQ estão no documento, não montados por JavaScript. É o que faz a
- * página valer alguma coisa para busca, e é de graça — só a fila é `use client`.
+ * página valer alguma coisa para busca, e é de graça: só a fila é `use client`.
  */
 
 import type { ReactNode } from 'react'
@@ -57,8 +57,8 @@ export function ToolPage({
     <div className="mx-auto flex min-h-dvh w-full max-w-[84rem] flex-col px-5 sm:px-8">
       {/*
         O primeiro elemento focável da página pula direto para a ferramenta.
-        Sem ele, quem navega por teclado percorre a barra inteira a cada visita
-        — e é um requisito do brief §7, não um enfeite.
+        Sem ele, quem navega por teclado percorre a barra inteira a cada visita,
+        e é um requisito do brief §7, não um enfeite.
       */}
       <a
         href="#ferramenta"
@@ -138,7 +138,7 @@ export function ToolPage({
         {/*
           O único link para fora do site em toda a aplicação. `rel` com
           `noopener` não é cerimônia: sem ele a aba aberta ganha uma referência
-          a esta, e `noreferrer` evita mandar a URL de origem junto — coerente
+          a esta, e `noreferrer` evita mandar a URL de origem junto: coerente
           com um produto que não manda nada a lugar nenhum.
         */}
         <span>

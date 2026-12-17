@@ -1,12 +1,12 @@
 /**
  * A barra de ação: o resumo da fila à esquerda, os botões à direita.
  *
- * O botão primário troca de papel conforme a fase — "Comprimir tudo" vira
+ * O botão primário troca de papel conforme a fase: "Comprimir tudo" vira
  * "Cancelar" enquanto roda. Dois botões lado a lado, um sempre desabilitado,
  * seria ruído; e cancelar precisa estar no lugar em que a mão já está.
  *
  * "Salvar em pasta" só existe onde a File System Access API existe. Sem ela, o
- * botão **não aparece** — nada de item desabilitado com "seu navegador não
+ * botão **não aparece**: nada de item desabilitado com "seu navegador não
  * suporta". É a regra do `PLANO.md` §4.2: degradar sem alarde.
  */
 

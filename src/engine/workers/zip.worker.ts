@@ -1,5 +1,5 @@
 /**
- * O worker de ZIP — a ligação com `self`, e nada mais.
+ * O worker de ZIP: a ligação com `self`, e nada mais.
  *
  * Mesmo desenho do `image.worker.ts`: toda a lógica está em `zip-runner.ts`,
  * que roda em Node e é testado montando e descompactando um ZIP de verdade.

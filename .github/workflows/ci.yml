@@ -46,7 +46,7 @@ jobs:
         run: npm run build
 
       # A promessa do produto é que nada é enviado. Se o build gerar qualquer
-      # serverless function, a promessa deixou de ser estrutural — falha aqui.
+      # serverless function, a promessa deixou de ser estrutural: falha aqui.
       - name: Verificar que o deploy não contém funções
         run: |
           if [ -d ".next/server/app" ] && find .next/server/app -name "*.func" | grep -q .; then

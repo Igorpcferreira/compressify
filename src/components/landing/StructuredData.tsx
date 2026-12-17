@@ -3,7 +3,7 @@
  *
  * `WebApplication` com `offers` a preço zero é o que descreve honestamente o
  * produto para busca: uma ferramenta gratuita que roda no navegador. O `FAQPage`
- * usa as mesmas perguntas que estão visíveis na página — dado estruturado que
+ * usa as mesmas perguntas que estão visíveis na página: dado estruturado que
  * não corresponde ao conteúdo é penalizado, e com razão.
  *
  * É o único `<script>` do projeto além do `ThemeScript`, e também não carrega

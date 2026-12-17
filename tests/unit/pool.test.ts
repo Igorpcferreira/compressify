@@ -35,7 +35,7 @@ function runTask(pool: WorkerPool, jobId: string, extra: { megapixels?: number }
   })
 }
 
-describe('WorkerPool — despacho', () => {
+describe('WorkerPool: despacho', () => {
   it('ocupa um slot por job e enfileira o excedente', async () => {
     const fleet = fakeWorkerFleet()
     const pool = new WorkerPool({ createWorker: fleet.factory, size: 2, megapixels: 1000 })
@@ -160,7 +160,7 @@ describe('WorkerPool — despacho', () => {
   })
 })
 
-describe('WorkerPool — cancelamento', () => {
+describe('WorkerPool: cancelamento', () => {
   it('rejeita quem ainda está na fila sem tocar em worker nenhum', async () => {
     const fleet = fakeWorkerFleet()
     const pool = new WorkerPool({ createWorker: fleet.factory, size: 1, megapixels: 100 })
@@ -298,7 +298,7 @@ describe('WorkerPool — cancelamento', () => {
   })
 })
 
-describe('WorkerPool — falhas', () => {
+describe('WorkerPool: falhas', () => {
   it('retenta uma vez, com worker novo, e entrega o resultado', async () => {
     const fleet = fakeWorkerFleet()
     const pool = new WorkerPool({ createWorker: fleet.factory, size: 1, megapixels: 100 })
@@ -314,7 +314,7 @@ describe('WorkerPool — falhas', () => {
     })
     await flush()
 
-    // A hipótese é módulo WASM em estado ruim — o worker vai fora junto.
+    // A hipótese é módulo WASM em estado ruim: o worker vai fora junto.
     expect(first.terminated).toBe(true)
     expect(fleet.workers).toHaveLength(2)
 
@@ -342,7 +342,7 @@ describe('WorkerPool — falhas', () => {
     await expect(job).rejects.toMatchObject({ name: 'DecodeError', message: 'não decodifica' })
   })
 
-  it('não retenta arquivo não suportado — a falha é determinística', async () => {
+  it('não retenta arquivo não suportado: a falha é determinística', async () => {
     const fleet = fakeWorkerFleet()
     const pool = new WorkerPool({ createWorker: fleet.factory, size: 1 })
 
@@ -398,7 +398,7 @@ describe('WorkerPool — falhas', () => {
   })
 })
 
-describe('WorkerPool — prazo real do abort', () => {
+describe('WorkerPool: prazo real do abort', () => {
   it('espera o prazo antes de terminar o worker', async () => {
     const fleet = fakeWorkerFleet()
     const pool = new WorkerPool({ createWorker: fleet.factory, size: 1, abortGraceMs: 60 })

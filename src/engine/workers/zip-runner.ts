@@ -1,19 +1,19 @@
 /**
- * A montagem do ZIP — o que roda dentro do worker.
+ * A montagem do ZIP: o que roda dentro do worker.
  *
  * Duas decisões que valem explicação:
  *
  * 1. **Sem compressão (`ZipPassThrough`, método "stored").** Tudo que entra
  *    aqui já saiu de um encoder: JPEG, WebP, AVIF e PNG são fluxos comprimidos.
  *    Passar deflate por cima gasta CPU proporcional ao lote inteiro para ganhar
- *    perto de zero por cento — e num lote de 50 fotos isso é a diferença entre
+ *    perto de zero por cento, e num lote de 50 fotos isso é a diferença entre
  *    o ZIP sair na hora e o usuário esperar de novo depois de já ter esperado a
  *    compressão. O `.zip` continua um `.zip` válido: "stored" é método do
  *    formato, não um atalho nosso.
  *
  * 2. **Fluxo, não mapa.** A API simples do fflate (`zip(objeto, cb)`) exige
  *    todos os bytes de entrada na memória **e** produz a saída inteira de uma
- *    vez — 2× o tamanho do lote. Com `Zip` + `ZipPassThrough`, cada arquivo é
+ *    vez: 2× o tamanho do lote. Com `Zip` + `ZipPassThrough`, cada arquivo é
  *    lido, empurrado e descartado, e os pedaços da saída viram um `Blob`, que o
  *    navegador respalda em disco (docs/PLANO.md §8, decisão 6).
  *
@@ -40,7 +40,7 @@ export interface ZipRunner {
 /**
  * Um `Uint8Array` genérico não é `BlobPart` para o TypeScript porque poderia
  * estar sobre um `SharedArrayBuffer`. Quando a view cobre o buffer inteiro
- * passamos o próprio buffer, sem copiar — e o fflate sempre entrega assim.
+ * passamos o próprio buffer, sem copiar, e o fflate sempre entrega assim.
  */
 function toBlobPart(bytes: Uint8Array): BlobPart {
   const { buffer, byteOffset, byteLength } = bytes

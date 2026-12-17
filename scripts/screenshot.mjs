@@ -1,7 +1,7 @@
 /**
  * Gera as capturas de tela do README.
  *
- * As imagens mostram o produto **em uso**, com resultados reais — não uma tela
+ * As imagens mostram o produto **em uso**, com resultados reais: não uma tela
  * vazia. Para isso o script comprime fotos de verdade no navegador, com as
  * mesmas fixturas do E2E, e só então fotografa.
  *
@@ -68,7 +68,7 @@ const PELE = {
  * A moldura do aparelho, desenhada em CSS pelo próprio navegador.
  *
  * Não é um PNG de celular guardado no repositório: assim ela acompanha a
- * captura sem ninguém alinhar bordas à mão, e o fundo sai **transparente** —
+ * captura sem ninguém alinhar bordas à mão, e o fundo sai **transparente**:
  * é o que faz a mesma imagem funcionar no README claro e no escuro do GitHub.
  *
  * A barra de status é decoração, e é a única coisa aqui que não veio do
@@ -170,8 +170,8 @@ try {
 
   const browser = await chromium.launch()
 
-  // Alto o bastante para caber a página inteira em uso — cabeçalho, dropzone,
-  // preferências e os cards com resultado — sem virar uma tira comprida.
+  // Alto o bastante para caber a página inteira em uso (cabeçalho, dropzone,
+  // preferências e os cards com resultado) sem virar uma tira comprida.
   const larga = await browser.newPage({
     viewport: { width: 1280, height: 1050 },
     deviceScaleFactor: 1.5,
@@ -192,7 +192,7 @@ try {
 
   // 390 × 844 é o retrato de celular mais comum; os 34 px descontados da altura
   // são os que a barra de status da moldura devolve. A captura sai em 2×, e a
-  // moldura renderiza em 1,5× — a tela é reduzida em vez de esticada, que é o
+  // moldura renderiza em 1,5×: a tela é reduzida em vez de esticada, que é o
   // lado certo de errar quando o alvo é um PNG de README.
   const celular = await browser.newPage({
     viewport: { width: 390, height: 810 },

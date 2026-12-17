@@ -1,7 +1,7 @@
 /**
  * A persistência das preferências.
  *
- * O que estes testes protegem não é "salvou e leu de volta" — isso é o caso
+ * O que estes testes protegem não é "salvou e leu de volta": isso é o caso
  * fácil. É o caso hostil: `localStorage` é editável pelo usuário, sobrevive a
  * versões e pode não existir. Nada que venha de lá pode chegar ao motor sem
  * passar por validação, e nada de lá pode derrubar a aplicação.
@@ -74,7 +74,7 @@ describe('sanitizeOptions', () => {
     // A armadilha que este teste existe para pegar: a lista de modos válidos
     // aqui é fechada, e um subconjunto do tipo continua sendo um valor válido
     // do tipo. Acrescentar um modo e esquecer da validação compila, não quebra
-    // nenhum outro teste, e o sintoma aparece só em uso real — a pessoa escolhe
+    // nenhum outro teste, e o sintoma aparece só em uso real: a pessoa escolhe
     // o modo novo, fecha a aba, volta e ele sumiu.
     for (const mode of COMPRESSION_MODES) {
       expect(sanitizeOptions({ ...DEFAULT_OPTIONS, mode }).mode).toBe(mode)
@@ -134,7 +134,7 @@ describe('loadPreferences e savePreferences', () => {
     expect(loadPreferences(storage)).toEqual(DEFAULT_OPTIONS)
   })
 
-  it('valida o que leu — JSON válido com conteúdo inválido não passa', () => {
+  it('valida o que leu: JSON válido com conteúdo inválido não passa', () => {
     const storage = fakeStorage({
       [PREFERENCES_KEY]: JSON.stringify({ mode: 'target', quality: 'muita' }),
     })
@@ -157,7 +157,7 @@ describe('loadPreferences e savePreferences', () => {
     expect(() => savePreferences(DEFAULT_OPTIONS, fakeStorage({}, { set: true }))).not.toThrow()
   })
 
-  it('guarda só a configuração — nada sobre os arquivos', () => {
+  it('guarda só a configuração: nada sobre os arquivos', () => {
     const storage = fakeStorage()
     savePreferences({ ...DEFAULT_OPTIONS, quality: 70 }, storage)
 

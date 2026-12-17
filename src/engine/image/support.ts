@@ -1,5 +1,5 @@
 /**
- * Quais arquivos o motor de imagem aceita — e por que recusa o resto.
+ * Quais arquivos o motor de imagem aceita, e por que recusa o resto.
  *
  * Módulo separado do `engine.ts` por uma razão medida, não estética: a thread
  * principal precisa responder "isto entra na fila?" no instante do drop, e o
@@ -27,7 +27,7 @@ export function supportsImage(file: File): boolean {
 }
 
 /**
- * Por que este arquivo não é aceito — para a UI dizer algo útil em vez de
+ * Por que este arquivo não é aceito: para a UI dizer algo útil em vez de
  * ignorar em silêncio.
  *
  * O TIFF tem mensagem própria: ele era aceito pelo app Electron e sai aqui

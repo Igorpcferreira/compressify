@@ -8,7 +8,7 @@
  *
  * Os dois cabeçalhos abaixo não são decoração: sem `Content-Type` correto o
  * navegador recusa o módulo do worker, e sem `application/wasm` o
- * `instantiateStreaming` cai no caminho lento — ou falha.
+ * `instantiateStreaming` cai no caminho lento, ou falha.
  */
 
 import { closeSync, createReadStream, existsSync, openSync, readSync, statSync } from 'node:fs'
@@ -54,7 +54,7 @@ function resolveFile(urlPath) {
  *
  * A Vercel serve tudo com gzip/brotli. Sem isto, uma medição de Lighthouse
  * contra este servidor reprova o produto por 378 KB que o deploy real nunca
- * transfere — mediria o harness, não a página.
+ * transfere: mediria o harness, não a página.
  */
 const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.xml'])
 
@@ -90,7 +90,7 @@ createServer((request, response) => {
 
   // As rotas de metadata do Next (`opengraph-image`) saem **sem extensão** na
   // exportação estática. Um host que só olha o sufixo entrega
-  // `application/octet-stream` e o cartão de compartilhamento não renderiza —
+  // `application/octet-stream` e o cartão de compartilhamento não renderiza:
   // por isso os bytes mandam quando o nome não diz nada.
   const type = TYPES[extension] ?? sniff(file) ?? 'application/octet-stream'
 

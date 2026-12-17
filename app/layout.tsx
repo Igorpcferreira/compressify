@@ -31,14 +31,14 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   // Sem `metadataBase` o Next resolve as URLs de Open Graph contra localhost e
   // avisa na build. Ele vem de `lib/site.ts`, que é a única fonte da URL
-  // canônica — o sitemap e o JSON-LD leem a mesma constante.
+  // canônica: o sitemap e o JSON-LD leem a mesma constante.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Compressify — comprima qualquer imagem, sem upload',
+    default: 'Compressify: comprima qualquer imagem, sem upload',
     template: '%s · Compressify',
   },
   description:
-    'Comprima e converta imagens em massa direto no navegador. Sem upload, sem limite, sem cadastro e sem marca d’água — seus arquivos nunca saem do seu computador.',
+    'Comprima e converta imagens em massa direto no navegador. Sem upload, sem limite, sem cadastro e sem marca d’água: seus arquivos nunca saem do seu computador.',
   applicationName: 'Compressify',
   authors: [{ name: 'Igor de Castro' }],
   creator: 'Igor de Castro',

@@ -1,26 +1,26 @@
 /**
  * Antes e depois, com a divisória no meio.
  *
- * É a pergunta que todo mundo faz — "perdeu qualidade?" — e até aqui o produto
+ * É a pergunta que todo mundo faz, "perdeu qualidade?", e até aqui o produto
  * respondia com um número de bytes, que é a resposta para outra pergunta.
  *
  * ### Três decisões que valem discussão
  *
  * 1. **A divisória é um `<input type="range">` de verdade**, transparente, por
  *    cima das imagens. Não é uma `div` com `onPointerMove`. Range nativo já traz
- *    setas, Home/End, PageUp/PageDown, toque e anúncio de valor — e é a mesma
+ *    setas, Home/End, PageUp/PageDown, toque e anúncio de valor, e é a mesma
  *    escolha que o `Slider` de qualidade fez, pelo mesmo motivo: acessibilidade
  *    é o que se perde primeiro quando se reconstrói um controle nativo à mão.
  *
  * 2. **É um `<dialog>` nativo**, aberto com `showModal()`. Ele traz armadilha de
  *    foco, `Esc` para fechar, o resto da página marcado como inerte e o
- *    backdrop — quatro comportamentos que uma modal caseira erra um a um. O
+ *    backdrop: quatro comportamentos que uma modal caseira erra um a um. O
  *    `useEffect` só faz a ponte com o DOM imperativo, que é o que o React não
  *    cobre aqui.
  *
  * 3. **As object URLs vivem enquanto a modal vive.** Duas por vez, criadas ao
  *    abrir e revogadas ao fechar. Criá-las no card, para os 50 arquivos de uma
- *    vez, seguraria o lote inteiro na memória — o oposto do que `lib/download.ts`
+ *    vez, seguraria o lote inteiro na memória: o oposto do que `lib/download.ts`
  *    aprendeu a fazer (docs/HANDOFF.md §9).
  *
  * O "antes" é o arquivo original, decodificado pelo navegador. O "depois" é o
@@ -34,7 +34,7 @@
  * mandar a imagem a um otimizador, e mandar o arquivo do usuário a um
  * otimizador é exatamente a coisa que este projeto promete não fazer. O
  * segundo é de fato: a fonte é uma `blob:` URL da memória do próprio navegador,
- * que nenhum loader consegue reescrever — e a exportação é estática, sem
+ * que nenhum loader consegue reescrever, e a exportação é estática, sem
  * otimizador nenhum no deploy. A regra é desligada nas duas linhas, com este
  * parágrafo como justificativa.
  */
@@ -57,7 +57,7 @@ export function CompareDialog({ item, onClose }: CompareDialogProps) {
   const [position, setPosition] = useState(50)
 
   // `useMemo` e não `useState` + efeito: as URLs derivam do item, e derivar em
-  // efeito criaria um quadro com `src=""` — que no Safari pisca.
+  // efeito criaria um quadro com `src=""`, que no Safari pisca.
   const urls = useMemo(() => {
     const original = URL.createObjectURL(item.file)
     const comprimido = item.blob ? URL.createObjectURL(item.blob) : null
@@ -87,7 +87,7 @@ export function CompareDialog({ item, onClose }: CompareDialogProps) {
   return (
     <dialog
       ref={dialog}
-      // `Esc` dispara `close` sem passar por nenhum handler nosso — sem isto a
+      // `Esc` dispara `close` sem passar por nenhum handler nosso: sem isto a
       // modal fecharia no DOM e continuaria montada no React.
       onClose={onClose}
       onClick={(event) => {
@@ -125,7 +125,7 @@ export function CompareDialog({ item, onClose }: CompareDialogProps) {
           {/* eslint-disable-next-line @next/next/no-img-element -- blob: local, sem otimizador; ver o topo do arquivo */}
           {/*
             Sem `aria-hidden`: as duas são conteúdo, não decoração. A de cima é
-            o arquivo original e a de baixo é o resultado — descrevê-las
+            o arquivo original e a de baixo é o resultado: descrevê-las
             separadamente é o que dá a alguém que não enxerga a divisória a
             mesma informação que a divisória dá a quem enxerga.
           */}

@@ -2,7 +2,7 @@
  * O app Electron, transcrito.
  *
  * Este arquivo é uma **transcrição literal** do pipeline de compressão de
- * `src/main/index.ts` da tag `v1.0.0-electron` — `renderAutomatic`,
+ * `src/main/index.ts` da tag `v1.0.0-electron`: `renderAutomatic`,
  * `renderTargeted`, `renderBuffer`, `encode`, `canResize`, `uniqueNumbers` e
  * `clampNumber`, na mesma ordem e com os mesmos números. Ele existe para que o
  * critério de aceite #2 do brief seja um **número medido** e não uma leitura
@@ -12,13 +12,13 @@
  *
  * 1. **Não "melhore" nada.** Se o original tem uma saída antecipada faltando,
  *    um clamp redundante ou um piso de resolução que erra por um nível, isso é
- *    exatamente o que precisa ser reproduzido — senão a comparação deixa de
+ *    exatamente o que precisa ser reproduzido: senão a comparação deixa de
  *    comparar o produto antigo.
  * 2. **A única diferença de forma é a entrada.** O original lê de um caminho
  *    (`sharp(inputPath)`); aqui recebe os bytes (`sharp(buffer)`). O libvips
  *    faz o mesmo trabalho nos dois casos, e passar bytes é o que garante que os
  *    dois motores comparados leiam **o mesmo arquivo**.
- * 3. **O `sharp` é `devDependency`, na versão 0.33.5** — a que o
+ * 3. **O `sharp` é `devDependency`, na versão 0.33.5**: a que o
  *    `package-lock.json` da tag resolveu. Comparar com outra versão de libvips
  *    compararia duas coisas ao mesmo tempo.
  *
@@ -30,7 +30,7 @@ import type sharpModule from 'sharp'
 import type { FormatEnum, Metadata, Sharp } from 'sharp'
 
 /**
- * O módulo `sharp` exporta com `export =`, então ele **é** a função — não há
+ * O módulo `sharp` exporta com `export =`, então ele **é** a função: não há
  * `default` no tipo, mesmo que o `import()` dinâmico entregue um namespace com
  * `default` em tempo de execução. Daí o alias e a ponte em `loadSharp`.
  */
@@ -41,7 +41,7 @@ export type ElectronFormat = Extract<keyof FormatEnum, 'jpeg' | 'png' | 'webp' |
 export interface ElectronOutcome {
   bytes: Uint8Array
   warning?: string
-  /** Quantos encodes o pipeline do desktop executou — a métrica de custo. */
+  /** Quantos encodes o pipeline do desktop executou: a métrica de custo. */
   encodes: number
 }
 

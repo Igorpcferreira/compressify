@@ -3,12 +3,12 @@
  *
  * Não há imagem binária no repositório de propósito: um arquivo gerado é
  * determinístico, tem o tamanho que o teste precisa e carrega um **marcador
- * único** nos próprios bytes — que é o que torna o `privacy.spec.ts` uma
+ * único** nos próprios bytes, que é o que torna o `privacy.spec.ts` uma
  * afirmação e não uma opinião. Se qualquer requisição levasse o conteúdo do
  * usuário, o marcador apareceria no corpo dela.
  *
  * O PNG é montado à mão (assinatura, IHDR, tEXt, IDAT, IEND) porque isso não
- * exige dependência nenhuma além do `zlib` do Node — e porque um PNG real,
+ * exige dependência nenhuma além do `zlib` do Node, e porque um PNG real,
  * decodificável pelo navegador, é o único jeito de o E2E exercitar o motor de
  * verdade em vez de um caminho de erro.
  */
@@ -54,7 +54,7 @@ export interface FixtureOptions {
 }
 
 /**
- * Uma foto sintética com entropia de fotografia — a mesma ideia do harness do
+ * Uma foto sintética com entropia de fotografia: a mesma ideia do harness do
  * spike: gradiente, brilho radial e ruído de alta frequência. Uma imagem lisa
  * comprimiria a quase nada e faria o teste passar sem exercitar o motor.
  */

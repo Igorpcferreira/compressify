@@ -54,7 +54,7 @@ describe('clampQuality', () => {
 
   it('devolve o mínimo para qualquer valor não finito', () => {
     // Comportamento do `clampNumber` do Electron: não-finito cai no mínimo,
-    // inclusive Infinity. Fielmente preservado — parece contraintuitivo para
+    // inclusive Infinity. Fielmente preservado: parece contraintuitivo para
     // +Infinity, mas mudar isto seria divergir do original sem motivo.
     expect(clampQuality(Number.NaN)).toBe(QUALITY_MIN)
     expect(clampQuality(Number.POSITIVE_INFINITY)).toBe(QUALITY_MIN)
@@ -81,13 +81,13 @@ describe('qualitySteps', () => {
   })
 })
 
-describe('canScale — o piso de 900px', () => {
+describe('canScale: o piso de 900px', () => {
   it('aceita quando os dois lados continuam em 900 ou mais', () => {
     expect(canScale(4000, 3000, 0.84)).toBe(true)
   })
 
   it('recusa quando o resultado cairia abaixo do piso', () => {
-    // 1000 × 0,84 = 840 — abaixo de 900. O Electron aceitaria; nós não.
+    // 1000 × 0,84 = 840: abaixo de 900. O Electron aceitaria; nós não.
     expect(canScale(1000, 1000, 0.84)).toBe(false)
   })
 
@@ -432,7 +432,7 @@ describe('saída antecipada é equivalente às 7 iterações fixas', () => {
       const novoEscala1 = logNovo.filter((a) => a.scale === 1)
 
       if (original.bytes) {
-        // Quando o original achou resultado, o novo tem de achar o mesmo —
+        // Quando o original achou resultado, o novo tem de achar o mesmo,
         // e sem chegar a reduzir resolução.
         expect(novo.bytes.byteLength).toBe(original.bytes.byteLength)
         expect(novo.attempt.scale).toBe(1)
@@ -449,7 +449,7 @@ describe('saída antecipada é equivalente às 7 iterações fixas', () => {
   })
 })
 
-describe('renderConvert — trocar o formato sem comprimir', () => {
+describe('renderConvert: trocar o formato sem comprimir', () => {
   it('faz exatamente um encode, na resolução original', async () => {
     const log: RenderAttempt[] = []
     const render = fakeRenderer({ baseBytes: 500_000, log })
@@ -466,7 +466,7 @@ describe('renderConvert — trocar o formato sem comprimir', () => {
 
   it('avisa quando o resultado fica maior que o original', async () => {
     // O caso real: um JPEG de 0,76 MB vira um PNG sem perda de 2,23 MB. Está
-    // correto — o PNG guarda o que o JPEG jogou fora — mas precisa ser dito.
+    // correto, o PNG guarda o que o JPEG jogou fora, mas precisa ser dito.
     const render = fakeRenderer({ baseBytes: 3_000_000 })
 
     const resultado = await renderConvert(render, { quality: QUALITY_MAX, originalBytes: 800_000 })

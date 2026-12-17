@@ -12,13 +12,13 @@ import { ToolPage, type FaqItem } from '@/components/landing/ToolPage'
 import { canonical } from '@/lib/site'
 
 const DESCRIPTION =
-  'Comprima e converta imagens em massa direto no navegador. Sem upload, sem limite, sem cadastro e sem marca d’água — seus arquivos nunca saem do seu computador.'
+  'Comprima e converta imagens em massa direto no navegador. Sem upload, sem limite, sem cadastro e sem marca d’água: seus arquivos nunca saem do seu computador.'
 
 export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: canonical('/') },
   openGraph: {
-    title: 'Compressify — comprima qualquer imagem, sem upload',
+    title: 'Compressify: comprima qualquer imagem, sem upload',
     description: DESCRIPTION,
     url: canonical('/'),
     type: 'website',
@@ -35,7 +35,7 @@ const FAQ: readonly FaqItem[] = [
   {
     question: 'Existe limite de quantidade ou de tamanho?',
     answer:
-      'Não impomos limite. O que limita é a memória da sua máquina — a fila processa vários arquivos em paralelo respeitando um orçamento de memória, e imagens muito grandes rodam sozinhas para não derrubar a aba.',
+      'Não impomos limite. O que limita é a memória da sua máquina: a fila processa vários arquivos em paralelo respeitando um orçamento de memória, e imagens muito grandes rodam sozinhas para não derrubar a aba.',
   },
   {
     question: 'Quais formatos são aceitos?',
@@ -45,7 +45,7 @@ const FAQ: readonly FaqItem[] = [
   {
     question: 'Dá para chegar num tamanho específico?',
     answer:
-      'Sim. No modo Meta você escolhe 5, 10 ou 50 MB — ou um valor livre. O algoritmo faz uma busca binária na qualidade e, se ainda não couber, reduz a resolução em degraus, sem descer abaixo de 900 pixels no menor lado.',
+      'Sim. No modo Meta você escolhe 5, 10 ou 50 MB, ou um valor livre. O algoritmo faz uma busca binária na qualidade e, se ainda não couber, reduz a resolução em degraus, sem descer abaixo de 900 pixels no menor lado.',
   },
 ]
 

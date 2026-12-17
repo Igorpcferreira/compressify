@@ -1,12 +1,12 @@
 /**
- * Leitura de cabeçalho de imagem — formato, dimensões e profundidade de bits.
+ * Leitura de cabeçalho de imagem: formato, dimensões e profundidade de bits.
  *
  * Por que ler o cabeçalho em vez de decodificar:
  *
  * 1. O orçamento de megapixels do pool (docs/PLANO.md §2.1) precisa das
  *    dimensões **antes** de despachar o job. Decodificar 50 arquivos só para
  *    saber o tamanho custaria o dobro do trabalho útil.
- * 2. O formato detectado aqui — por bytes mágicos, não por extensão — é o que
+ * 2. O formato detectado aqui (por bytes mágicos, não por extensão) é o que
  *    escolhe o decoder WASM no fallback (`decode.ts`).
  * 3. A profundidade de bits do PNG decide o roteamento do decode: o canvas
  *    rebaixa 16 bits para 8 (docs/PLANO.md §3.2).
@@ -80,7 +80,7 @@ export function sniffFormat(bytes: Uint8Array): ImageFormat | null {
   return null
 }
 
-/** Marcadores SOF do JPEG: 0xC0–0xCF, menos DHT (C4), JPG (C8) e DAC (CC). */
+/** Marcadores SOF do JPEG: 0xC0 a 0xCF, menos DHT (C4), JPG (C8) e DAC (CC). */
 function isStartOfFrame(marker: number): boolean {
   return marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc
 }
@@ -204,7 +204,7 @@ function isAvifBrand(bytes: Uint8Array): boolean {
  * Em vez de descer a árvore inteira, varremos as ocorrências de `ispe` e
  * ficamos com a de maior área. Um AVIF pode ter mais de uma (miniatura, canal
  * alfa auxiliar), e a imagem principal é sempre a maior delas. Resolver isso
- * "direito" exigiria interpretar `pitm` e `ipma` — dezenas de linhas para o
+ * "direito" exigiria interpretar `pitm` e `ipma`: dezenas de linhas para o
  * formato de entrada mais raro do produto. Se algum dia um AVIF real furar
  * esta heurística, o decode ainda devolve as dimensões corretas; só o
  * orçamento de memória fica com uma estimativa.

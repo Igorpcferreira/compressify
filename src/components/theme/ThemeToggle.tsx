@@ -9,7 +9,7 @@
  * cascata a cada montagem. `useSyncExternalStore` é a ferramenta certa para
  * "valor que mora fora do React": o `getServerSnapshot` devolve `null`, então a
  * pré-renderização estática sai com um rótulo neutro e a hidratação não
- * diverge — e o `MutationObserver` mantém o botão certo mesmo se o tema for
+ * diverge, e o `MutationObserver` mantém o botão certo mesmo se o tema for
  * trocado por outro lugar.
  */
 

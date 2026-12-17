@@ -1,11 +1,11 @@
 /**
- * O seletor "de X para Y" — a porta de entrada da conversão.
+ * O seletor "de X para Y": a porta de entrada da conversão.
  *
  * **Duas decisões que valem discussão.**
  *
  * 1. **São `<select>` nativos, sem campo de busca.** O padrão que o estudo cita
  *    (docs/PLANO-CONVERSAO.md §2) tem busca porque lista 300 formatos; aqui são
- *    quatro. Uma caixa de busca sobre quatro opções é cerimônia — e o `select`
+ *    quatro. Uma caixa de busca sobre quatro opções é cerimônia, e o `select`
  *    nativo já faz busca por digitação, além de trazer teclado, leitor de tela
  *    e o seletor de rolagem do celular sem uma linha de ARIA. Quando o
  *    Incremento 15 trouxer 247 formatos de entrada, aí sim um combobox com
@@ -13,7 +13,7 @@
  *    problema que ainda não existe.
  * 2. **A origem não filtra o motor.** Ela dá contexto e conta o que destoa. Quem
  *    chega por `/jpg-para-webp` e arrasta um PNG tem o PNG convertido do mesmo
- *    jeito, com uma linha dizendo que sim — recusar seria transformar uma
+ *    jeito, com uma linha dizendo que sim: recusar seria transformar uma
  *    escolha de vitrine em regra de negócio, e é o erro contra o qual o
  *    docs/HANDOFF-CONVERSAO.md §6 avisa explicitamente.
  *
@@ -54,7 +54,7 @@ export function ConversionBar() {
   const applyConversion = useQueueStore((state) => state.applyConversion)
   const disabled = useQueueStore(selectPhase) === 'running'
 
-  // `smart` e `original` não são um formato de destino — o painel é quem manda
+  // `smart` e `original` não são um formato de destino: o painel é quem manda
   // nesse caso, e o seletor diz isso em vez de fingir uma escolha.
   const target = isConcreteFormat(options.outputFormat) ? options.outputFormat : ''
 
@@ -111,7 +111,7 @@ export function ConversionBar() {
 
       {/*
         A linha que impede a recusa silenciosa. `status` e não `alert`: nada
-        deu errado — é informação sobre o que vai acontecer.
+        deu errado: é informação sobre o que vai acontecer.
       */}
       {source && stats.foreign > 0 ? (
         <p role="status" className="text-caption text-text-muted">

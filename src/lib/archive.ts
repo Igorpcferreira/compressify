@@ -3,7 +3,7 @@
  *
  * Tudo que este módulo faz é conversar com o worker de ZIP: manda os `Blob`,
  * recebe progresso e devolve um `Blob` só. Os bytes dos resultados **não são
- * lidos aqui** — quem chama `arrayBuffer()` é o worker. Montar 50 arquivos na
+ * lidos aqui**: quem chama `arrayBuffer()` é o worker. Montar 50 arquivos na
  * thread principal é exatamente o que o critério de aceite #4 proíbe.
  *
  * O worker é de uso único e sempre terminado no fim, inclusive quando dá erro
@@ -23,7 +23,7 @@ export interface ArchiveOptions {
   spawn?: () => Worker
 }
 
-/** Cancelamento do usuário — não é falha, e a UI não deve mostrar erro. */
+/** Cancelamento do usuário: não é falha, e a UI não deve mostrar erro. */
 export class ArchiveCancelledError extends Error {
   constructor() {
     super('Compactação cancelada.')

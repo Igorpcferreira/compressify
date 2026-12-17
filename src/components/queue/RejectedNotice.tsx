@@ -36,7 +36,7 @@ export function RejectedNotice() {
         <ul className="text-small text-text-muted flex flex-col gap-1">
           {rejected.map((item, index) => (
             <li key={`${item.name}-${index}`}>
-              <span className="text-data font-mono">{item.name}</span> — {item.reason}
+              <span className="text-data font-mono">{item.name}</span>: {item.reason}
             </li>
           ))}
         </ul>

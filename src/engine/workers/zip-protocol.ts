@@ -2,12 +2,12 @@
  * O contrato do worker de ZIP.
  *
  * Separado do `protocol.ts` de propósito: são dois workers com ciclos de vida
- * diferentes. O de imagem é do pool — vive, recebe muitos jobs e às vezes é
+ * diferentes. O de imagem é do pool: vive, recebe muitos jobs e às vezes é
  * substituído. O de ZIP é de uso único: nasce ao clicar em "Baixar tudo",
  * entrega um `Blob` e morre. Misturar as duas conversas num tipo só faria cada
  * lado carregar mensagens que nunca vai ver.
  *
- * Os `Blob` cruzam a fronteira por referência ao conteúdo — o navegador não
+ * Os `Blob` cruzam a fronteira por referência ao conteúdo: o navegador não
  * duplica os bytes. É o que permite mandar 500 MB de resultados para o worker
  * sem tocar neles na thread principal.
  */

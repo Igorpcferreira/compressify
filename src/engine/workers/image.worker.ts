@@ -1,10 +1,10 @@
 /**
- * O worker de imagem — a ligação com `self`, e nada mais.
+ * O worker de imagem: a ligação com `self`, e nada mais.
  *
  * Tudo que dá para testar está em `runner.ts`. Este arquivo existe para ser o
  * ponto de entrada que o bundler reconhece em
  * `new Worker(new URL('./image.worker.ts', import.meta.url), { type: 'module' })`,
- * e é aqui — e só aqui — que os codecs entram no grafo de módulos, pelo
+ * e é aqui, e só aqui, que os codecs entram no grafo de módulos, pelo
  * registro padrão. Nenhum `.wasm` toca a thread principal.
  */
 
@@ -14,7 +14,7 @@ import { createJobRunner } from './runner'
 
 /**
  * O `tsconfig` carrega `dom` e `webworker` no mesmo programa, então o tipo de
- * `self` é ambíguo — o `postMessage` de `Window` pede `targetOrigin` e o de
+ * `self` é ambíguo: o `postMessage` de `Window` pede `targetOrigin` e o de
  * worker não. Declarar a fatia que usamos é mais honesto do que um `any`, e
  * mantém as duas mensagens tipadas.
  */

@@ -76,7 +76,7 @@ describe('buildOutputPath', () => {
     expect(buildOutputPath('praia.jpg', 'webp', taken)).toBe('praia-compressify-1.webp')
   })
 
-  it('trata colisão sem diferenciar maiúsculas — sistemas de arquivo do Windows', () => {
+  it('trata colisão sem diferenciar maiúsculas: sistemas de arquivo do Windows', () => {
     const taken = new Set<string>()
     expect(buildOutputPath('Praia.jpg', 'webp', taken)).toBe('Praia-compressify.webp')
     expect(buildOutputPath('PRAIA.jpg', 'webp', taken)).toBe('PRAIA-compressify-1.webp')

@@ -5,7 +5,7 @@ import { canonical } from '@/lib/site'
 
 const TITLE = 'Converter para WebP online'
 const DESCRIPTION =
-  'Converta JPG, PNG e AVIF para WebP em massa, direto no navegador. O formato que economiza banda sem trocar de qualidade — sem upload e sem cadastro.'
+  'Converta JPG, PNG e AVIF para WebP em massa, direto no navegador. O formato que economiza banda sem trocar de qualidade: sem upload e sem cadastro.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,7 +30,7 @@ const FAQ: readonly FaqItem[] = [
   {
     question: 'Como escolher o WebP na ferramenta?',
     answer:
-      'Em "Formato de saída", escolha WebP. O modo Inteligente também converte tudo para WebP — ele só mantém AVIF como AVIF, para não desfazer um formato ainda mais eficiente.',
+      'Em "Formato de saída", escolha WebP. O modo Inteligente também converte tudo para WebP: ele só mantém AVIF como AVIF, para não desfazer um formato ainda mais eficiente.',
   },
   {
     question: 'PNG com transparência continua transparente?',

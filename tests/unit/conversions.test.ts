@@ -3,7 +3,7 @@
  *
  * O que estes testes protegem é menos o código e mais **o conteúdo**: doze
  * páginas geradas a partir de um molde são páginas-porta se o texto for o mesmo
- * com o nome trocado, e buscador trata página-porta como lixo — com razão. Por
+ * com o nome trocado, e buscador trata página-porta como lixo, com razão. Por
  * isso aqui se verifica que cada par tem descrição própria, que o FAQ muda com
  * o que o formato de fato faz, e que a afirmação de tamanho segue a medição, não
  * a intuição de que "AVIF é sempre menor".
@@ -88,7 +88,7 @@ describe('o que cada destino promete', () => {
     // Converter JPG para PNG cresce porque o JPG jogou informação fora.
     expect(growthReason(pairBySlug('jpg-para-png')!)).toContain('jogado informação fora')
 
-    // Converter PNG para AVIF cresce por outra razão: o PNG não perdeu nada —
+    // Converter PNG para AVIF cresce por outra razão: o PNG não perdeu nada,
     // o lossless do AVIF é que não compete. Trocar os dois motivos seria mentir.
     const avif = growthReason(pairBySlug('png-para-avif')!)
     expect(avif).toContain('não foi feito para competir')

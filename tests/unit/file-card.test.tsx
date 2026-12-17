@@ -58,7 +58,7 @@ beforeEach(() => {
 
 afterEach(cleanup)
 
-describe('FileCard — o badge de economia', () => {
+describe('FileCard: o badge de economia', () => {
   it('é verde quando o arquivo encolheu', () => {
     seed({ compressedBytes: 200_000, savedPercent: 73.7 })
     render(<FileCard id={ID} />)
@@ -89,7 +89,7 @@ describe('FileCard — o badge de economia', () => {
   })
 })
 
-describe('FileCard — o verbo', () => {
+describe('FileCard: o verbo', () => {
   it('diz "Comprimindo" nos modos que comprimem', () => {
     seed({ status: 'running', percent: 62 })
     render(<FileCard id={ID} />)

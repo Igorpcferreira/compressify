@@ -37,12 +37,12 @@ export const AVIF_SPEED = 8
  */
 export const OXIPNG_LEVEL = 1
 
-/** lanczos3 — o padrão do jSquash e o mais próximo do Sharp em nitidez. */
+/** lanczos3: o padrão do jSquash e o mais próximo do Sharp em nitidez. */
 export const RESIZE_METHOD = 'lanczos3' as const
 
 /**
  * O `RgbaImage` do motor é estruturalmente um `ImageData` sem o campo
- * `colorSpace`, que os codecs não leem — eles usam apenas `data`, `width` e
+ * `colorSpace`, que os codecs não leem: eles usam apenas `data`, `width` e
  * `height`. A conversão fica isolada aqui, em vez de espalhar o tipo do DOM
  * pelo motor, para que o pipeline continue construível e testável em Node.
  */
@@ -54,7 +54,7 @@ function asImageData(image: RgbaImage): ImageData {
  * Cópia independente dos pixels.
  *
  * O quantizador muta in-place e o `ImageData` da escala é reaproveitado entre
- * as tentativas de encode — sem a cópia, a segunda tentativa quantizaria uma
+ * as tentativas de encode: sem a cópia, a segunda tentativa quantizaria uma
  * imagem já quantizada e a busca binária passaria a comparar maçãs com
  * laranjas.
  */
@@ -67,7 +67,7 @@ function cloneImage(image: RgbaImage): RgbaImage {
 }
 
 async function encodeJpeg(image: RgbaImage, quality: number): Promise<ArrayBuffer> {
-  // mozjpeg dos dois lados — é o encoder mais fiel ao app desktop.
+  // mozjpeg dos dois lados: é o encoder mais fiel ao app desktop.
   const { default: encode } = await import('@jsquash/jpeg/encode')
   return await encode(asImageData(image), { quality })
 }
@@ -100,7 +100,7 @@ async function encodeAvif(
   // O `@jsquash/avif` 2.1.1 **tem** modo sem perda, e ele é bit-exato: a flag
   // fixa `quality: 100`, `qualityAlpha: -1` e `subsample: 3` (YUV 4:4:4), e o
   // ida-e-volta sobre ruído RGB puro, com e sem alfa, devolve os mesmos bytes.
-  // Medido — o docs/HANDOFF-CONVERSAO.md §4.5 dizia que a flag não existia, e
+  // Medido: o docs/HANDOFF-CONVERSAO.md §4.5 dizia que a flag não existia, e
   // era o único ponto do estudo que a versão instalada desmente.
   if (lossless) return await encode(asImageData(image), { lossless: true, speed: AVIF_SPEED })
 
@@ -122,7 +122,7 @@ async function encodePng(
   let source = image
 
   // O PNG é sem perda por definição do formato; o que tira perda dele é o
-  // quantizador. No modo converter ele nem é consultado — a qualidade da UI
+  // quantizador. No modo converter ele nem é consultado: a qualidade da UI
   // não pode reintroduzir perda onde a promessa é não ter nenhuma.
   if (!lossless && shouldQuantize(quality)) {
     source = cloneImage(image)
@@ -134,7 +134,7 @@ async function encodePng(
   const { default: encode } = await import('@jsquash/png/encode')
   const encoded = await encode(asImageData(source))
 
-  // O oxipng é quem converte para paleta indexada ao detectar ≤256 cores —
+  // O oxipng é quem converte para paleta indexada ao detectar ≤256 cores:
   // sem ele, a quantização reduziria as cores sem reduzir os bytes.
   const { default: optimise } = await import('@jsquash/oxipng/optimise')
   return await optimise(encoded, { level: OXIPNG_LEVEL })
@@ -142,7 +142,7 @@ async function encodePng(
 
 export interface EncodeImageOptions {
   /**
-   * Pedido de saída sem perda — o modo converter. É um **pedido**, não uma
+   * Pedido de saída sem perda: o modo converter. É um **pedido**, não uma
    * promessa: o que cada formato faz com ele está na tabela abaixo, e o JPEG
    * simplesmente não tem o que oferecer.
    */
@@ -156,7 +156,7 @@ export interface EncodeImageOptions {
  * do app Electron fazia. A estratégia já entrega valores em faixa; isto é a
  * segunda linha de defesa, não a primeira.
  *
- * O que `lossless` significa em cada destino — e a UI diz o mesmo, porque
+ * O que `lossless` significa em cada destino, e a UI diz o mesmo, porque
  * prometer "sem perda" onde não há é mentira verificável:
  *
  * | Destino | O que acontece                    | Sem perda de verdade?      |

@@ -3,12 +3,12 @@
  *
  * Os testes de `tests/unit/engine.test.ts` provam a coordenação com codecs
  * injetados: decode único, cache de escala, progresso, cancelamento,
- * nomenclatura. Eles não provam que um JPEG vira um WebP — nenhum byte de WASM
+ * nomenclatura. Eles não provam que um JPEG vira um WebP: nenhum byte de WASM
  * roda lá.
  *
  * Aqui roda. `ImageEngine` sem injeção nenhuma, usando os `browserCodecs` de
  * produção, sobre arquivos gerados pelos próprios encoders. É a verificação de
- * ponta a ponta que a definição de pronto do Incremento 3 pede — com uma
+ * ponta a ponta que a definição de pronto do Incremento 3 pede, com uma
  * limitação honesta: em Node não existe `createImageBitmap`, então o caminho
  * exercitado é o do **fallback WASM**. O decode nativo depende de navegador e
  * fica para o E2E do Incremento 7.
@@ -121,7 +121,7 @@ describe('modo meta de tamanho com codecs reais', () => {
     const saida = await bytesOf(result.blob)
     const header = readImageHeader(saida)
 
-    // Ou a meta foi atingida, ou o motor avisou que não dava — nunca entregar
+    // Ou a meta foi atingida, ou o motor avisou que não dava: nunca entregar
     // acima da meta em silêncio, que é exatamente o defeito que reprovou o
     // `target_size` do libwebp no spike (docs/SPIKE.md §5.4).
     if (result.status === 'success') {

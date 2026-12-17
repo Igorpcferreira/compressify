@@ -89,7 +89,7 @@ function fakePool(overrides: FakePoolOptions = {}) {
   }
 }
 
-describe('QueueOrchestrator — entrada', () => {
+describe('QueueOrchestrator: entrada', () => {
   it('aceita o que tem motor e recusa o resto com motivo', () => {
     const orchestrator = new QueueOrchestrator({ pool: fakePool().pool, accept: acceptImage })
 
@@ -131,7 +131,7 @@ describe('QueueOrchestrator — entrada', () => {
   })
 })
 
-describe('QueueOrchestrator — execução', () => {
+describe('QueueOrchestrator: execução', () => {
   it('processa a fila e resume o lote', async () => {
     const orchestrator = new QueueOrchestrator({ pool: fakePool().pool, accept: acceptImage })
     orchestrator.add([imageFile({ name: 'a.jpg' }), imageFile({ name: 'b.jpg' })])
@@ -257,11 +257,11 @@ describe('QueueOrchestrator — execução', () => {
   })
 })
 
-describe('QueueOrchestrator — nomes de saída', () => {
+describe('QueueOrchestrator: nomes de saída', () => {
   it('desambigua entre workers que não se enxergam', async () => {
     // Dois `foto.jpg` de origens diferentes, cada um num worker com seu próprio
     // `Set` de nomes: os dois voltam com o mesmo nome. Só a thread principal vê
-    // o lote inteiro — docs/HANDOFF.md §6.
+    // o lote inteiro: docs/HANDOFF.md §6.
     const fake = fakePool({ run: () => Promise.resolve(jobResult()) })
     const orchestrator = new QueueOrchestrator({ pool: fake.pool, accept: acceptImage })
     orchestrator.add([imageFile({ name: 'foto.jpg' }), imageFile({ name: 'foto.jpg' })])
@@ -312,7 +312,7 @@ describe('QueueOrchestrator — nomes de saída', () => {
     ])
   })
 
-  it('libera os nomes ao limpar a fila — a desambiguação é por lote', async () => {
+  it('libera os nomes ao limpar a fila: a desambiguação é por lote', async () => {
     const fake = fakePool()
     const orchestrator = new QueueOrchestrator({ pool: fake.pool, accept: acceptImage })
 
@@ -327,7 +327,7 @@ describe('QueueOrchestrator — nomes de saída', () => {
   })
 })
 
-describe('QueueOrchestrator — cancelamento', () => {
+describe('QueueOrchestrator: cancelamento', () => {
   it('cancela um job em voo pelo id', async () => {
     const outcomes: JobOutcome[] = []
     const fake = fakePool({

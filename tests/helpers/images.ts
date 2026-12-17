@@ -4,7 +4,7 @@
  * Bytes montados à mão em vez de arquivos binários no repositório: o que está
  * sob teste é a leitura do cabeçalho, e um construtor explícito deixa visível
  * qual campo cada teste está exercitando. Nenhum destes buffers é uma imagem
- * decodificável — eles têm exatamente o cabeçalho e nada mais.
+ * decodificável: eles têm exatamente o cabeçalho e nada mais.
  */
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
@@ -238,7 +238,7 @@ export function imageFile(options: {
 }
 
 /**
- * Imagem sintética com entropia de fotografia — a mesma ideia do harness do
+ * Imagem sintética com entropia de fotografia: a mesma ideia do harness do
  * spike (docs/SPIKE.md §1): gradiente de céu, brilho radial, bandas de terreno
  * e ruído de alta frequência.
  *

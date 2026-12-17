@@ -1,5 +1,5 @@
 /**
- * A fila — o que a UI conversa.
+ * A fila: o que a UI conversa.
  *
  * O orquestrador é a única peça que vê o lote inteiro, e é por isso que três
  * responsabilidades moram aqui e não no pool:
@@ -9,18 +9,18 @@
  *    sem gastar worker (docs/PLANO.md §3.5). Ela entra por injeção, e não como
  *    import do registro de motores: o registro instancia os motores, e importar
  *    o `ImageEngine` na thread principal só para chamar `supports()` colocava
- *    13 KB de estratégia e decode no bundle inicial — medido no build.
+ *    13 KB de estratégia e decode no bundle inicial: medido no build.
  *
  * 2. **Garantir que dois arquivos nunca disputem o mesmo nome de saída.** Cada
  *    worker tem sua própria instância de motor e seu próprio `Set` de nomes,
- *    então a unicidade global só pode ser resolvida aqui — é a dívida que
+ *    então a unicidade global só pode ser resolvida aqui: é a dívida que
  *    docs/HANDOFF.md §6 deixou marcada para este incremento.
  *
  * 3. **Cancelar.** Um `AbortController` por job: cancelar um card aborta um
  *    job, cancelar a fila aborta todos. Quem ainda não foi despachado sai da
  *    fila sem tocar num worker.
  *
- * Ele não guarda estado de apresentação — isso é da store do Incremento 5. O
+ * Ele não guarda estado de apresentação: isso é da store do Incremento 5. O
  * que ele mantém é o mínimo para saber o que ainda está em voo, e o que ele
  * emite são eventos.
  */
@@ -35,8 +35,8 @@ import { isAbortError } from '@/engine/workers/protocol'
  * Devolve o motivo da recusa, ou `null` quando o arquivo é aceito.
  *
  * Quem não injeta uma política aceita tudo e deixa a decisão para o worker,
- * que tem o registro de motores completo. Nesse caminho a mensagem é a mesma —
- * ela vem do `registry.unsupportedReason()` — só chega como card com erro em
+ * que tem o registro de motores completo. Nesse caminho a mensagem é a mesma:
+ * ela vem do `registry.unsupportedReason()`: só chega como card com erro em
  * vez de recusa na entrada. Degradação, não silêncio.
  */
 export type AcceptancePolicy = (file: File) => string | null
@@ -79,7 +79,7 @@ export interface OrchestratorEvents {
   onAccepted?(job: QueuedFile): void
   onRejected?(rejected: RejectedFile): void
   onMetadata?(id: string, metadata: FileMetadata): void
-  /** O job entrou num worker — não confundir com "entrou na fila". */
+  /** O job entrou num worker: não confundir com "entrou na fila". */
   onStart?(id: string): void
   onProgress?(id: string, percent: number): void
   onSettled?(id: string, outcome: JobOutcome): void
@@ -295,7 +295,7 @@ export class QueueOrchestrator {
    * Dimensões para o orçamento do pool.
    *
    * Cabeçalho ilegível não condena o job: sem dimensões o custo é zero e ele
-   * apenas deixa de ser limitado pela memória — decidir se o arquivo presta é
+   * apenas deixa de ser limitado pela memória: decidir se o arquivo presta é
    * do motor, no `process`.
    */
   private async probe(job: Job, signal: AbortSignal): Promise<FileMetadata | null> {

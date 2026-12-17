@@ -3,12 +3,12 @@
  *
  * Não é enfeite de rodapé: é o que impede as doze landings de nascerem órfãs.
  * Uma página que só existe no `sitemap.xml` e não é apontada por nenhum link do
- * próprio site é rastreada de má vontade e some — o sitemap declara a
+ * próprio site é rastreada de má vontade e some: o sitemap declara a
  * existência, o link interno é o que dá razão para visitar.
  *
  * Componente de servidor: sai como HTML no documento, sem custar um byte de
  * JavaScript. São `<a>` comuns em vez de `next/link` pela mesma razão que o
- * resto do cabeçalho — a exportação é estática e não há prefetch para ganhar.
+ * resto do cabeçalho: a exportação é estática e não há prefetch para ganhar.
  */
 
 import { CONVERSION_PAIRS, FORMATS } from '@/lib/conversions'
@@ -38,7 +38,7 @@ export function ConversionLinks({ current }: ConversionLinksProps) {
           Todas as conversões
         </h2>
         <p className="text-text-muted max-w-prose text-pretty">
-          Cada par tem sua página, e todas usam a mesma ferramenta desta aqui — o formato de destino
+          Cada par tem sua página, e todas usam a mesma ferramenta desta aqui: o formato de destino
           já vem escolhido.
         </p>
       </div>

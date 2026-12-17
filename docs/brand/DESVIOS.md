@@ -25,13 +25,13 @@ normal: 4,5:1. Para elementos não-textuais (bordas, ícones): 3:1.
 | Board | `#04624A` (Signal Deep) | **3,76:1** | ❌ reprova |
 | Código | `#023B2C` (`--color-on-signal`) | **6,44:1** | ✅ passa |
 
-Afeta o **botão primário** (15px/600) e o **badge de redução** `−86%` (13px/700) — os
+Afeta o **botão primário** (15px/600) e o **badge de redução** `−86%` (13px/700): os
 dois componentes mais visíveis do produto. Nenhum dos dois se qualifica como "texto
 grande" pela WCAG (que exige ≥ 18,66px em negrito ou ≥ 24px), então o mínimo é 4,5:1.
 
 Considerei usar Ink `#0B0D0C` (9,95:1), mas `#023B2C` **mantém o texto verde**, que é a
 leitura de marca do board. Signal Deep continua existindo como token e continua correto
-onde o board o usa fora do botão — sobre branco ele dá 7,37:1.
+onde o board o usa fora do botão: sobre branco ele dá 7,37:1.
 
 ### 1.2 Texto secundário no modo escuro
 
@@ -53,11 +53,11 @@ sobre White. O token novo é exclusivo do tema escuro.
 | Board | `#FF4D4D` | **3,27:1** | ❌ reprova como texto |
 | Código | `#D93030` (`--color-error-text`) | **4,54:1** | ✅ passa |
 
-**`#FF4D4D` não muda** e continua sendo a cor de erro para **borda e ícone** — 3,27:1
+**`#FF4D4D` não muda** e continua sendo a cor de erro para **borda e ícone**: 3,27:1
 satisfaz o mínimo de 3:1 da WCAG 1.4.11 para elementos não-textuais. A troca vale só
 para o texto da mensagem, como em "Codec ProRes não suportado pelo navegador".
 
-Sobre Ink, `#FF4D4D` dá 5,96:1 e passa também como texto — no modo escuro nada muda.
+Sobre Ink, `#FF4D4D` dá 5,96:1 e passa também como texto: no modo escuro nada muda.
 
 ---
 
@@ -71,7 +71,7 @@ O board traz oito ícones autorais em grid de 24px com traço de 1,5px. Cinco ex
 lucide-react; três não: **comprimir**, **converter** e **PDF**. Esses três entram como
 componentes próprios em `src/components/icons/`, transcritos do board.
 
-Não é misturar família de ícones — é completar a que já existe, mantendo grid e traço.
+Não é misturar família de ícones: é completar a que já existe, mantendo grid e traço.
 
 ### 2.2 Tokens de tema
 
@@ -88,7 +88,7 @@ uma cor "vira" a outra. O código introduz uma camada semântica
 | `text` | Ink `#0B0D0C` | White `#FFFFFF` |
 | `text-muted` | Slate `#6B716D` | `#8A908C` (emenda 1.2) |
 
-Nota: no tema escuro o board não tem token de borda separado — a borda **é** o Graphite,
+Nota: no tema escuro o board não tem token de borda separado: a borda **é** o Graphite,
 o mesmo valor da superfície elevada. Foi transcrito assim, de propósito.
 
 ### 2.3 Tracking por nível
@@ -111,7 +111,7 @@ valores distintos por tamanho, e o código segue o board:
 
 Para deixar explícito o que **não** é desvio:
 
-- Toda a paleta de neutros, o Signal, o Ember e as cores de estado — valores idênticos.
+- Toda a paleta de neutros, o Signal, o Ember e as cores de estado: valores idênticos.
 - As três famílias tipográficas e seus pesos.
 - O símbolo do logo, incluindo a regra de escala (traço sobe para 4/32 abaixo de 24px,
   nunca renderizar abaixo de 16px).

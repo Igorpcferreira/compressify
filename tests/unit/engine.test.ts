@@ -13,8 +13,8 @@ import { imageFile, jpegHeader, pngHeader } from '../helpers/images'
 /**
  * Codecs falsos com modelo de tamanho conhecido.
  *
- * O motor é exercitado inteiro — decode, cache de escala, estratégia,
- * progresso, nomenclatura — sem carregar um byte de WASM. Os pixels não são
+ * O motor é exercitado inteiro (decode, cache de escala, estratégia,
+ * progresso, nomenclatura) sem carregar um byte de WASM. Os pixels não são
  * lidos por ninguém aqui, então `data` é um stub de 4 bytes: alocar 48 MB por
  * teste para dados que ninguém inspeciona seria desperdício.
  */
@@ -27,7 +27,7 @@ interface EncodeCall {
   quality: number
   width: number
   height: number
-  /** O pedido de saída sem perda — o que distingue o modo converter. */
+  /** O pedido de saída sem perda: o que distingue o modo converter. */
   lossless: boolean
 }
 
@@ -70,7 +70,7 @@ function fakeCodecs(options: FakeCodecOptions = {}) {
       options.onEncode?.(call, calls.encode.length)
       calls.encode.push(call)
 
-      // Cresce com a qualidade e cai com a área — as duas propriedades que a
+      // Cresce com a qualidade e cai com a área: as duas propriedades que a
       // estratégia assume dos encoders reais.
       const qualityFactor = 0.2 + (quality / QUALITY_MAX) * 0.8
       const areaRatio = (image.width * image.height) / (width * height)
@@ -174,7 +174,7 @@ describe('ImageEngine.probe', () => {
   })
 })
 
-describe('ImageEngine.process — modo automático', () => {
+describe('ImageEngine.process: modo automático', () => {
   it('comprime de ponta a ponta e devolve o resultado completo', async () => {
     const { codecs, calls } = fakeCodecs({ baseBytes: 400_000 })
     const engine = new ImageEngine({ codecs })
@@ -189,7 +189,7 @@ describe('ImageEngine.process — modo automático', () => {
 
     expect(result.status).toBe('success')
     expect(result.message).toBeUndefined()
-    // `smart` converte para WebP — comportamento do app Electron.
+    // `smart` converte para WebP: comportamento do app Electron.
     expect(result.outputName).toBe('foto-compressify.webp')
     expect(result.blob.type).toBe('image/webp')
     expect(result.blob.size).toBe(result.compressedBytes)
@@ -232,7 +232,7 @@ describe('ImageEngine.process — modo automático', () => {
   })
 })
 
-describe('ImageEngine.process — modo meta de tamanho', () => {
+describe('ImageEngine.process: modo meta de tamanho', () => {
   it('atinge a meta reduzindo a resolução e reporta as dimensões finais', async () => {
     const { codecs, calls } = fakeCodecs({ baseBytes: 10_000_000 })
     const engine = new ImageEngine({ codecs })
@@ -319,7 +319,7 @@ describe('ImageEngine.process — modo meta de tamanho', () => {
   })
 })
 
-describe('ImageEngine.process — modo converter', () => {
+describe('ImageEngine.process: modo converter', () => {
   it('faz um encode só, sem perda e sem redimensionar', async () => {
     const { codecs, calls } = fakeCodecs({ baseBytes: 400_000 })
     const engine = new ImageEngine({ codecs })
@@ -378,7 +378,7 @@ describe('ImageEngine.process — modo converter', () => {
   })
 })
 
-describe('ImageEngine.process — formato de saída', () => {
+describe('ImageEngine.process: formato de saída', () => {
   it('mantém AVIF em AVIF no modo smart', async () => {
     const { codecs, calls } = fakeCodecs()
     const engine = new ImageEngine({ codecs })
@@ -411,7 +411,7 @@ describe('ImageEngine.process — formato de saída', () => {
   })
 })
 
-describe('ImageEngine.process — decodificação', () => {
+describe('ImageEngine.process: decodificação', () => {
   it('roteia PNG de 16 bits para o caminho WASM', async () => {
     const { codecs, calls } = fakeCodecs()
     const engine = new ImageEngine({ codecs })
@@ -450,7 +450,7 @@ describe('ImageEngine.process — decodificação', () => {
   })
 })
 
-describe('ImageEngine.process — progresso', () => {
+describe('ImageEngine.process: progresso', () => {
   it('é monotônico, reserva 10% ao decode e trava em 95% até o resultado', async () => {
     const { codecs } = fakeCodecs({ baseBytes: 1_000_000 })
     const engine = new ImageEngine({ codecs })
@@ -481,7 +481,7 @@ describe('ImageEngine.process — progresso', () => {
   })
 })
 
-describe('ImageEngine.process — cancelamento e orçamento de tempo', () => {
+describe('ImageEngine.process: cancelamento e orçamento de tempo', () => {
   it('nem começa quando o sinal já veio abortado', async () => {
     const { codecs, calls } = fakeCodecs()
     const engine = new ImageEngine({ codecs })
@@ -534,7 +534,7 @@ describe('ImageEngine.process — cancelamento e orçamento de tempo', () => {
   })
 })
 
-describe('ImageEngine.process — nomenclatura', () => {
+describe('ImageEngine.process: nomenclatura', () => {
   it('preserva a estrutura relativa de subpastas', async () => {
     const { codecs } = fakeCodecs()
     const engine = new ImageEngine({ codecs })
@@ -567,7 +567,7 @@ describe('ImageEngine.process — nomenclatura', () => {
   })
 })
 
-describe('ImageEngine.process — entrada não suportada', () => {
+describe('ImageEngine.process: entrada não suportada', () => {
   it('recusa TIFF com erro tipado, em vez de falhar no decode', async () => {
     const { codecs, calls } = fakeCodecs()
     const engine = new ImageEngine({ codecs })

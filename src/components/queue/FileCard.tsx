@@ -1,10 +1,10 @@
 /**
- * O card de arquivo — o componente-assinatura do design system.
+ * O card de arquivo: o componente-assinatura do design system.
  *
  * A regra de re-render mora aqui: o card assina **um** item por `id`. Um evento
  * de progresso troca a referência daquele item e de mais nenhum, então os
  * outros 49 cards não repintam (docs/PLANO.md §1.4). Qualquer seletor que
- * derive objeto novo — `items` inteiro, um `.map`, um `{...}` — anula isso.
+ * derive objeto novo: `items` inteiro, um `.map`, um `{...}`: anula isso.
  *
  * A barra de progresso é `role="progressbar"` de verdade, com `aria-valuenow`:
  * quem usa leitor de tela precisa saber que 62% é 62%, não que existe uma div
@@ -124,7 +124,7 @@ export const FileCard = memo(function FileCard({ id }: { id: string }) {
   /**
    * Um card que está convertendo não está "comprimindo". O seletor devolve uma
    * string, não um objeto, e o modo só muda com a fila parada (os controles
-   * ficam travados durante o lote) — nenhum evento de progresso passa por aqui.
+   * ficam travados durante o lote): nenhum evento de progresso passa por aqui.
    */
   const mode = useQueueStore(selectMode)
   const cancelItem = useQueueStore((state) => state.cancelItem)
@@ -145,7 +145,7 @@ export const FileCard = memo(function FileCard({ id }: { id: string }) {
    * A cor segue o **número que está na tela**, e por isso usa o mesmo
    * arredondamento do `formatSavedPercent`: um "+180%" pintado de verde é a
    * interface mentindo com CSS, e um "0%" âmbar seria a mesma mentira ao
-   * contrário. Converter para um formato mais fiel produz arquivo maior — isso
+   * contrário. Converter para um formato mais fiel produz arquivo maior: isso
    * é correto, e o âmbar diz "repare nisto", não "deu errado".
    */
   const grew = Math.round(item.savedPercent ?? 0) < 0
@@ -208,7 +208,7 @@ export const FileCard = memo(function FileCard({ id }: { id: string }) {
           ) : item.status === 'error' ? (
             <span className="text-error-text dark:text-error font-bold">falhou</span>
           ) : (
-            <span className="text-text-muted">—</span>
+            <span className="text-text-muted">-</span>
           )}
 
           {/* Comparar e remover são só ícone: com texto nos três, o botão que importa não se destacava. */}
@@ -254,7 +254,7 @@ export const FileCard = memo(function FileCard({ id }: { id: string }) {
                 variant="ghost"
                 onClick={() => removeItem(id)}
                 aria-label={`Remover ${item.name} da fila`}
-                title={`${STATUS_LABEL[item.status]} — remover da fila`}
+                title={`${STATUS_LABEL[item.status]}: remover da fila`}
               >
                 <X size={17} aria-hidden />
               </Button>

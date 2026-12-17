@@ -12,7 +12,7 @@ import { imageFile } from '../helpers/images'
  * Entradas de sistema de arquivos falsas.
  *
  * O `readEntries` do padrão devolve os filhos **em lotes** e sinaliza o fim com
- * um lote vazio — o Chrome entrega 100 por vez. O duplo abaixo respeita isso,
+ * um lote vazio: o Chrome entrega 100 por vez. O duplo abaixo respeita isso,
  * que é justamente o detalhe que faz uma pasta grande perder arquivos quando
  * alguém chama `readEntries` uma vez só.
  */

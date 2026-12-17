@@ -1,5 +1,5 @@
 /**
- * O pool de workers — ciclo de vida, despacho e cancelamento.
+ * O pool de workers: ciclo de vida, despacho e cancelamento.
  *
  * Três responsabilidades, nesta ordem de importância:
  *
@@ -11,7 +11,7 @@
  *
  * 2. **Cancelar de verdade.** Um encode individual não é interrompível: o
  *    worker checa o `signal` entre tentativas. Se ele não responder ao abort em
- *    2 s — porque está dentro de um AVIF longo — o worker é **terminado e
+ *    2 s, porque está dentro de um AVIF longo, o worker é **terminado e
  *    substituído**. É o único jeito de o cancelamento ser imediato do ponto de
  *    vista de quem clicou (docs/PLANO.md §2.2).
  *
@@ -108,7 +108,7 @@ interface Slot {
   readonly index: number
   worker: PoolWorkerHandle | null
   task: PendingTask | null
-  /** Megapixels reservados pelo job em voo — devolvidos ao liberar o slot. */
+  /** Megapixels reservados pelo job em voo: devolvidos ao liberar o slot. */
   reserved: number
   abortTimer: ReturnType<typeof setTimeout> | null
 }
@@ -154,7 +154,7 @@ export class WorkerPool implements JobPool {
   /**
    * Dimensões sem processar, para o orçamento.
    *
-   * Custa zero megapixels — é leitura de cabeçalho — mas roda no worker mesmo
+   * Custa zero megapixels, é leitura de cabeçalho, mas roda no worker mesmo
    * assim: a regra estrutural de docs/PLANO.md §1.1 é que a thread principal
    * nunca toque em pixels, e o `probe` decodifica quando o cabeçalho é
    * ilegível. Aqui isso acontece longe da UI.

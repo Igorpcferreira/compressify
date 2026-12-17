@@ -1,10 +1,10 @@
 /**
- * Entrada de arquivos — os três caminhos do `PLANO.md` §4.1.
+ * Entrada de arquivos: os três caminhos do `PLANO.md` §4.1.
  *
  * O que este módulo resolve é uma assimetria do navegador: arquivos escolhidos
  * por `<input webkitdirectory>` chegam com `webkitRelativePath` preenchido, mas
  * arquivos **arrastados dentro de uma pasta** chegam por
- * `FileSystemFileEntry.file()` — que devolve um `File` com
+ * `FileSystemFileEntry.file()`, que devolve um `File` com
  * `webkitRelativePath` **vazio**. Sem correção, arrastar uma pasta perderia a
  * estrutura de subpastas que o app desktop preservava.
  *
@@ -54,7 +54,7 @@ export interface DataTransferLike {
 /**
  * Anexa o caminho relativo a um `File` que não o tem.
  *
- * Devolve o próprio arquivo quando já há caminho ou quando a definição falha —
+ * Devolve o próprio arquivo quando já há caminho ou quando a definição falha:
  * um `File` sem estrutura ainda é processável, só perde a subpasta.
  */
 export function withRelativePath(file: File, relativePath: string): File {
@@ -141,7 +141,7 @@ async function scanEntry(
  * Extrai os arquivos de um `drop`, descendo em pastas quando o navegador
  * oferece `webkitGetAsEntry`.
  *
- * Sem esse suporte — ou quando o item não é entrada de sistema de arquivos —
+ * Sem esse suporte, ou quando o item não é entrada de sistema de arquivos,
  * cai em `DataTransfer.files`, que traz os arquivos soltos sem estrutura. É
  * degradação, não falha.
  */
